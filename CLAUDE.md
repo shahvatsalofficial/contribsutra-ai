@@ -1,3 +1,8 @@
-# Claude Code entry point
+# Claude Code
 
-Read `docs/CLAUDE_MASTER_BUILD_PROMPT.md`, `AGENTS.md`, `docs/STATUS.md`, `docs/THREAT_MODEL.md`, and `agents/manifest.json`. Act as Prime orchestrator. Use specialist roles only when supported by the host; otherwise execute their documented reviews serially. Read-only by default. Preserve source evidence and human approval gates. Do not stop at a conceptual plan: implement one tested, bounded milestone at a time.
+Shared rules for every tool live in AGENTS.md. Edit that file, not this one.
+
+@AGENTS.md
+@steering/README.md
+@steering/state.md
+@steering/log.md

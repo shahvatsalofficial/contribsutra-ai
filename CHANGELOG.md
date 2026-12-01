@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **Shared AI-tool setup:** `AGENTS.md` is the single rule file for Claude Code, Cursor and Antigravity; other tool files only point to it. Session notes live in a local, gitignored `steering/` folder.
+- **Release:** `npm run release:prep -- X.Y.Z` bumps version fields, regenerates proof, samples and the site, and runs tests without committing or publishing. Checklist rewritten.
+- **Fixes:** stale version and placeholder homepage in `.claude-plugin/plugin.json`; stale version heading in `docs/STATUS.md`.
+
 ## 0.2.2 — 2026-11-25
 - **Documentation site rebuilt:** a real website at https://shahvatsalofficial.github.io/contribsutra-ai/ with a landing page, light theme by default plus a remembered dark toggle, responsive desktop and mobile layouts, search, and 15 pages.
 - **Visuals:** 9 theme-aware diagrams (pipeline, lifecycle, trust boundaries, evidence channels, issue triage, audit, architecture, CI gate, skills), charts generated from real runs, and 9 step-by-step real-world scenario flowcharts.

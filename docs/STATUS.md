@@ -1,4 +1,4 @@
-# Implementation status — ContribSutra AI 0.2.0
+# Implementation status — ContribSutra AI 0.2.2
 
 | Capability | Source | Test | Status |
 |---|---|---|---|
