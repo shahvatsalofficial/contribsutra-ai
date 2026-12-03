@@ -16,6 +16,6 @@
 
 **Planned, not implemented:** GitHub read-only API connector, live issue freshness, clone/fork actions, sandboxed repository test execution, patch analysis, Dev Containers support, OIDC/RBAC server, accessible web dashboard, native skill-activation proof across IDEs, draft-PR writes.
 
-**Cross-platform:** results are whatever the GitHub Actions matrix shows for the commit. The recorded local run is in `docs/proof/`. Symlink tests skip on hosts that forbid symlinks and execute on Linux/macOS CI.
+**Cross-platform:** results are whatever the GitHub Actions matrix shows for the commit. The recorded local run is in `docs/proof/`. Symlink tests skip on hosts that forbid symlinks and execute on Linux CI. macOS is not part of automatic CI and is not verified unless the manual workflow was run.
 
 **Release claim:** published only when the npm registry and GitHub show it; see `CHANGELOG.md`.

@@ -22,7 +22,7 @@ git grep -nE "fetch\(|https?\.request|net\.connect" packages     # only loopback
 
 | Claim | Where to check |
 |---|---|
-| 125 tests, 121 passed, 0 failed, 4 skipped on win32/x64, Node v24.15.0 | `test-results/test-run.tap`, `test-results/environment.json` |
+| 126 tests, 122 passed, 0 failed, 4 skipped on win32/x64, Node v24.15.0 | `test-results/test-run.tap`, `test-results/environment.json` |
 | 3000 + 300 hostile inputs, 0 unexpected crashes | `test-results/fuzz-results.json` |
 | 30 adversarial checks with expected vs observed | `samples/audit/audit-report.html` |
 | Negative controls detect problems | audit G01, G02 and the empty-repository audit test |

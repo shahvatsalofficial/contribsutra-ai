@@ -22,7 +22,7 @@ Workflow `.github/workflows/ci.yml` runs on every push and pull request:
 
 | Job | What it does |
 |---|---|
-| `test` | `npm test`, `doctor`, `demo`, `audit` on Ubuntu (Node 22, 24, 26), Windows (Node 22, 24) and macOS (Node 24); uploads the audit report as an artifact |
+| `test` | `npm test`, `doctor`, `demo`, `audit` on Ubuntu (Node 22, 24, 26), and Windows (Node 22, 24); macOS only by hand; uploads the audit report as an artifact |
 | `package` | `npm pack`, installs the tarball in an empty project, runs the CLI through the real npm bin shim, runs an audit and a skill install |
 | `secrets-scan` | Fails if a token-shaped string is committed |
 
@@ -35,7 +35,7 @@ Results are whatever the Actions history shows. This document does not assert th
 | `npx contribsutra` printed nothing | The entry check compared `argv[1]` with the module path; npm bins are symlinks | Compare `realpath` of both |
 | `node --test tests/*.test.mjs` failed on Windows | `cmd.exe` does not expand globs on Node 20 | `scripts/run-tests.mjs` lists files itself |
 | `npm` probe failed on Windows | `.cmd` shims cannot be spawned directly | Run through `cmd.exe /c` with constant arguments |
-| Symlink tests failed with `EPERM` | Windows without Developer Mode | Tests skip honestly and run on Linux/macOS |
+| Symlink tests failed with `EPERM` | Windows without Developer Mode | Tests skip honestly and run on Linux |
 
 ## Release procedure
 

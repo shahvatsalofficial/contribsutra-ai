@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **macOS:** removed from automatic CI because hosted runners often never started; it remains as a manual workflow. macOS is not verified unless that workflow is run.
 - **Release job:** runs on Node 24, whose bundled npm supports trusted publishing, so no package is installed before publishing.
 - **CodeQL findings fixed:** documents are opened once and read through the same handle with a hard byte cap; the setup doctor reads probe output through one descriptor; diagram labels escape quotes; the docs tests strip script elements completely.
 - **Security and quality workflows:** CodeQL, OpenSSF Scorecard, dependency review, actionlint, coverage floors, generated-file drift check, package-contents check, Dependabot and CODEOWNERS. See `docs/QUALITY_GATES.md`.

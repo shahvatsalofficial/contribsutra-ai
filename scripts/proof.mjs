@@ -79,7 +79,7 @@ Regenerate: \`npm run proof\`. These files are machine output, not hand-written.
 | Tests | ${results.tests} |
 | Passed | ${results.pass} |
 | Failed | ${results.fail} |
-| Skipped | ${results.skipped} (symlink tests skip on hosts that forbid symlinks; they run on Linux/macOS CI) |
+| Skipped | ${results.skipped} (symlink tests skip on hosts that forbid symlinks; they run on Linux CI) |
 | Fuzz: issue snapshots | ${fuzz.issueCases} cases, ${fuzz.issueUnexpected} unexpected crashes |
 | Fuzz: repository documents | ${fuzz.docCases} cases, ${fuzz.docUnexpected} unexpected crashes |
 | Audit sample exit code | ${aud.status} |

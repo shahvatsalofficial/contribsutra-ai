@@ -6,11 +6,11 @@ Regenerate: `npm run proof`. These files are machine output, not hand-written.
 |---|---|
 | Tool | contribsutra-ai 0.2.2 |
 | Node / platform | v24.15.0 · win32/x64 |
-| Recorded | 2026-12-03T16:52:55.329Z |
-| Tests | 125 |
-| Passed | 121 |
+| Recorded | 2026-12-03T17:37:16.916Z |
+| Tests | 126 |
+| Passed | 122 |
 | Failed | 0 |
-| Skipped | 4 (symlink tests skip on hosts that forbid symlinks; they run on Linux/macOS CI) |
+| Skipped | 4 (symlink tests skip on hosts that forbid symlinks; they run on Linux CI) |
 | Fuzz: issue snapshots | 3000 cases, 0 unexpected crashes |
 | Fuzz: repository documents | 300 cases, 0 unexpected crashes |
 | Audit sample exit code | 0 |

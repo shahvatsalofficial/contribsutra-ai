@@ -41,3 +41,9 @@ test('the release job installs nothing before publishing and uses a Node line wi
   assert.match(text, /node-version: '24'/);
   assert.match(text, /npm publish --provenance --access public/);
 });
+test('macOS never blocks a push or pull request', async () => {
+  for (const [f, text] of await workflows()) {
+    if (f === 'macos.yml') assert.match(text, /^on:\n  workflow_dispatch:\npermissions:/m);
+    else assert.doesNotMatch(text, /macos-/, f);
+  }
+});

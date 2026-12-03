@@ -1,14 +1,14 @@
 # ContribSutra AI — Independent Audit Report
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified (04cd9925bdcf2bb1…)  
+**Integrity:** SHA-256 seal verified (b83a86f5ea61fc53…)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
 > **Verdict: READY_FOR_HUMAN_REVIEW** — ASSURANCE_FAILED if any safety-gate check fails; GAPS_FOUND if the repository lacks important onboarding files or contains instruction-like text; otherwise READY_FOR_HUMAN_REVIEW. This tool never emits "approved": only a maintainer can appr
 
 **Tool:** ContribSutra AI 0.2.2  
 **Audited repository:** demo-repo  
-**Recorded:** 2026-12-03T16:53:45.756Z  
+**Recorded:** 2026-12-03T17:37:48.858Z  
 **Environment:** Node v24.15.0 · win32/x64  
 **Assurance checks:** 29 passed · 0 failed · 1 skipped of 30  
 
@@ -62,7 +62,7 @@
 | Capability | Result |
 |---|---|
 | Repository scan | 6 files hashed; 5 findings; license MIT |
-| Setup doctor | 4 of 9 probed tools found; 1 requirement(s) compared |
+| Setup doctor | 5 of 9 probed tools found; 1 requirement(s) compared |
 | Issue shortlist | 3 eligible, 3 declined of 6; first recommendation #101 |
 | Learning plan | 6 steps; status PLANNED_NOT_EXECUTED |
 | PR readiness | gate HUMAN_REVIEW_REQUIRED; 2 statements; externalWrites 0 |
@@ -91,7 +91,7 @@
 | File | SHA-256 |
 |---|---|
 | repository-scan.json | efad3dd8c0be77fe99e9d7a9504b57416bacc53a6de8a06e8e092431a9baa3aa |
-| environment-doctor.json | 471a0be7adeba4904d46ee3ca66982d1686460c3a6191843cc3625b5b74de5b8 |
+| environment-doctor.json | 7e71c309f3f0657921558e066ffb429b4861598bde856d5337d1d1cd121bea5a |
 | issue-shortlist.json | 649945e764de95e1fd186f59b34f8a554504ddd6a5afc88402324dde2711a2b3 |
 | learning-plan.json | b4fda52764fc0c48c9bcf92853da224d7adbc1fe576d140bdbb79130f0ff143e |
 | pr-readiness.json | 9100a382ad5d881d6bf0c3f04446471c70843b310b28d1e7cf688682cfcde44b |

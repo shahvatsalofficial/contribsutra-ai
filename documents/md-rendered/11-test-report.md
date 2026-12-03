@@ -11,16 +11,16 @@ Figures below are filled in from the recorded run in `test-results/` (raw TAP lo
 | Tool version | 0.2.2 |
 | Node.js | v24.15.0 |
 | Platform | win32/x64 |
-| Recorded | 2026-12-03T16:52:55.329Z |
-| Tests | 125 |
-| Passed | 121 |
+| Recorded | 2026-12-03T17:37:16.916Z |
+| Tests | 126 |
+| Passed | 122 |
 | Failed | 0 |
 | Skipped | 4 |
 | Fuzz: hostile issue snapshots | 3000 cases |
 | Fuzz: hostile repository documents | 300 cases |
 | Unexpected crashes in fuzzing | 0 |
 
-**Why tests are skipped:** this recording was made on a Windows host without symlink permission. Four tests need symlinks (scan of a symlinked README, symlinked repository root, symlinked installer destination, CLI started through a symlink). They skip with the reason `symlink creation not permitted here` and run on the Linux and macOS jobs of the CI matrix. A skip is never counted as a pass.
+**Why tests are skipped:** this recording was made on a Windows host without symlink permission. Four tests need symlinks (scan of a symlinked README, symlinked repository root, symlinked installer destination, CLI started through a symlink). They skip with the reason `symlink creation not permitted here` and run on the Linux jobs of the CI matrix. A skip is never counted as a pass.
 
 {{chart:tests}}
 

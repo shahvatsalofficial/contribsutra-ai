@@ -67,7 +67,7 @@ Several tools share one repository. Assume another tool, or a person, changed fi
 - On Windows the Microsoft Store `python` alias can take more than a minute and stall `npm test` and `npm run proof`. Remove the `WindowsApps` folder from `PATH` for that shell.
 - `doctor` probe output goes to a temporary file on purpose: a pipe can block forever when a launcher spawns a child process.
 - Symlink tests skip on Windows without Developer Mode. They run on Linux CI.
-- GitHub sometimes never assigns a macOS runner and the job is cancelled. Re-run it, and report macOS as not verified until it passes.
+- macOS is not in automatic CI because hosted runners often never started. It runs only through the manual `macOS (manual)` workflow. Say macOS is not verified unless that run passed.
 - The Pages workflow builds and deploys in separate jobs. A same-job deploy failed because the artifact listing lagged.
 - npm can show the old version for a few minutes after a successful publish.
 - Line endings are LF (`.gitattributes`).
