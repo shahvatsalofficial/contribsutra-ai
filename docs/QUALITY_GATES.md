@@ -4,11 +4,12 @@ Every check below is a GitHub Actions workflow in `.github/workflows/`. A workfl
 
 | Workflow | When | What it checks |
 |---|---|---|
-| `ci.yml` | push, pull request | Tests, doctor, demo and audit on Linux, Windows and macOS; clean install of the packed tarball; token-pattern scan |
+| `ci.yml` | push, pull request | Tests, doctor, demo and audit on Linux and Windows; clean install of the packed tarball; token-pattern scan |
 | `quality.yml` | push, pull request | actionlint; every module parses; coverage floors; generated files are current; npm package contents and zero dependencies |
 | `codeql.yml` | push, pull request, weekly | CodeQL `security-extended` for JavaScript and for the workflows themselves |
 | `dependency-review.yml` | pull request | Blocks a newly added dependency with a known vulnerability |
 | `scorecard.yml` | push to `main`, weekly | OpenSSF Scorecard; results go to code scanning |
+| `macos.yml` | manual only | Tests and demo on macOS; not part of any merge requirement |
 | `pages.yml` | push to `main` touching `documents/` | Publishes the documentation site |
 | `release.yml` | version tag | Tests, tag/version match, publish with provenance |
 

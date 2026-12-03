@@ -19,7 +19,7 @@ The same steps for a person or any AI tool. Steps marked **Owner OK** change som
 ## 2. Review and merge (**Owner OK**)
 
 1. Commit, push the branch, open a pull request.
-2. Wait for CI. Every job must pass. A cancelled macOS job (no runner) is re-run; if it still does not run, tell the owner and record it in `steering/state.md`.
+2. Wait for CI. Every job must pass. macOS is not part of CI; the `macOS (manual)` workflow can be started by hand. If it was not run, say macOS is not verified.
 3. Merge to `main`.
 
 ## 3. Publish (**Owner OK**, cannot be cleanly undone)

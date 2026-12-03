@@ -18,7 +18,7 @@
 | Prompt injection in issues or docs | Detected, flagged, declined or labelled; never echoed into reports | audit A04, G02 |
 | Malicious README commands | Quoted as `documented_not_run`; never executed | scan tests |
 | Path traversal and absolute paths | Rejected before any read | audit B01, B02 |
-| Symlink escape | `lstat` + `realpath` containment; symlinked roots and destinations refused | core tests (run on Linux/macOS CI) |
+| Symlink escape | `lstat` + `realpath` containment; symlinked roots and destinations refused | core tests (run on Linux CI) |
 | Oversized input | Hard caps on document, snapshot and report sizes | audit B05 |
 | Report tampering | SHA-256 seal; `verify` and `render` refuse mismatches | audit C01 |
 | Stale evidence | `verify --root` re-hashes sources | audit C02 |

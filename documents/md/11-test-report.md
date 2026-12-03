@@ -20,7 +20,7 @@ Figures below are filled in from the recorded run in `test-results/` (raw TAP lo
 | Fuzz: hostile repository documents | {{FUZZ_DOCS}} cases |
 | Unexpected crashes in fuzzing | {{CRASHED}} |
 
-**Why tests are skipped:** this recording was made on a Windows host without symlink permission. Four tests need symlinks (scan of a symlinked README, symlinked repository root, symlinked installer destination, CLI started through a symlink). They skip with the reason `symlink creation not permitted here` and run on the Linux and macOS jobs of the CI matrix. A skip is never counted as a pass.
+**Why tests are skipped:** this recording was made on a Windows host without symlink permission. Four tests need symlinks (scan of a symlinked README, symlinked repository root, symlinked installer destination, CLI started through a symlink). They skip with the reason `symlink creation not permitted here` and run on the Linux jobs of the CI matrix. A skip is never counted as a pass.
 
 {{chart:tests}}
 
