@@ -1,10 +1,45 @@
-# Release checklist
+# Release process
 
-1. `npm test` green locally; CI matrix green on the release commit.
-2. `npm run proof` and `npm run audit`; commit refreshed `docs/proof/` and `examples/reports/`.
-3. `node documents/ContribSutra-AI/build.mjs` to refresh the documentation set.
-4. Update `CHANGELOG.md`, `docs/STATUS.md`, the version in `package.json` and `CITATION.cff`.
-5. `npm pack --dry-run`: confirm only intended files and no secrets.
-6. Tag `vX.Y.Z`; the Release workflow publishes with provenance (trusted publishing), or publish manually with 2FA.
-7. Verify: `npm view contribsutra-ai version`, then `npx contribsutra-ai --version` from an empty directory.
-8. GitHub release notes link to the audit sample and the CI run.
+The same steps for a person or any AI tool. Steps marked **Owner OK** change something public: do them only when the owner asks.
+
+## 0. Before you start
+
+- `git status` is clean and `git pull --ff-only` succeeded.
+- You are on a branch (`<tool>/release-X.Y.Z`).
+- On Windows, remove `WindowsApps` from `PATH` (see `AGENTS.md`, traps).
+
+## 1. Prepare
+
+1. Add `## X.Y.Z — YYYY-MM-DD` to `CHANGELOG.md` and describe what changed.
+2. Run `npm run release:prep -- X.Y.Z`. It updates the version in `package.json`, `.claude-plugin/plugin.json`, `CITATION.cff` and `docs/STATUS.md`, then runs proof, demo, audit sample, documentation build and tests. It does not commit or publish.
+3. Check `docs/proof/environment.json`: `fail` is 0 and `exitCode` is 0. Note the skipped count.
+4. `npm pack --dry-run`: only intended files, no secrets.
+5. If the site changed, open it locally and check desktop and 375px, light and dark.
+
+## 2. Review and merge (**Owner OK**)
+
+1. Commit, push the branch, open a pull request.
+2. Wait for CI. Every job must pass. A cancelled macOS job (no runner) is re-run; if it still does not run, tell the owner and record it in `steering/state.md`.
+3. Merge to `main`.
+
+## 3. Publish (**Owner OK**, cannot be cleanly undone)
+
+1. `git checkout main && git pull --ff-only`
+2. `git tag -a vX.Y.Z -m "ContribSutra AI X.Y.Z" && git push origin vX.Y.Z`
+3. The `Release` workflow tests, checks that tag and version match, skips if the version is already on npm, and otherwise publishes with provenance through trusted publishing. No token is stored.
+4. If trusted publishing fails, stop and tell the owner. A manual `npm publish --access public --provenance=false` needs the owner's 2FA code.
+
+## 4. Verify
+
+1. `npm view contribsutra-ai version` shows X.Y.Z (allow a few minutes).
+2. From an empty folder: `npx contribsutra-ai@X.Y.Z --version`.
+3. `gh release create vX.Y.Z --verify-tag --latest --title "ContribSutra AI X.Y.Z" --notes "..."`
+4. The documentation site shows the new version.
+
+## 5. Record
+
+Update `steering/state.md` and `steering/log.md`: state table, open items, one log line, and everything you did not verify. Do not commit `steering/`.
+
+## Roll back
+
+npm versions cannot be reused. Publish a fixed patch version. If a version is harmful, the owner can `npm deprecate contribsutra-ai@X.Y.Z "reason"`.

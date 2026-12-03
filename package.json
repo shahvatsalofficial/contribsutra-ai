@@ -23,7 +23,8 @@
     "audit": "node packages/cli/index.mjs audit --out examples/reports/audit --force",
     "pack:check": "npm pack --dry-run",
     "proof": "node scripts/proof.mjs",
-    "docs:build": "node documents/build.mjs"
+    "docs:build": "node documents/build.mjs",
+    "release:prep": "node scripts/release-prep.mjs"
   },
   "homepage": "https://github.com/shahvatsalofficial/contribsutra-ai#readme",
   "repository": {

@@ -6,3 +6,6 @@ node_modules/
 .DS_Store
 coverage/
 .tmp/
+
+# Local knowledge base. Do not commit.
+steering/

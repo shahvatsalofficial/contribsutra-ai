@@ -1,4 +1,4 @@
 ---
 applyTo: '**/*'
 ---
-ContribSutra rules: read AGENTS.md; minimize external review burden; no unapproved writes; show test evidence or label not-run; respect contributor license and security reporting.
+Read AGENTS.md (rules) and steering/ (current state) before any work. Update steering/state.md and steering/log.md before you stop. steering/ is gitignored: do not commit it, and do not copy it to ClickUp. Do not add rules here; add them to AGENTS.md.

@@ -39,12 +39,13 @@ Results are whatever the Actions history shows. This document does not assert th
 
 ## Release procedure
 
-1. `npm test` green; CI green on the commit.
-2. `npm run proof`, `npm run audit`, then `node documents/ContribSutra-AI/build.mjs`.
-3. Update `CHANGELOG.md`, `docs/STATUS.md`, version fields.
-4. `npm pack --dry-run`: check contents.
-5. Tag `vX.Y.Z`. The Release workflow publishes with provenance via trusted publishing; otherwise publish locally with 2FA.
-6. Verify from an empty directory: `npx contribsutra-ai --version`.
+1. Add the version section to `CHANGELOG.md`.
+2. `npm run release:prep -- X.Y.Z` bumps version fields, regenerates proof, samples and this site, and runs the tests. It never publishes.
+3. Open a pull request; merge when CI is green.
+4. Tag `vX.Y.Z`. The Release workflow publishes with provenance through trusted publishing.
+5. Verify with `npx contribsutra-ai@X.Y.Z --version` and record the result in `steering/state.md`.
+
+The full checklist is `docs/RELEASE_CHECKLIST.md`. Claude Code, Cursor and Antigravity all follow it through the shared `AGENTS.md`.
 
 ## Package contents
 
