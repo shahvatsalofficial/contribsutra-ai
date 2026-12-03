@@ -19,6 +19,10 @@ Only the latest released minor version (currently 0.2.x) receives fixes.
 
 Known limits are listed in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Skills are instruction files; they cannot enforce anything inside a host IDE.
 
+## Automated checks
+
+CodeQL, dependency review, OpenSSF Scorecard and a token-pattern scan run in GitHub Actions: see [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md). They do not replace an external security review.
+
 ## Release integrity
 
 npm releases are published from GitHub Actions with provenance (`npm publish --provenance`) where trusted publishing is configured. No token is stored in the repository.

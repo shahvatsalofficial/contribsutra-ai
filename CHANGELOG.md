@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Security and quality workflows:** CodeQL, OpenSSF Scorecard, dependency review, actionlint, coverage floors, generated-file drift check, package-contents check, Dependabot and CODEOWNERS. See `docs/QUALITY_GATES.md`.
+- **Least privilege:** write permissions moved from workflow level to the job that needs them; the release job no longer installs a floating npm version.
 - **Shared AI-tool setup:** `AGENTS.md` is the single rule file for Claude Code, Cursor and Antigravity; other tool files only point to it. Session notes live in a local, gitignored `steering/` folder.
 - **Release:** `npm run release:prep -- X.Y.Z` bumps version fields, regenerates proof, samples and the site, and runs tests without committing or publishing. Checklist rewritten.
 - **Fixes:** stale version and placeholder homepage in `.claude-plugin/plugin.json`; stale version heading in `docs/STATUS.md`.
