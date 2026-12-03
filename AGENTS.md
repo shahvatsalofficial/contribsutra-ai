@@ -61,6 +61,17 @@ Several tools share one repository. Assume another tool, or a person, changed fi
 - No tokens, passwords, API keys, personal data or local machine paths in files, commits, logs or chat.
 - Docs state limits plainly. No adoption numbers, testimonials, certification, trademark or compliance claim. Never state that a skill activates inside an IDE until you observed it.
 
+## Clean tree
+
+Claude Code, Cursor, Antigravity, Gemini CLI, and Kiro follow this section. A host file may point here. It must not restate the rule. The procedure is also in `.agents/skills/clean-tree/SKILL.md`. If the skill and this section disagree, this section wins.
+
+1. A file created for one task is deleted in that same session once the task no longer needs it. That includes probe scripts, downloaded pages, logs, draft exports, and a second copy of a rule, skill, logo, or report.
+2. Keep a file only when it is product source, a test, a schema, a fixture, documentation source, or generated output owned by `npm run proof`, `npm run demo`, `npm run audit`, or `npm run docs:build`.
+3. Do not add a folder under `skills/`. That pack is 25 skills. Tests fail if the count changes. Maintainer-only skills live in `.agents/skills/`.
+4. The public logo is `assets/logo.svg` only. README and the documentation build use that file. Do not add a second artwork.
+5. `steering/` is local and gitignored. Do not commit it. Do not copy it into the public tree or into ClickUp.
+6. Before stopping, run `git status`. Every new path is either required by the task or already deleted. Name the deleted paths.
+
 ## Traps seen in this repository
 
 - Writing JavaScript through a shell heredoc or another language's string turns `\n` and `\b` into real control characters. Edit files with your editor tool.

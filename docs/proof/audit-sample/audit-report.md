@@ -1,14 +1,14 @@
 # ContribSutra AI — Independent Audit Report
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified (b83a86f5ea61fc53…)  
+**Integrity:** SHA-256 seal verified (040503d11837074b…)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
 > **Verdict: READY_FOR_HUMAN_REVIEW** — ASSURANCE_FAILED if any safety-gate check fails; GAPS_FOUND if the repository lacks important onboarding files or contains instruction-like text; otherwise READY_FOR_HUMAN_REVIEW. This tool never emits "approved": only a maintainer can appr
 
 **Tool:** ContribSutra AI 0.2.2  
 **Audited repository:** demo-repo  
-**Recorded:** 2026-12-03T17:37:48.858Z  
+**Recorded:** 2026-12-03T20:34:20.864Z  
 **Environment:** Node v24.15.0 · win32/x64  
 **Assurance checks:** 29 passed · 0 failed · 1 skipped of 30  
 

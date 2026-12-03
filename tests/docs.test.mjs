@@ -76,3 +76,16 @@ test('diagram labels are safe inside attributes', async () => {
   const {DIAGRAMS} = await import('../documents/site/diagrams.mjs');
   for (const draw of Object.values(DIAGRAMS)) assert.match(draw(), /aria-label="[^"<>]+"><defs>/);
 });
+test('one logo is used by the README, the site and the npm package', async () => {
+  const logo = (await readFile(path.join(root, 'assets/logo.svg'), 'utf8')).replace(/\r/g, '');
+  assert.doesNotMatch(logo, /<script|href=|onload=/i);
+  assert.equal((await readFile(path.join(html, 'assets/logo.svg'), 'utf8')).replace(/\r/g, ''), logo);
+  assert.match(await readFile(path.join(root, 'README.md'), 'utf8'), /assets\/logo\.svg/);
+  assert.match(await readFile(path.join(html, 'index.html'), 'utf8'), /<img src="assets\/logo\.svg"/);
+  assert.ok(JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).files.includes('assets'));
+});
+test('maintainer skills stay outside the 25-skill product pack', async () => {
+  assert.equal((await readdir(path.join(root, 'skills'))).length, 25);
+  assert.match(await readFile(path.join(root, '.agents/skills/clean-tree/SKILL.md'), 'utf8'), /^---\r?\nname: clean-tree/);
+  assert.match(await readFile(path.join(root, '.kiro/steering/clean-tree.md'), 'utf8'), /AGENTS\.md/);
+});
