@@ -7,6 +7,12 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = path.join(root, 'documents/html');
 const exists = p => access(p).then(() => true, () => false);
+// Repeats until nothing changes, so a tag rebuilt from the pieces of a removed one cannot survive.
+const withoutScripts = text => {
+  let out = text, before;
+  do { before = out; out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script[^>]*>/gi, ''); } while (out !== before);
+  return out;
+};
 const pages = async () => (await readdir(html)).filter(f => f.endsWith('.html'));
 
 test('documentation site has 15 pages, home and 404', async () => {
@@ -35,7 +41,7 @@ test('every internal link and asset in the site resolves', async () => {
 test('no unfilled placeholders or unknown directives remain', async () => {
   for (const f of await pages()) {
     const text = await readFile(path.join(html, f), 'utf8');
-    assert.doesNotMatch(text.replace(/<script[\s\S]*?<\/script>/g, ''), /\{\{[^}]+\}\}/, f);
+    assert.doesNotMatch(withoutScripts(text), /\{\{[^}]+\}\}/, f);
   }
 });
 test('docs pages contain diagrams, charts and flowcharts', async () => {
@@ -55,7 +61,7 @@ test('site has accessibility basics: skip link, labelled nav, svg roles, mobile 
 });
 test('site claims stay honest: no unverified IDE activation or adoption claims', async () => {
   for (const f of await pages()) {
-    const text = (await readFile(path.join(html, f), 'utf8')).replace(/<script[\s\S]*?<\/script>/g, '');
+    const text = withoutScripts(await readFile(path.join(html, f), 'utf8'));
     assert.doesNotMatch(text, /natively (verified|tested) in/i, f);
     assert.doesNotMatch(text, /\b(testimonial|trusted by \d|\d+[,\d]* (downloads|stars|users))\b/i, f);
   }
@@ -63,4 +69,10 @@ test('site claims stay honest: no unverified IDE activation or adoption claims',
 test('pages workflow deploys the built site folder', async () => {
   const w = await readFile(path.join(root, '.github/workflows/pages.yml'), 'utf8');
   assert.match(w, /path: documents\/html/);
+});
+test('diagram labels are safe inside attributes', async () => {
+  const source = await readFile(path.join(root, 'documents/site/diagrams.mjs'), 'utf8');
+  assert.match(source, /&quot;/);
+  const {DIAGRAMS} = await import('../documents/site/diagrams.mjs');
+  for (const draw of Object.values(DIAGRAMS)) assert.match(draw(), /aria-label="[^"<>]+"><defs>/);
 });

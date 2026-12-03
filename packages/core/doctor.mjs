@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';
+import {mkdtempSync, openSync, closeSync, readSync, rmSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {reportSeal, safeText} from './util.mjs';
@@ -17,12 +17,15 @@ function binaryVersion(bin, args = ['--version']) {
     // npm is a .cmd shim on Windows; Node refuses to spawn it directly. Route it through cmd.exe with constant arguments.
     const [file, argv] = process.platform === 'win32' && bin === 'npm' ? ['cmd.exe', ['/d', '/c', 'npm', '--version']] : [bin, args];
     dir = mkdtempSync(path.join(os.tmpdir(), 'cs-probe-'));
-    const outFile = path.join(dir, 'out.txt');
-    const fd = openSync(outFile, 'w');
-    let r;
-    try { r = spawnSync(file, argv, {timeout: PROBE_TIMEOUT_MS, stdio: ['ignore', fd, 'ignore'], windowsHide: true}); } finally { closeSync(fd); }
-    if (r.error || r.status !== 0) return NOT_FOUND;
-    return safeText(readFileSync(outFile, 'utf8').trim().split(String.fromCharCode(10))[0].trim()) || NOT_FOUND;
+    // One descriptor for writing and reading: the file is never looked up by name a second time.
+    const fd = openSync(path.join(dir, 'out.txt'), 'wx+');
+    try {
+      const r = spawnSync(file, argv, {timeout: PROBE_TIMEOUT_MS, stdio: ['ignore', fd, 'ignore'], windowsHide: true});
+      if (r.error || r.status !== 0) return NOT_FOUND;
+      const buffer = Buffer.alloc(4096);
+      const length = readSync(fd, buffer, 0, buffer.length, 0);
+      return safeText(buffer.toString('utf8', 0, length).trim().split(String.fromCharCode(10))[0].trim()) || NOT_FOUND;
+    } finally { closeSync(fd); }
   } catch { return NOT_FOUND; }
   finally { if (dir) rmSync(dir, {recursive: true, force: true}); }
 }
