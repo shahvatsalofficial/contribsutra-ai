@@ -17,7 +17,7 @@ test('every tool entry file points to the shared rules and context', async () =>
   }
 });
 test('local session notes stay out of git and npm', async () => {
-  assert.match(await read('.gitignore'), /^steering\/\r?$/m);
+  assert.match(await read('.gitignore'), /^\/?steering\/\r?$/m);
   assert.match(await read('CONTEXT.md'), /steering/);
   assert.ok(!JSON.parse(await read('package.json')).files.includes('steering'));
 });

@@ -1,0 +1,74 @@
+name: Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  workflow-lint:
+    name: workflow lint (actionlint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Fixed module version, verified by the Go checksum database.
+      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color
+  coverage:
+    name: syntax and test coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Every module parses
+        run: git ls-files -z '*.mjs' | xargs -0 -n1 node --check
+      - name: Tests with coverage floors
+        run: npm run coverage
+  generated-files:
+    name: generated files are current
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Rebuild the documentation site and demo reports
+        run: |
+          npm run docs:build
+          npm run demo
+      - name: Fail if the committed files differ
+        run: |
+          if [ -n "$(git status --porcelain -- documents examples)" ]; then
+            git status --short -- documents examples
+            git diff --stat -- documents examples
+            echo "Generated files are stale. Run 'npm run docs:build' and 'npm run demo', then commit."
+            exit 1
+          fi
+  package-contents:
+    name: npm package contents
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Only intended files are published and there are no dependencies
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const files = require("./pack.json")[0].files.map(f => f.path);
+            const bad = files.filter(f => /(^|\/)(\.env|\.npmrc|id_rsa|steering\/|tests\/|\.scratch\/)|\.(pem|key)$/.test(f));
+            const p = require("./package.json");
+            const deps = Object.keys({...p.dependencies, ...p.devDependencies, ...p.optionalDependencies, ...p.peerDependencies});
+            if (bad.length || deps.length) { console.error({bad, deps}); process.exit(1); }
+            console.log(files.length + " files, 0 dependencies");
+          '
