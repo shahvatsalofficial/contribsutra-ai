@@ -11,9 +11,9 @@ Figures below are filled in from the recorded run in `test-results/` (raw TAP lo
 | Tool version | 0.2.2 |
 | Node.js | v24.15.0 |
 | Platform | win32/x64 |
-| Recorded | 2026-12-03T17:37:16.916Z |
-| Tests | 126 |
-| Passed | 122 |
+| Recorded | 2026-12-03T20:34:00.168Z |
+| Tests | 128 |
+| Passed | 124 |
 | Failed | 0 |
 | Skipped | 4 |
 | Fuzz: hostile issue snapshots | 3000 cases |

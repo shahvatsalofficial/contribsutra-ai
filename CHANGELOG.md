@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Logo:** `assets/logo.svg` is used by the README, the documentation site header, footer and favicon, and is included in the npm package.
+- **Clean-tree rule:** scratch files are deleted in the session that made them (`AGENTS.md`, `.agents/skills/clean-tree`, Kiro pointer). The Node badge reads 22+.
 - **macOS:** removed from automatic CI because hosted runners often never started; it remains as a manual workflow. macOS is not verified unless that workflow is run.
 - **Release job:** runs on Node 24, whose bundled npm supports trusted publishing, so no package is installed before publishing.
 - **CodeQL findings fixed:** documents are opened once and read through the same handle with a hard byte cap; the setup doctor reads probe output through one descriptor; diagram labels escape quotes; the docs tests strip script elements completely.

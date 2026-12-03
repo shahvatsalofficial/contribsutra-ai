@@ -7,5 +7,5 @@ node_modules/
 coverage/
 .tmp/
 
-# Local knowledge base. Do not commit.
-steering/
+# Local knowledge base at the repository root. Do not commit.
+/steering/

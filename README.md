@@ -1,12 +1,20 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="ContribSutra AI" width="96" height="96">
+</p>
+
 # ContribSutra AI
 
 **Understand the Code. Find Your First Win. Contribute with Confidence.**
 
+<p align="center">
+
 [![CI](https://github.com/shahvatsalofficial/contribsutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/contribsutra-ai/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/contribsutra-ai)](https://www.npmjs.com/package/contribsutra-ai)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen)
+![Node](https://img.shields.io/badge/node-%E2%89%A522-brightgreen)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
+
+</p>
 
 ContribSutra AI is an **offline, keyless command-line tool and a set of 25 portable agent skills** that help a first-time open-source contributor answer six questions honestly:
 
