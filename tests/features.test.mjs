@@ -263,3 +263,17 @@ test('emitted reports carry every field their schema requires', async () => {
     assert.equal(r.schemaVersion, schema.properties.schemaVersion.const);
   }
 });
+test('a directory or a missing file in place of a document reads as absent', async () => {
+  const {within} = await import('../packages/core/util.mjs');
+  const d = await mkdtemp(path.join(tmpdir(), 'cs-dir-'));
+  await mkdir(path.join(d, 'README.md'));
+  assert.equal(await within(d, 'README.md'), null);
+  assert.equal(await within(d, 'NOPE.md'), null);
+});
+test('a document exactly at the size cap is read and one byte over is refused', async () => {
+  const {within} = await import('../packages/core/util.mjs');
+  const d = await mkdtemp(path.join(tmpdir(), 'cs-cap-'));
+  await writeFile(path.join(d, 'a'), 'x'.repeat(10));
+  assert.equal((await within(d, 'a', 10)).size, 10);
+  await assert.rejects(() => within(d, 'a', 9), /too large/);
+});

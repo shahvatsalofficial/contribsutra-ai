@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
-import {readFile, lstat, realpath} from 'node:fs/promises';
+import {open, lstat, realpath} from 'node:fs/promises';
+import {constants} from 'node:fs';
 import path from 'node:path';
 
 export function sha256(value) { return createHash('sha256').update(value).digest('hex'); }
@@ -30,14 +31,32 @@ export async function within(root, relative, maxBytes = 256 * 1024) {
   const target = path.resolve(root, relative);
   if (target !== root && !target.startsWith(root + path.sep)) throw new Error('Unsafe source path');
   const realRoot = await realpath(root);
-  let st;
-  try { st = await lstat(target); } catch (e) { if (e.code === 'ENOENT' || e.code === 'ENOTDIR') return null; throw e; }
-  if (st.isSymbolicLink() || !st.isFile()) return null;
-  const actual = await realpath(target);
-  if (!actual.startsWith(realRoot + path.sep)) return null;
-  if (st.size > maxBytes) throw new Error(`Source file too large: ${relative}`);
-  const content = await readFile(target);
-  return {relative, content, hash: sha256(content), size: content.length};
+  // Open first, then check what was opened, and read through the same handle: the path cannot be swapped between
+  // check and read. O_NOFOLLOW and O_NONBLOCK exist on POSIX only; the identity check below covers Windows.
+  let handle;
+  try { handle = await open(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)); }
+  catch (e) {
+    if (['ENOENT', 'ENOTDIR', 'ELOOP', 'EISDIR'].includes(e.code)) return null;
+    throw e;
+  }
+  try {
+    const opened = await handle.stat({bigint: true});
+    const named = await lstat(target, {bigint: true});
+    if (named.isSymbolicLink() || !opened.isFile() || named.ino !== opened.ino || named.dev !== opened.dev) return null;
+    const actual = await realpath(target);
+    if (!actual.startsWith(realRoot + path.sep)) return null;
+    // Read at most one byte past the cap, so a file that grows after the check is still refused.
+    const buffer = Buffer.alloc(maxBytes + 1);
+    let size = 0;
+    while (size < buffer.length) {
+      const {bytesRead} = await handle.read(buffer, size, buffer.length - size, size);
+      if (!bytesRead) break;
+      size += bytesRead;
+    }
+    if (size > maxBytes) throw new Error(`Source file too large: ${relative}`);
+    const content = Buffer.from(buffer.subarray(0, size));
+    return {relative, content, hash: sha256(content), size};
+  } finally { await handle.close(); }
 }
 export function parsedJSON(value, context = 'Input') { try { return JSON.parse(value); } catch { throw new Error(`${context} must contain valid JSON`); } }
 export function reportSeal(data) { const {seal, ...rest} = data; return {...rest, seal: {method: 'SHA-256 JSON serialization', hash: sha256(JSON.stringify(rest))}}; }

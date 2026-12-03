@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
+          # Node 24 ships npm 11, which supports trusted publishing; nothing extra is installed.
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
       - run: npm test
       - name: Verify tag matches package version
@@ -27,9 +28,6 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           if npm view "contribsutra-ai@${V}" version >/dev/null 2>&1; then echo "already=true" >> "$GITHUB_OUTPUT"; echo "contribsutra-ai@${V} is already published; nothing to do."; else echo "already=false" >> "$GITHUB_OUTPUT"; fi
-      - name: Use npm with trusted-publishing (OIDC) support
-        if: steps.published.outputs.already == 'false'
-        run: npm install -g npm@11
       - name: Publish to npm (trusted publishing, no stored token)
         if: steps.published.outputs.already == 'false'
         run: npm publish --provenance --access public

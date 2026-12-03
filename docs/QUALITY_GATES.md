@@ -28,6 +28,10 @@ Every check below is a GitHub Actions workflow in `.github/workflows/`. A workfl
 
 Secret scanning, push protection, Dependabot alerts and branch protection are switched on by the owner in the repository settings. This document does not assert their state; check Settings.
 
+## Scorecard items left open
+
+Some OpenSSF Scorecard findings reflect the project's situation, not a file: a young repository, a single maintainer (no second reviewer), no registered best-practices badge, no coverage-guided fuzzer, and a CI smoke test that installs the freshly packed tarball on purpose.
+
 ## Not covered
 
 External security review, penetration testing, accessibility testing with assistive technology, and any check of whether an IDE actually loads the skills.

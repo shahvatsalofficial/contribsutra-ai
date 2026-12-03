@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Release job:** runs on Node 24, whose bundled npm supports trusted publishing, so no package is installed before publishing.
+- **CodeQL findings fixed:** documents are opened once and read through the same handle with a hard byte cap; the setup doctor reads probe output through one descriptor; diagram labels escape quotes; the docs tests strip script elements completely.
 - **Security and quality workflows:** CodeQL, OpenSSF Scorecard, dependency review, actionlint, coverage floors, generated-file drift check, package-contents check, Dependabot and CODEOWNERS. See `docs/QUALITY_GATES.md`.
 - **Least privilege:** write permissions moved from workflow level to the job that needs them; the release job no longer installs a floating npm version.
 - **Shared AI-tool setup:** `AGENTS.md` is the single rule file for Claude Code, Cursor and Antigravity; other tool files only point to it. Session notes live in a local, gitignored `steering/` folder.

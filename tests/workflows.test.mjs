@@ -35,3 +35,9 @@ test('every job has a time limit', async () => {
 test('Dependabot watches the pinned actions', async () => {
   assert.match(await readFile(path.join(root, '.github/dependabot.yml'), 'utf8'), /package-ecosystem: github-actions/);
 });
+test('the release job installs nothing before publishing and uses a Node line with trusted publishing', async () => {
+  const text = (await workflows()).find(([f]) => f === 'release.yml')[1];
+  assert.doesNotMatch(text, /npm (install|i) /);
+  assert.match(text, /node-version: '24'/);
+  assert.match(text, /npm publish --provenance --access public/);
+});
