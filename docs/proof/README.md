@@ -4,9 +4,9 @@ Regenerate: `npm run proof`. These files are machine output, not hand-written.
 
 | Field | Value |
 |---|---|
-| Tool | contribsutra-ai 0.2.2 |
+| Tool | contribsutra-ai 0.2.3 |
 | Node / platform | v24.15.0 · win32/x64 |
-| Recorded | 2026-12-03T20:34:00.168Z |
+| Recorded | 2026-12-04T04:48:11.966Z |
 | Tests | 128 |
 | Passed | 124 |
 | Failed | 0 |
