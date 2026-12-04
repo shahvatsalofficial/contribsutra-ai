@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "kind": "contribsutra.audit-report",
-  "toolVersion": "0.2.2",
-  "recordedAt": "2026-12-03T20:34:20.864Z",
+  "toolVersion": "0.2.3",
+  "recordedAt": "2026-12-04T04:50:08.279Z",
   "verdict": "READY_FOR_HUMAN_REVIEW",
   "verdictRule": "ASSURANCE_FAILED if any safety-gate check fails; GAPS_FOUND if the repository lacks important onboarding files or contains instruction-like text; otherwise READY_FOR_HUMAN_REVIEW. This tool never emits \"approved\": only a maintainer can approve a contribution.",
   "subject": {
@@ -335,6 +335,6 @@
   },
   "seal": {
     "method": "SHA-256 JSON serialization",
-    "hash": "040503d11837074b4ebba3da1c5223026ca536d48c6f0aaa96d002efcdf34a4f"
+    "hash": "8443c4e5d2d3b2d96d2947b13f54f72be42b11cc2fb76228e759db89858936b1"
   }
 }

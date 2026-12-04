@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.3 — 2026-12-04
 - **Logo:** `assets/logo.svg` is used by the README, the documentation site header, footer and favicon, and is included in the npm package.
 - **Clean-tree rule:** scratch files are deleted in the session that made them (`AGENTS.md`, `.agents/skills/clean-tree`, Kiro pointer). The Node badge reads 22+.
 - **macOS:** removed from automatic CI because hosted runners often never started; it remains as a manual workflow. macOS is not verified unless that workflow is run.

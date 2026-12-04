@@ -1,14 +1,14 @@
 # ContribSutra AI — Independent Audit Report
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified (040503d11837074b…)  
+**Integrity:** SHA-256 seal verified (8443c4e5d2d3b2d9…)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
 > **Verdict: READY_FOR_HUMAN_REVIEW** — ASSURANCE_FAILED if any safety-gate check fails; GAPS_FOUND if the repository lacks important onboarding files or contains instruction-like text; otherwise READY_FOR_HUMAN_REVIEW. This tool never emits "approved": only a maintainer can appr
 
-**Tool:** ContribSutra AI 0.2.2  
+**Tool:** ContribSutra AI 0.2.3  
 **Audited repository:** demo-repo  
-**Recorded:** 2026-12-03T20:34:20.864Z  
+**Recorded:** 2026-12-04T04:50:08.279Z  
 **Environment:** Node v24.15.0 · win32/x64  
 **Assurance checks:** 29 passed · 0 failed · 1 skipped of 30  
 
@@ -99,4 +99,4 @@
 _No tool can approve a contribution. A SHA-256 seal detects accidental change; it is not a signature and does not prove origin._
 
 ---
-ContribSutra AI 0.2.2 · created by Vatsal Shah · Apache-2.0
+ContribSutra AI 0.2.3 · created by Vatsal Shah · Apache-2.0

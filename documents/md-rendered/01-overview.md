@@ -1,6 +1,6 @@
 # Overview
 
-> ContribSutra AI helps a first-time open-source contributor become a respectful, capable contributor, and helps maintainers receive fewer, better, more reviewable contributions. Version 0.2.2 is a working, offline command-line tool plus 25 portable agent skills.
+> ContribSutra AI helps a first-time open-source contributor become a respectful, capable contributor, and helps maintainers receive fewer, better, more reviewable contributions. Version 0.2.3 is a working, offline command-line tool plus 25 portable agent skills.
 
 ## The problem in one picture
 
