@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Property tests:** `tests/fuzz.test.js` uses `fast-check` to check `safeText` and token redaction. It is a development dependency. The published package still has zero runtime dependencies.
 - **Governance and assurance:** `GOVERNANCE.md` records the current roles and review rule. `docs/ASSURANCE_CASE.md` and `docs/SECURITY_REVIEW.md` record the security argument and the 2026-12-08 code reading. Neither document claims a second release key.
 - **Source notices:** each `.mjs` file carries a copyright line and `SPDX-License-Identifier: Apache-2.0`. `scripts/style-check.mjs` enforces that in the quality workflow.
 

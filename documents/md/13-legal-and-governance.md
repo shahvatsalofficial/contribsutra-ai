@@ -54,7 +54,7 @@ The tool must not be used to automate unsolicited pull requests or issues, to ev
 
 | Area | Position |
 |---|---|
-| Open-source license compatibility | Apache-2.0, no dependencies, no copyleft content |
+| Open-source license compatibility | Apache-2.0, no runtime dependencies, no copyleft content |
 | Export, sanctions, safety-critical use | Analysis-only tool; not a substitute for professional review |
 | Accessibility | Reports use semantic tables, labelled headings, light/dark and reduced-motion support; a human audit with assistive technology has not been performed |
 | AI regulation | The CLI contains no model; skills are instructions for a host agent chosen by the user, who remains responsible for that host's terms |

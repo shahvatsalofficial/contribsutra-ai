@@ -5,7 +5,7 @@ Every check below is a GitHub Actions workflow in `.github/workflows/`. A workfl
 | Workflow | When | What it checks |
 |---|---|---|
 | `ci.yml` | push, pull request | Tests, doctor, demo and audit on Linux and Windows; clean install of the packed tarball; token-pattern scan |
-| `quality.yml` | push, pull request | actionlint; every module parses; coverage floors; generated files are current; npm package contents and zero dependencies |
+| `quality.yml` | push, pull request | actionlint; every module parses; coverage floors; generated files are current; npm package contents and zero runtime dependencies |
 | `codeql.yml` | push, pull request, weekly | CodeQL `security-extended` for JavaScript and for the workflows themselves |
 | `dependency-review.yml` | pull request | Blocks a newly added dependency with a known vulnerability |
 | `scorecard.yml` | push to `main`, weekly | OpenSSF Scorecard; results go to code scanning |
@@ -13,7 +13,7 @@ Every check below is a GitHub Actions workflow in `.github/workflows/`. A workfl
 | `pages.yml` | push to `main` touching `documents/` | Publishes the documentation site |
 | `release.yml` | version tag | Tests, tag/version match, publish with provenance |
 
-`dependabot.yml` proposes weekly updates of the pinned actions.
+`dependabot.yml` proposes weekly updates of the pinned actions and of `fast-check`.
 
 ## Workflow rules (enforced by `tests/workflows.test.mjs`)
 
@@ -31,7 +31,7 @@ Secret scanning, push protection, Dependabot alerts and branch protection are sw
 
 ## Scorecard items left open
 
-Some OpenSSF Scorecard findings reflect the project's situation, not a file: a young repository, a single maintainer (no second reviewer), no registered best-practices badge, no coverage-guided fuzzer, and a CI smoke test that installs the freshly packed tarball on purpose.
+Some OpenSSF Scorecard findings reflect the project's situation, not a file that can be edited into a perfect score: the repository is younger than 90 days, one person maintains it, the Best Practices badge is still in progress, and the public Branch-Protection check cannot read classic rules. Property tests import `fast-check`. That is what the Fuzzing check looks for. The public Fuzzing score stays at the last published run until the next scan. The packed CLI is still run from the tarball, with no `npm install`.
 
 ## Not covered
 
