@@ -13,9 +13,11 @@ Release tags and the npm trusted-publishing workflow are available to the mainta
 
 ## Decisions
 
-Changes to `main` go through a pull request. Branch protection requires the status checks named in `docs/QUALITY_GATES.md`, includes administrators, and blocks force-push and branch deletion. A pull request does not require a second approving review.
+Changes to `main` go through a pull request. A repository ruleset on `main` blocks force-push and branch deletion, requires the status checks named in `docs/QUALITY_GATES.md`, and has no bypass actors, so administrators follow the same rules. The classic branch protection rule stays in place with the same status checks.
 
-The maintainer decides what merges. A review from `vatsalshah-ai` is requested by `CODEOWNERS` and is not a second required approval.
+One approving review is required. `vatsalshah-ai` is the reviewer in `.github/CODEOWNERS`. The author of the pull request does not satisfy that review.
+
+Two required reviews and last-push approval are off. This project has two logins and one maintainer. Turning both of those on can make a merge impossible.
 
 ## Code review
 
@@ -25,7 +27,7 @@ A review checks three things:
 2. Tests cover the changed behavior, and `npm test` is the suite that must pass.
 3. Generated files under `documents/` and `examples/` are rebuilt when their sources change.
 
-Acceptable means those three checks hold and the required GitHub Actions checks are green. The author may merge their own pull request. That is the current rule. It is not a two-person review rule.
+Acceptable means those three checks hold and the required GitHub Actions checks are green. The author does not merge without `vatsalshah-ai`'s approval. The rule applies to pull requests opened after the ruleset. It does not add reviews to pull requests that already merged, and it is not a claim that half the project's history was reviewed by a second person.
 
 ## Security reports
 
