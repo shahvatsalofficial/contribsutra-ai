@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import http from 'node:http';
 import {timingSafeEqual, createHash} from 'node:crypto';
 import {readReport} from '../core/verify.mjs';

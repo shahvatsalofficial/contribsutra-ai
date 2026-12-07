@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import {createHash} from 'node:crypto';
 import {open, lstat, realpath} from 'node:fs/promises';
 import {constants} from 'node:fs';

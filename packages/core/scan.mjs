@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import path from 'node:path';
 import {readdir, lstat} from 'node:fs/promises';
 import {existingRoot, within, parsedJSON, safeText, reportSeal, lineOf} from './util.mjs';

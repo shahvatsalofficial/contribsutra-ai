@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 // Prepares a release: bumps every version field, regenerates generated files and runs the checks.
 // It never commits, tags, pushes or publishes. Usage: npm run release:prep -- X.Y.Z
 import fs from 'node:fs';

@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

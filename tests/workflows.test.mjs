@@ -1,5 +1,9 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -46,4 +50,8 @@ test('macOS never blocks a push or pull request', async () => {
     if (f === 'macos.yml') assert.match(text, /^on:\n  workflow_dispatch:\npermissions:/m);
     else assert.doesNotMatch(text, /macos-/, f);
   }
+});
+test('source files carry the copyright and SPDX lines', () => {
+  const run = spawnSync(process.execPath, ['scripts/style-check.mjs'], {cwd: root, encoding: 'utf8'});
+  assert.equal(run.status, 0, run.stderr);
 });
