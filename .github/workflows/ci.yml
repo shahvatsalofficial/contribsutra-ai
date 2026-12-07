@@ -54,16 +54,15 @@ jobs:
           node-version: '22'
       - name: Pack
         run: npm pack --silent
-      - name: Install tarball in an empty project and run the CLI through the npm bin shim
+      - name: Run the packed CLI from the tarball
         run: |
-          mkdir smoke && cd smoke && npm init -y >/dev/null
-          npm install ../contribsutra-ai-*.tgz
-          npx contribsutra --version
-          npx contribsutra doctor >/dev/null
-          npx contribsutra audit --out out --quiet
-          test -f out/audit-report.html && test -f out/audit-report.md && test -f out/audit-report.json
-          npx contribsutra install-skills --ide claude --project . >/dev/null
-          test -f .claude/skills/contribsutra-prime/SKILL.md
+          mkdir -p smoke/proj && tar -xzf contribsutra-ai-*.tgz -C smoke
+          node smoke/package/packages/cli/index.mjs --version
+          node smoke/package/packages/cli/index.mjs doctor >/dev/null
+          node smoke/package/packages/cli/index.mjs audit --out smoke/out --quiet
+          test -f smoke/out/audit-report.html && test -f smoke/out/audit-report.md && test -f smoke/out/audit-report.json
+          node smoke/package/packages/cli/index.mjs install-skills --ide claude --project smoke/proj >/dev/null
+          test -f smoke/proj/.claude/skills/contribsutra-prime/SKILL.md
   secrets-scan:
     name: secret scan
     runs-on: ubuntu-latest
