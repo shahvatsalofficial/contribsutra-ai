@@ -6,7 +6,7 @@
 Apache-2.0 for all original code, skills, schemas, rules and documentation (see `LICENSE`). It includes an express patent grant and a warranty disclaimer (sections 3, 7, 8, 9). Keep `NOTICE` when redistributing.
 
 ## What ships
-- **No third-party code:** zero runtime and zero development npm dependencies; Node.js built-ins only.
+- **No third-party runtime code:** the published package has zero runtime dependencies and uses Node.js built-ins only. Property tests use `fast-check` (MIT), a development dependency that `npm install` of the published package does not install.
 - **No datasets or model weights.** Fixtures are small synthetic files written for tests. Nothing is downloaded at install or run time.
 - **No external resources in reports:** inline CSS only; no fonts, scripts, trackers or CDN calls.
 

@@ -31,6 +31,8 @@ jobs:
         run: git ls-files -z '*.mjs' | xargs -0 -n1 node --check
       - name: Copyright and SPDX lines
         run: node scripts/style-check.mjs
+      - name: Install the test dependency
+        run: npm ci
       - name: Tests with coverage floors
         run: npm run coverage
   generated-files:
@@ -63,14 +65,16 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
-      - name: Only intended files are published and there are no dependencies
+      - name: Only intended files are published and there are no runtime dependencies
         run: |
           npm pack --dry-run --json > pack.json
           node -e '
             const files = require("./pack.json")[0].files.map(f => f.path);
             const bad = files.filter(f => /(^|\/)(\.env|\.npmrc|id_rsa|steering\/|tests\/|\.scratch\/)|\.(pem|key)$/.test(f));
             const p = require("./package.json");
-            const deps = Object.keys({...p.dependencies, ...p.devDependencies, ...p.optionalDependencies, ...p.peerDependencies});
-            if (bad.length || deps.length) { console.error({bad, deps}); process.exit(1); }
-            console.log(files.length + " files, 0 dependencies");
+            const runtime = Object.keys({...p.dependencies, ...p.optionalDependencies, ...p.peerDependencies});
+            const dev = Object.keys(p.devDependencies || {});
+            const devOk = dev.length === 1 && dev[0] === "fast-check";
+            if (bad.length || runtime.length || !devOk) { console.error({bad, runtime, dev}); process.exit(1); }
+            console.log(files.length + " files, 0 runtime dependencies, dev: fast-check");
           '

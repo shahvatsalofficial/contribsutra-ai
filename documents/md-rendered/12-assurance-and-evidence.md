@@ -6,11 +6,12 @@
 
 ```bash
 git clone https://github.com/shahvatsalofficial/contribsutra-ai && cd contribsutra-ai
-npm test                                  # runs the suite; no dependencies to install
+npm ci                                    # installs fast-check for the property tests
+npm test                                  # runs the suite
 node packages/cli/index.mjs audit --out /tmp/audit
 sha256sum -c /tmp/audit/SHA256SUMS.txt    # on Linux; use Get-FileHash on Windows
 npm pack --dry-run                        # exactly what would be published
-npm ls --all                              # no dependencies
+npm ls --omit=dev                         # no runtime dependencies
 git grep -nE "fetch\(|https?\.request|net\.connect" packages     # only loopback requests in the audit check and tests
 ```
 

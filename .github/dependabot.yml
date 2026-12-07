@@ -1,6 +1,13 @@
 version: 2
 updates:
-  # There are no npm dependencies; only the pinned GitHub Actions need updates.
+  # fast-check is the only npm package, and it is a development dependency.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: ci
   - package-ecosystem: github-actions
     directory: /
     schedule:
