@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import {safeText, reportSeal} from './util.mjs';
 
 export const MODES = ['guided', 'collaborative', 'self-directed'];

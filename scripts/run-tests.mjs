@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 // Cross-platform test runner: cmd.exe does not expand shell globs on Node 20.
 import fs from 'node:fs';
 import path from 'node:path';

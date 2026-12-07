@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Governance and assurance:** `GOVERNANCE.md` records the current roles and review rule. `docs/ASSURANCE_CASE.md` and `docs/SECURITY_REVIEW.md` record the security argument and the 2026-12-08 code reading. Neither document claims a second release key.
+- **Source notices:** each `.mjs` file carries a copyright line and `SPDX-License-Identifier: Apache-2.0`. `scripts/style-check.mjs` enforces that in the quality workflow.
+
 ## 0.2.3 — 2026-12-04
 - **Logo:** `assets/logo.svg` is used by the README, the documentation site header, footer and favicon, and is included in the npm package.
 - **Clean-tree rule:** scratch files are deleted in the session that made them (`AGENTS.md`, `.agents/skills/clean-tree`, Kiro pointer). The Node badge reads 22+.

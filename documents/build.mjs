@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 // Builds the documentation website into documents/html from documents/md. Dependency-free.
 // Light theme by default; dark by toggle (remembered). Run `npm run proof` first so the numbers are current.
 // Directives in Markdown (alone on a line): {{svg:name}} {{flow:name}} {{chart:name}} {{checks}}; plain {{VARS}} are filled from docs/proof.

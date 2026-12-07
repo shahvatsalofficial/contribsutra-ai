@@ -29,6 +29,8 @@ jobs:
           node-version: '24'
       - name: Every module parses
         run: git ls-files -z '*.mjs' | xargs -0 -n1 node --check
+      - name: Copyright and SPDX lines
+        run: node scripts/style-check.mjs
       - name: Tests with coverage floors
         run: npm run coverage
   generated-files:

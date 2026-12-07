@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import {markdownSafe, escapeHtml as esc, checkSeal} from '../core/util.mjs';
 import {VERSION} from '../core/version.mjs';
 

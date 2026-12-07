@@ -1,3 +1,6 @@
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 // Regenerates docs/proof/*: a real test run (TAP + summary), the environment, CLI transcripts and a seeded fuzz run.
 // Nothing here is hand-edited. Run: npm run proof
 import fs from 'node:fs';

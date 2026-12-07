@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Copyright the ContribSutra AI contributors.
+// SPDX-License-Identifier: Apache-2.0
+
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {realpathSync} from 'node:fs';
 import path from 'node:path';
