@@ -49,6 +49,8 @@ test('no unfilled placeholders or unknown directives remain', async () => {
 });
 test('docs pages contain diagrams, charts and flowcharts', async () => {
   const arch = await readFile(path.join(html, '05-architecture.html'), 'utf8');
+  assert.match(arch, /externalNetwork/);
+  assert.match(arch, /policies\/permissions\.json/);
   assert.ok((arch.match(/<svg class="dia"/g) || []).length >= 6);
   const scn = await readFile(path.join(html, '04-real-world-scenarios.html'), 'utf8');
   assert.ok((scn.match(/<ol class="flow/g) || []).length >= 9);

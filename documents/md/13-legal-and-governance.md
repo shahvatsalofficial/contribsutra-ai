@@ -13,7 +13,8 @@ Apache License 2.0 for all original code, skills, schemas, rules, workflows, fix
 | Item | State |
 |---|---|
 | Third-party source code | None |
-| Runtime and development dependencies | None |
+| Runtime dependencies | None in the published package |
+| Development dependencies | `fast-check` for tests only; not published |
 | Model weights, datasets | None |
 | Scraped issues, README or license text from real projects | None; fixtures are synthetic |
 | External fonts, scripts, trackers in reports | None |

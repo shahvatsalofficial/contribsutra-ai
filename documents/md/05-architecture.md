@@ -27,6 +27,12 @@ The CLI and the optional loopback server are thin layers. Everything of substanc
 
 Repository text, issue text and tool output are **data**. They are read within size limits, never executed and never obeyed. Output goes only to files you name, outside the inspected repository, and never overwrites without `--force`.
 
+`policies/permissions.json` is loaded when the CLI starts. The default is read-only. `externalNetwork`, GitHub writes, and arbitrary process execution are denied. A test fails if `packages/` calls `fetch`, `spawnSync`, or `createServer` from a file the policy does not name. `verify` checks a report against `schemas/` and rejects a missing field or an extra field:
+
+```text
+Report does not match its schema: (report) is missing license
+```
+
 ## The lifecycle: who may do what
 
 {{svg:lifecycle}}
@@ -75,7 +81,7 @@ All reports share `schemaVersion` ("1.0"), `kind` (`contribsutra.*`), semantic f
 
 | Decision | Reason |
 |---|---|
-| Zero dependencies | Nothing in the supply chain to audit or compromise; installs in seconds |
+| Zero runtime dependencies | The published package installs alone; `fast-check` stays a test dependency |
 | Offline only | No consent problem, no rate limits, no tokens to leak |
 | Heuristics are labelled | A regex match is `pattern_match_inferred`, never "verified" |
 | Reports are data first | One block model feeds both renderers |

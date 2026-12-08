@@ -18,9 +18,9 @@ The same steps for a person or any AI tool. Steps marked **Owner OK** change som
 
 ## 2. Review and merge (**Owner OK**)
 
-1. Commit, push the branch, open a pull request.
-2. Wait for CI. Every job must pass. macOS is not part of CI; the `macOS (manual)` workflow can be started by hand. If it was not run, say macOS is not verified.
-3. Merge to `main`.
+1. Commit, push the branch, open a pull request. Claude Code, Cursor and Antigravity use the same branch prefixes (`claude/`, `cursor/`, `antigravity/`) and this checklist.
+2. Wait for CI. Every required job must pass. macOS is not part of CI; the `macOS (manual)` workflow can be started by hand. If it was not run, say macOS is not verified.
+3. `main` requires one approving review from a code owner. The account that opened the pull request cannot approve it. Do not merge, tag, or publish until that review exists and the required checks are green. One release plan stays one version: do not bump or tag while other tasks in that plan are still open, unless the owner narrowed the release.
 
 ## 3. Publish (**Owner OK**, cannot be cleanly undone)
 

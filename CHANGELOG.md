@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Schemas and permissions:** reports are checked against `schemas/` on write, verify, and render. A missing field, an extra field, or a wrong boolean, integer, string, or array fails verify. `policies/permissions.json` is loaded at startup and a test fails if `packages/` exceeds it.
+- **Docs accuracy:** the published package has zero runtime dependencies. `fast-check` is a test dependency and is not published. Actions are pinned to commit SHAs. The release steps name the one code-owner review.
 - **Branch rules:** `main` has a repository ruleset. One approving review is required. Two required reviews and last-push approval stay off.
 - **Property tests:** `tests/fuzz.test.js` uses `fast-check` to check `safeText` and token redaction. It is a development dependency. The published package still has zero runtime dependencies.
 - **Governance and assurance:** `GOVERNANCE.md` records the current roles and review rule. `docs/ASSURANCE_CASE.md` and `docs/SECURITY_REVIEW.md` record the security argument and the 2026-12-08 code reading. Neither document claims a second release key.

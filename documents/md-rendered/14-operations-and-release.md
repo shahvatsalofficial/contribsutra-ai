@@ -41,8 +41,8 @@ Results are whatever the Actions history shows. This document does not assert th
 
 1. Add the version section to `CHANGELOG.md`.
 2. `npm run release:prep -- X.Y.Z` bumps version fields, regenerates proof, samples and this site, and runs the tests. It never publishes.
-3. Open a pull request; merge when CI is green.
-4. Tag `vX.Y.Z`. The Release workflow publishes with provenance through trusted publishing.
+3. Open a pull request. `main` requires the status checks and one approving review from a code owner. The author cannot approve their own pull request. Merge only after that review and a green CI run.
+4. Tag `vX.Y.Z` only after the pull request is on `main`. The Release workflow publishes with provenance through trusted publishing.
 5. Verify with `npx contribsutra-ai@X.Y.Z --version` and record the result in `steering/state.md`.
 
 The full checklist is `docs/RELEASE_CHECKLIST.md`. Claude Code, Cursor and Antigravity all follow it through the shared `AGENTS.md`.
@@ -53,4 +53,4 @@ The full checklist is `docs/RELEASE_CHECKLIST.md`. Claude Code, Cursor and Antig
 
 ## Supply chain
 
-Zero runtime and development dependencies. Actions are referenced by major version tag; pinning to commit SHAs is on the hardening backlog. No token is stored in the repository.
+The published package has zero runtime dependencies. Tests use one development dependency, `fast-check`, and that package is not published. GitHub Actions are pinned to a commit SHA, with the version written beside the pin. No token is stored in the repository.

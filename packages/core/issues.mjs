@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {readFile} from 'node:fs/promises';
+import {assertSnapshot} from './schema.mjs';
 import {sha256, parsedJSON, safeText, reportSeal} from './util.mjs';
 
 export async function loadIssueSnapshot(file) {
   const b = await readFile(file);
   if (b.length > 512 * 1024) throw new Error('Issue snapshot too large');
   const raw = parsedJSON(b.toString('utf8'), 'Issue snapshot');
+  assertSnapshot(raw);
   if (!Array.isArray(raw) || raw.length > 250) throw new Error('Issue snapshot must be an array of at most 250 issues');
   return {issues: raw, sourceHash: sha256(b)};
 }
