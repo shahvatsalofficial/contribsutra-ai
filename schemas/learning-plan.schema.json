@@ -45,7 +45,16 @@
         "collaborative",
         "self-directed"
       ]
-    }
+    },
+    "issue": {},
+    "maintainerApprovalRecommended": {},
+    "blocked": {},
+    "blockedReasons": {},
+    "policyReminders": {},
+    "lifecycle": {},
+    "steps": {},
+    "references": {},
+    "limitations": {}
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

@@ -46,7 +46,7 @@ Several tools share one repository. Assume another tool, or a person, changed fi
 
 1. **Start:** `git status` and `git pull --ff-only`. Uncommitted changes you did not make belong to someone else. Do not discard, stash or commit them. Ask.
 2. **One writer per working folder.** If two tools must work at once, use separate clones or `git worktree`.
-3. **Branch** for each task: `claude/<topic>`, `cursor/<topic>` or `antigravity/<topic>`. Open a pull request. Merge to `main` only when CI is green and the owner agrees.
+3. **Branch** for each task: `claude/<topic>`, `cursor/<topic>` or `antigravity/<topic>`. Open a pull request. `main` requires green CI and one approving review from a code owner (`vatsalshah-ai`). The author cannot approve their own pull request. Merge only when both are true and the owner agrees. Do not tag or publish until that merge is on `main`.
 4. **Small commits** that say what changed and why. Add your tool's co-author line if it has one.
 5. **Stop:** run `npm test`, then update `steering/state.md` and add one line to `steering/log.md`. Say what you did not verify. Do not commit `steering/`.
 

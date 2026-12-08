@@ -11,6 +11,8 @@ import {environmentDoctor} from '../core/doctor.mjs';
 import {loadIssueSnapshot, rankIssues} from '../core/issues.mjs';
 import {createLearningPlan, checkPullRequest} from '../core/plan.mjs';
 import {readReport, verifyReport} from '../core/verify.mjs';
+import {assertSchema} from '../core/schema.mjs';
+import {loadPolicy} from '../core/policy.mjs';
 import {enforceOutputOutside, existingRoot, parsedJSON, sha256, checkSeal, reportSeal, signReport} from '../core/util.mjs';
 import {asFileFormats, renderMarkdown, renderHtml} from '../reporting/index.mjs';
 import {installSkills, listSkillNames, verifySkills, updateSkills, uninstallSkills} from '../core/install.mjs';
@@ -58,6 +60,7 @@ const skillsOf = opts => (opts.skills || '').split(',').map(s => s.trim()).filte
 const num = (v, name) => { const n = Number(v); if (!Number.isSafeInteger(n) || n < 1) throw new Error(`--${name} must be a positive integer`); return n; };
 
 async function writeAll(dir, name, report, {force = false} = {}) {
+  assertSchema(report);
   const files = asFileFormats(report);
   await mkdir(dir, {recursive: true});
   const flag = force ? 'w' : 'wx';
@@ -121,6 +124,7 @@ const COMMAND_HELP = {
 };
 
 export async function main(argv = process.argv.slice(2)) {
+  loadPolicy();
   const cmd = argv[0] && !argv[0].startsWith('-') ? argv[0] : null;
   const {opts} = parse(cmd ? argv.slice(1) : argv);
   if (cmd) rejectUnknown(cmd, opts);
@@ -168,6 +172,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
     case 'render': {
       const input = await readReport(needed(opts, 'report'));
+      assertSchema(input);
       if (!checkSeal(input)) throw new Error('Report integrity check failed; refusing to render');
       const format = opts.format || 'md';
       if (!['md', 'html'].includes(format)) throw new Error('--format must be md or html');
@@ -185,9 +190,10 @@ export async function main(argv = process.argv.slice(2)) {
       await mkdir(dir, {recursive: true});
       const sums = [];
       const put = async (name, text) => { await writeFile(path.join(dir, name), text); sums.push(`${sha256(Buffer.from(text))}  ${name}`); };
-      for (const [name, art] of Object.entries(artifacts)) await put(name, JSON.stringify(art, null, 2) + '\n');
+      for (const [name, art] of Object.entries(artifacts)) { assertSchema(art); await put(name, JSON.stringify(art, null, 2) + '\n'); }
       const withHashes = {...summary, artifacts: Object.fromEntries(sums.map(l => { const [h, n] = l.split('  '); return [n, h]; }))};
       const final = reportSeal(withHashes); // artifact hashes added after sealing: re-seal so the file is self-consistent
+      assertSchema(final);
       await put('audit-report.json', JSON.stringify(final, null, 2) + '\n');
       await put('audit-report.md', renderMarkdown(final));
       await put('audit-report.html', renderHtml(final));

@@ -29,8 +29,21 @@
       "required": [
         "hash"
       ]
-    }
+    },
+    "product": {},
+    "sourceDirectory": {},
+    "git": {},
+    "license": {},
+    "policySignals": {},
+    "package": {},
+    "ecosystems": {},
+    "runtimeRequirements": {},
+    "documentedCommands": {},
+    "ci": {},
+    "untrustedInstructionPatterns": {},
+    "limitations": {},
+    "recommendations": {}
   },
-  "additionalProperties": true,
+  "additionalProperties": false,
   "$id": "https://github.com/shahvatsalofficial/contribsutra-ai/schemas/repository-scan.schema.json"
 }

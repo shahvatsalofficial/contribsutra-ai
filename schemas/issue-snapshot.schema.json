@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "array",
-  "maxItems": 250,
+  "maxItems": 2000,
   "items": {
     "type": "object",
     "required": [

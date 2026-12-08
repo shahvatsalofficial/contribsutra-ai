@@ -4,6 +4,7 @@
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {gunzipSync} from 'node:zlib';
+import {assertSnapshot} from './schema.mjs';
 import {sha256, parsedJSON, safeText, reportSeal} from './util.mjs';
 import {looksLikeInstruction} from './untrusted.mjs';
 
@@ -28,6 +29,7 @@ export async function loadIssueSnapshot(file) {
     ? text.split(/\r?\n/).filter(Boolean).map((line, i) => { try { return JSON.parse(line); } catch { throw new Error(`Issue snapshot line ${i + 1} must contain valid JSON`); } })
     : parsedJSON(text, 'Issue snapshot');
   if (!Array.isArray(raw) || raw.length > 2000) throw new Error('Issue snapshot must be an array of at most 2000 issues');
+  assertSnapshot(raw);
   return {issues: raw.map(capBody), sourceHash: sha256(original)};
 }
 const BEGINNER = new Set(['good first issue', 'good first bug', 'beginner', 'e easy', 'newbie', 'up for grabs', 'first timers only']);

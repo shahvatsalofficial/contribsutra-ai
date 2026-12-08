@@ -50,7 +50,15 @@
           }
         }
       }
-    }
+    },
+    "issueNumber": {},
+    "aiAssistance": {},
+    "changedFiles": {},
+    "statements": {},
+    "channels": {},
+    "checklist": {},
+    "description": {},
+    "references": {}
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

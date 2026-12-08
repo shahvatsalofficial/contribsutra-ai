@@ -67,7 +67,7 @@ gh api --paginate "repos/OWNER/REPO/issues?state=open&per_page=100" > issues.jso
 | `issues` | Ranks an issue snapshot with reasons; **declines** closed, assigned, locked, security-sensitive, prompt-injection and large-scope issues; flags duplicates, stale and under-specified issues. Beginner labels include `good-first-issue`, `beginner`, `E-easy`, `up-for-grabs` and `good-first-bug` | Offline snapshot, not live GitHub |
 | `plan` | Six small learning steps, with hints, acceptance checks and human review points; three modes (`guided`, `collaborative`, `self-directed`) | `PLANNED_NOT_EXECUTED` |
 | `pr-check` | A PR packet that keeps *verified*, *user-reported*, *inferred* and *not run* separate, plus a draft description you rewrite yourself | Test claims stay `unverified_external_claim` |
-| `verify` / `render` | Detects tampered reports; renders sealed JSON to Markdown/HTML. New seals use canonical JSON (RFC 8785). Older seals still verify | SHA-256 seal |
+| `verify` / `render` | Detects tampered reports and reports that do not match `schemas/`; renders sealed JSON to Markdown/HTML. New seals use canonical JSON (RFC 8785). Older seals still verify | SHA-256 seal and the JSON schema |
 | `audit` | Independent audit pack (HTML + MD + JSON) with 30 adversarial checks and a negative control | See below |
 | `install-skills` | Copies the 25 skills into `.claude/skills`, `.cursor/skills`, `.agents/skills`, `.gemini/skills` or `.github/skills`. `--list`, `--verify`, `--update`, `--uninstall` manage that pack only. A first copy refuses to overwrite | Copy verified by hash, host activation not verified |
 | `serve` | Localhost-only, read-only report endpoint with bearer token | Not a public service |
