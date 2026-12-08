@@ -31,7 +31,7 @@ Secret scanning, push protection, Dependabot alerts and branch protection are sw
 
 ## Scorecard items left open
 
-Some OpenSSF Scorecard findings reflect the project's situation, not a file that can be edited into a perfect score: the repository is younger than 90 days, one person maintains it, the Best Practices badge is still in progress, and the public Branch-Protection check cannot read classic rules. Property tests import `fast-check`. That is what the Fuzzing check looks for. The public Fuzzing score stays at the last published run until the next scan. The packed CLI is still run from the tarball, with no `npm install`.
+The public Scorecard run on 2026-12-08T19:24:41Z scored 7.7. That is not 10. Fuzzing is 10 because `tests/fuzz.test.js` imports `fast-check`. Branch-Protection is 4: ruleset 28970049 is public, and a 10 still needs two approving reviews plus last-push approval, which stay off so the only maintainer can merge after the one required review. Code-Review is 1. SAST is 9. CII-Best-Practices is 2 because badge 17685 is still in progress (passing 76%, silver 73%, gold 65% on 2026-12-07T20:16:58Z). Gold is not earned. Maintained is 0 until 2027-02-13. Contributors is 0. The packed CLI is run from the tarball, with no `npm install`.
 
 ## Not covered
 

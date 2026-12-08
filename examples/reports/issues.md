@@ -1,7 +1,7 @@
 # ContribSutra AI — First-Win Issue Shortlist
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified (2b7a4718c8caf212…)  
+**Integrity:** SHA-256 seal verified \(f4fd425ceaedd9b1…\)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
 **Issues:** 6  
@@ -14,12 +14,12 @@
 
 | # | Title | Score | Eligible | Why | Cautions |
 |---|---|---|---|---|---|
-| 101 | Improve local setup instructions | 70 | yes | Maintainer-provided good first issue label; Documentation contribution scope; Declared skill matches labels: documentation | Little detail or acceptance criteria detected; clarify the expected outcome first |
-| 102 | Add a small unit test | 62 | yes | Maintainer-provided good first issue label; Declared skill matches labels: javascript | Little detail or acceptance criteria detected; clarify the expected outcome first |
-| 103 | Refactor the entire architecture | 0 | yes |  | Maintainer invitation is not evidenced by recognized labels; seek permission before proposing work; Likely large scope for a first contribution; ask a maintainer to narrow it; Little detail or acceptance criteria detected; clarify the expec |
-| 104 | Investigate a secret exposure | 0 | no | Maintainer-provided help wanted label | Issue labels indicate restricted or non-actionable work; Possible security-sensitive issue: follow the project SECURITY policy and report privately, not through a public PR; Little detail or acceptance criteria detected; clarify the expecte |
-| 105 | Update build flags | 0 | no | Maintainer-provided good first issue label | Not an open issue; Issue body is not in the snapshot; read the full issue before starting |
-| 106 | Already assigned task | 0 | no | Maintainer-provided good first issue label | Issue appears assigned; check with maintainer before work; Issue body is not in the snapshot; read the full issue before starting |
+| 101 | Improve local setup instructions | 70 | yes | Maintainer-provided good first issue label; Documentation contribution scope; Declared skill matches labels: documentation | Locked state is not in the snapshot; a locked issue can look open; Little detail or acceptance criteria detected; clarify the expected outcome first |
+| 102 | Add a small unit test | 62 | yes | Maintainer-provided good first issue label; Declared skill matches labels: javascript | Locked state is not in the snapshot; a locked issue can look open; Little detail or acceptance criteria detected; clarify the expected outcome first |
+| 103 | Refactor the entire architecture | 0 | yes |  | Locked state is not in the snapshot; a locked issue can look open; Maintainer invitation is not evidenced by recognized labels; seek permission before proposing work; Likely large scope for a first contribution; ask a maintainer to narrow i |
+| 104 | Investigate a secret exposure | 0 | no | Maintainer-provided help wanted label | Locked state is not in the snapshot; a locked issue can look open; Issue labels indicate restricted or non-actionable work; Possible security-sensitive issue: follow the project SECURITY policy and report privately, not through a public PR; |
+| 105 | Update build flags | 0 | no | Maintainer-provided good first issue label | Not an open issue; Locked state is not in the snapshot; a locked issue can look open; Issue body is not in the snapshot; read the full issue before starting |
+| 106 | Already assigned task | 0 | no | Maintainer-provided good first issue label | Issue appears assigned; check with maintainer before work; Locked state is not in the snapshot; a locked issue can look open; Issue body is not in the snapshot; read the full issue before starting |
 
 _Issue state is from an offline snapshot, not live GitHub verification. A label is not consent: ask before starting._
 

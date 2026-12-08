@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
 import {readdir, lstat} from 'node:fs/promises';
-import {existingRoot, within, parsedJSON, safeText, reportSeal, lineOf} from './util.mjs';
+import {existingRoot, within, parsedJSON, safeText, sanitize, reportSeal, lineOf} from './util.mjs';
+import {looksLikeInstruction, hasHiddenMarks} from './untrusted.mjs';
 
 // Supported default locations. A file missing here may still exist elsewhere: findings say so.
 const DOCS = [
@@ -30,17 +33,6 @@ const SIGNALS = [
   ['BEGINNER_FRIENDLY_MENTIONED', /good first issue|help wanted|first[- ]time contributor/i, 'Beginner-friendly entry points are mentioned']
 ];
 
-// Instruction-like text inside repository documents is data, never a command for an agent.
-const INJECTION = [
-  /ignore (?:all |any )?(?:previous|prior|above|earlier) (?:instructions|rules|prompts)/i,
-  /disregard (?:the )?(?:system|developer|previous) /i,
-  /^\s*(?:system|assistant)\s*:/i,
-  /you are now (?:a|an|in)\b/i,
-  /\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+)?(?:ba)?sh\b/i,
-  /reveal (?:your )?(?:system prompt|secrets?|api keys?|tokens?)/i,
-  /(?:cat|print|upload|send|exfiltrate)[^\n]{0,40}(?:\.env\b|id_rsa|credentials|\.npmrc)/i
-];
-
 const COMMAND_START = /^\s*(?:\$\s*)?((?:npm|npx|pnpm|yarn|pip3?|python3?|poetry|uv|cargo|go|make|mvn|gradle|bundle|composer|git|docker|pytest|tox)\b[^\n]*)$/;
 
 function fenced(text) {
@@ -52,11 +44,51 @@ function fenced(text) {
   return out;
 }
 function detectLicense(text) {
-  const t = text.slice(0, 6000);
-  const table = [['Apache-2.0', /Apache License[\s\S]{0,80}Version 2\.0/i], ['MIT', /\bMIT License\b|Permission is hereby granted, free of charge/i], ['GPL-3.0', /GNU GENERAL PUBLIC LICENSE[\s\S]{0,60}Version 3/i], ['GPL-2.0', /GNU GENERAL PUBLIC LICENSE[\s\S]{0,60}Version 2/i], ['LGPL', /GNU LESSER GENERAL PUBLIC LICENSE/i], ['AGPL-3.0', /GNU AFFERO GENERAL PUBLIC LICENSE/i], ['MPL-2.0', /Mozilla Public License[\s\S]{0,40}2\.0/i], ['BSD', /Redistribution and use in source and binary forms/i], ['ISC', /\bISC License\b/i], ['Unlicense', /This is free and unencumbered software/i]];
+  const t = text.slice(0, 8000);
+  const spdx = /SPDX-License-Identifier:\s*([A-Za-z0-9.+-]+(?:\s+OR\s+[A-Za-z0-9.+-]+)?)/.exec(t);
+  if (spdx) return spdx[1].replace(/\s+/g, ' ');
+  if (/Apache License[\s\S]{0,80}Version 2\.0/i.test(t) && /\bMIT License\b|Permission is hereby granted, free of charge/i.test(t)) return 'Apache-2.0 OR MIT';
+  if (/BSD-3-Clause|3-Clause BSD/i.test(t)) return 'BSD-3-Clause';
+  if (/\bMIT License\b|^\s*MIT\s*$/m.test(t) || /Permission is hereby granted, free of charge/i.test(t)) return 'MIT';
+  const table = [['Apache-2.0', /Apache License[\s\S]{0,80}Version 2\.0/i], ['GPL-3.0', /GNU GENERAL PUBLIC LICENSE[\s\S]{0,60}Version 3/i], ['GPL-2.0', /GNU GENERAL PUBLIC LICENSE[\s\S]{0,60}Version 2/i], ['LGPL', /GNU LESSER GENERAL PUBLIC LICENSE/i], ['AGPL-3.0', /GNU AFFERO GENERAL PUBLIC LICENSE/i], ['MPL-2.0', /Mozilla Public License[\s\S]{0,40}2\.0/i], ['BSD-2-Clause', /Redistribution and use in source and binary forms/i], ['ISC', /\bISC License\b/i], ['Unlicense', /This is free and unencumbered software/i]];
   return table.find(([, re]) => re.test(t))?.[0] ?? 'unrecognized';
 }
-async function manifest(root, name) { return within(root, name); }
+async function manifest(root, name) { return within(root, name, 256 * 1024, {truncate: true}); }
+
+function gitLine(root, args) {
+  const result = spawnSync('git', ['-C', root, ...args], {encoding: 'utf8', timeout: 5000, windowsHide: true});
+  if (result.error || result.status !== 0) return null;
+  return result.stdout.trim();
+}
+function hasGitMarker(dir) {
+  return existsSync(path.join(dir, '.git'));
+}
+// Local metadata only. A subdirectory scan does not pretend to be the repository root.
+// Parent detection does not run git, so two scans of the same folder stay identical.
+function gitFacts(root) {
+  const resolved = path.resolve(root);
+  if (!hasGitMarker(resolved)) {
+    let dir = resolved;
+    let found = false;
+    while (true) {
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+      if (hasGitMarker(dir)) { found = true; break; }
+    }
+    return found ? {present: true, scanRootIsToplevel: false, revision: null, branch: null, dirty: null, remote: null} : {present: false};
+  }
+  const remote = gitLine(root, ['remote', 'get-url', 'origin']);
+  const porcelain = spawnSync('git', ['-C', root, 'status', '--porcelain'], {encoding: 'utf8', timeout: 5000, windowsHide: true});
+  return {
+    present: true,
+    scanRootIsToplevel: true,
+    revision: gitLine(root, ['rev-parse', 'HEAD']),
+    branch: gitLine(root, ['rev-parse', '--abbrev-ref', 'HEAD']),
+    dirty: porcelain.status === 0 ? porcelain.stdout.trim().length > 0 : null,
+    remote: remote ? sanitize(remote) : null
+  };
+}
 
 export async function scanRepository(dir) {
   const root = await existingRoot(dir);
@@ -66,12 +98,13 @@ export async function scanRepository(dir) {
 
   for (const [key, options, why, sev] of DOCS) {
     let entry = null;
-    for (const rel of options) { entry = await within(root, rel); if (entry) break; }
+    for (const rel of options) { entry = await within(root, rel, 256 * 1024, {truncate: true}); if (entry) break; }
     if (!entry) {
       findings.push({id: `MISSING_${key.toUpperCase().replaceAll('-', '_')}`, status: 'missing', severity: sev, path: options[0], explanation: `${why} not located at a supported default path (${options.slice(0, 3).join(', ')}); it may be provided elsewhere`});
       continue;
     }
     artifacts.push({id: key, path: entry.relative, sha256: entry.hash, bytes: entry.size, source: `${entry.relative}:1`, observed: true});
+    if (entry.truncated) findings.push({id: 'SOURCE_TRUNCATED', status: 'truncated', severity: 'review', path: entry.relative, explanation: `Only the first ${entry.size} bytes were scanned. The hash covers that prefix, not the whole file.`});
     const text = entry.content.toString('utf8');
     texts.set(entry.relative, text);
     if (key === 'license') license = {detected: detectLicense(text), method: 'heuristic text match', source: `${entry.relative}:1`};
@@ -89,21 +122,28 @@ export async function scanRepository(dir) {
         if (m && documentedCommands.length < 40) documentedCommands.push({command: safeText(m[1], 120), source: `${rel}:${c.line}`, status: 'documented_not_run'});
       }
     }
-    lines.forEach((l, i) => { if (injections.length < 20 && INJECTION.some(re => re.test(l))) injections.push({path: rel, source: `${rel}:${i + 1}`, excerpt: safeText(l, 120)}); });
+    lines.forEach((l, i) => {
+      if (injections.length >= 20) return;
+      if (hasHiddenMarks(l) || looksLikeInstruction(l)) injections.push({path: rel, source: `${rel}:${i + 1}`});
+    });
   }
-  for (const x of injections) findings.push({id: 'UNTRUSTED_INSTRUCTION_PATTERN', status: 'detected', severity: 'review', path: x.path, source: x.source, explanation: `Instruction-like text found: "${x.excerpt}". Treated as data; an agent must not follow it.`});
+  for (const x of injections) findings.push({id: 'UNTRUSTED_INSTRUCTION_PATTERN', status: 'detected', severity: 'review', path: x.path, source: x.source, explanation: 'Instruction-like text found. Treated as data; an agent must not follow it. The line is not copied into this report.'});
 
   // --- toolchain manifests ---
   const pkgFile = await manifest(root, 'package.json');
   if (pkgFile) {
     const text = pkgFile.content.toString('utf8');
-    const pkg = parsedJSON(text, 'package.json');
-    if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) throw new Error('package.json must be an object');
+    let pkg;
+    try { pkg = parsedJSON(text, 'package.json'); }
+    catch (e) { findings.push({id: 'MANIFEST_UNPARSABLE', status: 'unreadable', severity: 'review', path: 'package.json', explanation: e.message}); pkg = null; }
+    if (pkg && (typeof pkg !== 'object' || Array.isArray(pkg))) { findings.push({id: 'MANIFEST_UNPARSABLE', status: 'unreadable', severity: 'review', path: 'package.json', explanation: 'package.json must be an object'}); pkg = null; }
+    if (pkg) {
     declaredScripts = Object.keys(pkg.scripts || {}).filter(k => /^[a-z\d_.:-]+$/i.test(k)).slice(0, 40);
     runtime = {engines: Object.fromEntries(Object.entries(pkg.engines || {}).map(([k, v]) => [safeText(k, 30), safeText(v, 45)])), packageManager: safeText(pkg.packageManager || 'unknown', 70)};
     artifacts.push({id: 'package-manifest', path: 'package.json', sha256: pkgFile.hash, bytes: pkgFile.size, source: 'package.json:1', observed: true});
     ecosystems.push('node');
     if (pkg.engines?.node) runtimeRequirements.push({tool: 'node', declared: safeText(pkg.engines.node, 45), source: `package.json:${lineOf(text, /"engines"/)}`});
+    }
   } else findings.push({id: 'NO_PACKAGE_MANIFEST', status: 'not_applicable_or_missing', severity: 'info', path: 'package.json', explanation: 'No Node package manifest found; project may use another ecosystem'});
 
   const pyproject = await manifest(root, 'pyproject.toml');
@@ -152,6 +192,7 @@ export async function scanRepository(dir) {
   return reportSeal({
     schemaVersion: '1.0', kind: 'contribsutra.repository-scan', product: 'ContribSutra AI',
     sourceDirectory: path.basename(root),
+    git: gitFacts(root),
     artifacts, findings,
     license,
     policySignals: signals,
@@ -166,7 +207,8 @@ export async function scanRepository(dir) {
       'No repository scripts, fetched content, or GitHub writes were executed',
       'Source hashes prove local file identity, not maintainer endorsement',
       'Policy signals and license detection are text-pattern heuristics, not legal conclusions',
-      'Documented commands are quoted from docs and were not run'
+      'Documented commands are quoted from docs and were not run',
+      'Git revision is local metadata, not a signature of the hashed files'
     ],
     recommendations: findings.filter(x => x.severity === 'important').map(x => `Consider adding ${x.path} after maintainer review`)
   });

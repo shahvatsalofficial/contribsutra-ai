@@ -41,7 +41,7 @@ Results are whatever the Actions history shows. This document does not assert th
 
 1. Add the version section to `CHANGELOG.md`.
 2. `npm run release:prep -- X.Y.Z` bumps version fields, regenerates proof, samples and this site, and runs the tests. It never publishes.
-3. Open a pull request; merge when CI is green.
+3. Open a pull request; merge when CI is green. One release is one finished set of work. Do not tag or publish while items from that set are still open, and do not cut a second version to finish the same set.
 4. Tag `vX.Y.Z`. The Release workflow publishes with provenance through trusted publishing.
 5. Verify with `npx contribsutra-ai@X.Y.Z --version` and record the result in `steering/state.md`.
 
@@ -53,4 +53,4 @@ The full checklist is `docs/RELEASE_CHECKLIST.md`. Claude Code, Cursor and Antig
 
 ## Supply chain
 
-Zero runtime and development dependencies. Actions are referenced by major version tag; pinning to commit SHAs is on the hardening backlog. No token is stored in the repository.
+Zero runtime and development dependencies. GitHub Actions are pinned to commit SHAs, and a test fails if a workflow uses a floating tag. No token is stored in the repository.

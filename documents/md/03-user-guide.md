@@ -43,7 +43,7 @@ npx contribsutra-ai doctor --root ./the-repo
 Export open issues with the official GitHub CLI (this is your account, your choice):
 
 ```bash
-gh issue list --repo OWNER/REPO --state open --limit 100 --json number,title,state,labels,assignees,updatedAt,body > issues.json
+gh api --paginate "repos/OWNER/REPO/issues?state=open&per_page=100" > issues.json
 npx contribsutra-ai issues --issues issues.json --skills docs,javascript --as-of 2026-11-16T00:00:00Z --out ./reports/issues
 ```
 

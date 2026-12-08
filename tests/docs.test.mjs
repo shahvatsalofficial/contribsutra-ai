@@ -92,3 +92,18 @@ test('maintainer skills stay outside the 25-skill product pack', async () => {
   assert.match(await readFile(path.join(root, '.agents/skills/clean-tree/SKILL.md'), 'utf8'), /^---\r?\nname: clean-tree/);
   assert.match(await readFile(path.join(root, '.kiro/steering/clean-tree.md'), 'utf8'), /AGENTS\.md/);
 });
+test('version, Node range and skill count agree across the public docs', async () => {
+  const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  const readme = await readFile(path.join(root, 'README.md'), 'utf8');
+  const citation = await readFile(path.join(root, 'CITATION.cff'), 'utf8');
+  const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
+  const overview = await readFile(path.join(root, 'documents/md/01-overview.md'), 'utf8');
+  assert.equal(pkg.engines.node, '>=22');
+  assert.match(readme, /node-%E2%89%A522/);
+  assert.match(readme, /25 portable agent skills/);
+  assert.match(citation, new RegExp(`^version: ${pkg.version}$`, 'm'));
+  assert.match(llms, /Node\.js 22\+/);
+  assert.match(llms, /25 portable Agent Skills/);
+  assert.match(overview, /\{\{VERSION\}\}/);
+  assert.match(await readFile(path.join(html, 'index.html'), 'utf8'), new RegExp(pkg.version.replace(/\./g, '\\.')));
+});
