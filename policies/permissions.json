@@ -14,5 +14,8 @@
     "secrets",
     "credentials"
   ],
-  "externalUpdates": "not_implemented"
+  "externalUpdates": "not_implemented",
+  "allowedProcessFiles": ["packages/core/doctor.mjs"],
+  "allowedFetchFiles": ["packages/core/audit.mjs"],
+  "allowedListenFiles": ["packages/server/index.mjs"]
 }

@@ -12,4 +12,4 @@ Every JSON report has `schemaVersion` ("1.0"), `kind`, semantic fields and a `se
 | `audit-report.schema.json` | `contribsutra.audit-report` |
 | `issue-snapshot.schema.json` | input: the issue snapshot file you supply |
 
-Schemas are minimal (required fields and enumerations); `additionalProperties` is allowed for forward compatibility. Tests assert every emitted report carries the declared required fields.
+Top-level `additionalProperties` is false. `verify`, report writing, and `render` load the schema for `kind` and reject a missing field or an extra field. Tests also fail when `packages/` uses a process, fetch, or listen call that `policies/permissions.json` does not name.

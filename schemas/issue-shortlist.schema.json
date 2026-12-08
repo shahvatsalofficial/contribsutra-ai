@@ -61,7 +61,11 @@
           }
         }
       }
-    }
+    },
+    "issueSnapshotSha256": {},
+    "filters": {},
+    "summary": {},
+    "limitations": {}
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

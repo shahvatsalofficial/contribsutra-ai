@@ -41,7 +41,18 @@
         "GAPS_FOUND",
         "ASSURANCE_FAILED"
       ]
-    }
+    },
+    "toolVersion": {},
+    "recordedAt": {},
+    "verdictRule": {},
+    "subject": {},
+    "environment": {},
+    "findings": {},
+    "assurance": {},
+    "samples": {},
+    "evidence": {},
+    "notTested": {},
+    "artifacts": {}
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

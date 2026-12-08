@@ -3,9 +3,11 @@
 
 import {readFile} from 'node:fs/promises';
 import {existingRoot, within, parsedJSON, checkSeal} from './util.mjs';
+import {schemaFailure} from './schema.mjs';
 
 export async function verifyReport(report, root) {
   if (!report || typeof report !== 'object' || Array.isArray(report)) throw new Error('Report must be a JSON object');
+  const schemaMessage = schemaFailure(report);
   const intact = checkSeal(report);
   const findings = [];
   let sourceChecked = false;
@@ -20,8 +22,8 @@ export async function verifyReport(report, root) {
   return {
     kind: report.kind ?? 'unknown', integrity: intact ? 'MATCH' : 'MISMATCH',
     sourceChecks: findings, sourceChecked,
-    verified: intact && findings.every(f => f.status === 'MATCH'),
-    note: 'A SHA-256 seal detects accidental change; it is not a signature and does not prove who made the report.'
+    verified: intact && !schemaMessage && findings.every(f => f.status === 'MATCH'),
+    note: schemaMessage || 'A SHA-256 seal detects accidental change; it is not a signature and does not prove who made the report.'
   };
 }
 export async function readReport(file) {

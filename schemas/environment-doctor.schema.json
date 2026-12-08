@@ -58,7 +58,11 @@
           }
         }
       }
-    }
+    },
+    "host": {},
+    "tools": {},
+    "recommendations": {},
+    "restrictions": {}
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }
