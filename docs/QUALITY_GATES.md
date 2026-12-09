@@ -31,7 +31,7 @@ Secret scanning, push protection, Dependabot alerts and branch protection are sw
 
 ## Scorecard items left open
 
-The public Scorecard run on 2026-12-08T19:24:41Z scored 7.7. That is not 10. Fuzzing is 10 because `tests/fuzz.test.js` imports `fast-check`. Branch-Protection is 4: ruleset 28970049 is public, and a 10 still needs two approving reviews plus last-push approval, which stay off so the only maintainer can merge after the one required review. Code-Review is 1. SAST is 9. CII-Best-Practices is 2 because badge 17685 is still in progress (passing 76%, silver 73%, gold 65% on 2026-12-07T20:16:58Z). Gold is not earned. Maintained is 0 until 2027-02-13. Contributors is 0. The packed CLI is run from the tarball, with no `npm install`.
+The public Scorecard run on 2026-12-09T18:11:07Z scored 7.8. That is not 10. Fuzzing is 10 because `tests/fuzz.test.js` imports `fast-check`. Branch-Protection is 4: ruleset 28970049 is public, and a 10 still needs two approving reviews plus last-push approval, which stay off so the only maintainer can merge after the one required review. Code-Review is 2. SAST is 9. CII-Best-Practices is 2 because badge 17685 is still in progress (passing 76%, silver 73%, gold 65% on 2026-12-07T20:16:58Z). Gold is not earned. Maintained is 0 until 2027-02-13. Contributors is 0. The packed CLI is run from the tarball, with no `npm install`.
 
 ## Not covered
 

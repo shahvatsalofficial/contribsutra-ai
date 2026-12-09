@@ -1,0 +1,29 @@
+{
+  "brand": "ContribSutra AI",
+  "version": "1.0",
+  "colors": {
+    "graphite": "#1B2430",
+    "slate": "#3B4A5E",
+    "lime": "#B8F03A",
+    "limeLow": "#8FD11B",
+    "moss": "#3F6212",
+    "glow": "#C6F55A",
+    "ink": "#11161D",
+    "paper": "#F6F8FA",
+    "deep": "#0B0F14",
+    "fog": "#E9EEF3",
+    "border": "#D5DDE6",
+    "mute": "#9FB0C0"
+  },
+  "gradient": {
+    "angle": 135,
+    "light": [
+      "#1B2430",
+      "#3B4A5E"
+    ],
+    "onDark": [
+      "#D9FB86",
+      "#A6E22B"
+    ]
+  }
+}

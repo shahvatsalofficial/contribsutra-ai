@@ -93,6 +93,15 @@ test('one logo is used by the README, the site and the npm package', async () =>
   assert.match(readme, /assets\/logo-horizontal-dark\.svg/);
   assert.match(await readFile(path.join(html, 'index.html'), 'utf8'), /<img src="assets\/logo\.svg"/);
   assert.ok(JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).files.includes('assets'));
+  const home = await readFile(path.join(html, 'index.html'), 'utf8');
+  assert.match(home, /og:image/);
+  assert.match(home, /social-card-1200x630\.png/);
+  assert.match(home, /rel="manifest" href="site\.webmanifest"/);
+  assert.match(await readFile(path.join(html, 'site.webmanifest'), 'utf8'), /"theme_color": "#1B2430"/);
+  assert.match(await readFile(path.join(html, 'brand.html'), 'utf8'), /Brand/);
+  assert.ok(await exists(path.join(html, 'brand/brand-kit.html')));
+  assert.ok(await exists(path.join(html, 'assets/social-card-1200x630.png')));
+  assert.match(await readFile(path.join(root, 'docs/brand/README.md'), 'utf8'), /graphite/);
 });
 test('maintainer skills stay outside the 25-skill product pack', async () => {
   assert.equal((await readdir(path.join(root, 'skills'))).length, 25);

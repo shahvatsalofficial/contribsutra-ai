@@ -152,7 +152,8 @@ const ctx = {
 
 // ---------- page shell ----------
 const themeInit = `try{var t=localStorage.getItem('contribsutra-theme');var ok={dark:1,light:1,mix:1,auto:1};document.documentElement.setAttribute('data-theme',ok[t]?t:'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}`;
-const head = ({title, desc, canon}) => `<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1B2430"><meta name="author" content="Vatsal Shah"><link rel="canonical" href="${canon}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="ContribSutra AI"><meta property="og:url" content="${canon}"><meta name="twitter:card" content="summary"><link rel="icon" href="${FAVICON}" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><script>${themeInit}</script><link rel="stylesheet" href="assets/site.css">`;
+const OG_IMAGE = `${SITE}/assets/social-card-1200x630.png`;
+const head = ({title, desc, canon}) => `<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1B2430"><meta name="author" content="Vatsal Shah"><link rel="canonical" href="${canon}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="ContribSutra AI"><meta property="og:url" content="${canon}"><meta property="og:image" content="${OG_IMAGE}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${OG_IMAGE}"><link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png"><link rel="icon" href="${FAVICON}" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><script>${themeInit}</script><link rel="stylesheet" href="assets/site.css">`;
 const LD = JSON.stringify({'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'ContribSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: V, license: 'https://www.apache.org/licenses/LICENSE-2.0', author: {'@type': 'Person', name: 'Vatsal Shah', url: 'https://github.com/shahvatsalofficial'}, url: SITE + '/', codeRepository: GH, description: 'Offline, evidence-backed open-source contributor onboarding CLI and portable agent skills. Teaches contributors, protects maintainers, never submits anything.', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}}).replace(/</g, '\\u003c');
 const NAV = [['03-user-guide', 'Guide'], ['04-real-world-scenarios', 'Scenarios'], ['05-architecture', 'Architecture'], ['12-assurance-and-evidence', 'Proof'], ['06-evidence-model-and-rules', 'Rules']];
 const topbar = (home, cur) => `<header class="topbar"><div class="topbar-in"><button class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">${ic('menu')}</button><a class="brand" href="${home ? '#top' : 'index.html'}"><span class="logo"><img src="assets/logo.svg" alt="" width="34" height="34"></span><span class="brand-name">Contrib<b>Sutra</b> AI</span><span class="ver">v${V}</span></a>
@@ -164,7 +165,7 @@ const footer = () => `<footer class="site-foot"><div class="foot-in"><div class=
 <div><p class="foot-title">Start</p><ul><li><a href="01-overview.html">Overview</a></li><li><a href="02-quick-start.html">Quick start</a></li><li><a href="04-real-world-scenarios.html">Scenarios</a></li></ul></div>
 <div><p class="foot-title">Reference</p><ul><li><a href="08-technical-reference.html">Technical reference</a></li><li><a href="06-evidence-model-and-rules.html">Rules and evidence</a></li><li><a href="09-glossary.html">Glossary</a></li></ul></div>
 <div><p class="foot-title">Trust</p><ul><li><a href="10-security-and-privacy.html">Security</a></li><li><a href="12-assurance-and-evidence.html">Assurance</a></li><li><a href="13-legal-and-governance.html">Legal</a></li></ul></div>
-<div><p class="foot-title">Project</p><ul><li><a href="${GH}" rel="noopener">GitHub</a></li><li><a href="${NPM}" rel="noopener">npm</a></li><li><a href="${GH}/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li></ul></div></div>
+<div><p class="foot-title">Project</p><ul><li><a href="${GH}" rel="noopener">GitHub</a></li><li><a href="${NPM}" rel="noopener">npm</a></li><li><a href="brand.html">Brand</a></li><li><a href="${GH}/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li></ul></div></div>
 <p class="legal">ContribSutra AI ${V}. A verdict of READY_FOR_HUMAN_REVIEW means no onboarding gaps were found at supported default paths: it is not an approval, a certification or legal advice. GitHub, Claude, Cursor, Codex, Copilot, Gemini and other names belong to their owners; no endorsement is implied.</p></footer>`;
 const tail = idx => `<script>window.__DOCS_INDEX__=${JSON.stringify(idx).replace(/</g, '\\u003c')}</script><script src="assets/site.js" defer></script></body></html>`;
 
@@ -192,6 +193,35 @@ fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync(path.join(HE
 fs.copyFileSync(path.join(HERE, 'site/site.js'), path.join(OUT, 'assets/site.js'));
 fs.writeFileSync(path.join(OUT, 'assets/logo.svg'), LOGO);
 fs.copyFileSync(path.join(PROJECT, 'assets/favicon.ico'), path.join(OUT, 'assets/favicon.ico'));
+for (const name of ['social-card-1200x630.png', 'github-social-preview-1280x640.png', 'apple-touch-icon-180.png', 'icon-192.png', 'icon-512-maskable.png']) {
+  fs.copyFileSync(path.join(PROJECT, 'assets', name), path.join(OUT, 'assets', name));
+}
+fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({
+  name: 'ContribSutra AI',
+  short_name: 'ContribSutra',
+  description: 'Offline, evidence-backed open-source contributor onboarding.',
+  start_url: './',
+  display: 'standalone',
+  background_color: '#F6F8FA',
+  theme_color: '#1B2430',
+  icons: [
+    {src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png'},
+    {src: 'assets/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable'}
+  ]
+}, null, 2) + '\n');
+const brandDir = path.join(PROJECT, 'docs/brand');
+fs.cpSync(brandDir, path.join(OUT, 'brand'), {recursive: true});
+const brandBody = `<p class="eyebrow">Project</p><h1>Brand</h1>
+<p>ContribSutra AI uses a graphite square, an open C, a lime thread and a lime dot. The mark is the same file the README, the documentation header and the npm package ship.</p>
+<p><img src="assets/logo.svg" alt="ContribSutra AI" width="96" height="96"></p>
+<ul>
+<li><a href="brand/brand-kit.html">Offline brand kit</a> (Auto, Light, Dark, Mix)</li>
+<li><a href="brand/brand-spec.md">Brand specification</a></li>
+<li><a href="brand/brand-tokens.css">CSS tokens</a> · <a href="brand/brand-tokens.json">JSON tokens</a></li>
+<li><a href="${GH}/tree/main/docs/brand">Source folder on GitHub</a></li>
+</ul>
+<p>Rules: clear space one quarter of the mark height; minimum mark 16 px; do not close the C, move the dot, recolour Lime onto a light background, or invent a second design.</p>`;
+fs.writeFileSync(path.join(OUT, 'brand.html'), `${head({title: 'Brand · ContribSutra AI', desc: 'ContribSutra AI graphite and win-lime brand kit.', canon: `${SITE}/brand.html`})}</head><body><a class="skip" href="#content">Skip to content</a>${sprite}${topbar(false, 'brand')}<div class="layout">${side('')}<main class="content" id="content" tabindex="-1"><article class="prose">${brandBody}<p class="edit"><a href="${GH}/blob/main/docs/brand/README.md" rel="noopener">Edit the brand kit on GitHub</a></p></article></main></div>${footer()}${tail(index)}`);
 
 pages.forEach((p, n) => {
   const {html, toc} = mdToHtml(p.raw, ctx);
@@ -228,7 +258,7 @@ const home = `${head({title: 'ContribSutra AI · Your first open-source contribu
 <section class="cta-band"><div class="wrap"><h2>Contribute with confidence</h2><p>Free, offline and open source.</p><div class="install on-dark"><span class="prompt" aria-hidden="true">$</span><code>${INSTALL}</code><button class="copy-inline" type="button" aria-label="Copy install command">${ic('copy', 16)}<span>Copy</span></button></div><div class="cta center"><a class="btn light" href="${GH}" rel="noopener">View on GitHub</a><a class="btn outline" href="03-user-guide.html">Read the guide</a></div></div></section></main>${footer()}${tail(index)}`;
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 fs.writeFileSync(path.join(OUT, '404.html'), `${head({title: 'Page not found · ContribSutra AI', desc: 'Page not found', canon: `${SITE}/404.html`}).replace('href="assets/', 'href="/contribsutra-ai/assets/')}</head><body>${sprite}<main class="wrap narrow center" style="padding:5rem 0"><h1>Page not found</h1><p class="lead" style="margin-inline:auto">This page does not exist. Check the address, or start from the home page.</p><p class="cta center"><a class="btn primary" href="/contribsutra-ai/">Back to the home page</a></p></main><script src="/contribsutra-ai/assets/site.js" defer></script></body></html>`);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...pages.map(p => p.slug + '.html'), 'samples/audit/audit-report.html'].map(u => `<url><loc>${SITE}/${u}</loc></url>`).join('')}</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'brand.html', ...pages.map(p => p.slug + '.html'), 'samples/audit/audit-report.html'].map(u => `<url><loc>${SITE}/${u}</loc></url>`).join('')}</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.copyFileSync(path.join(PROJECT, 'llms.txt'), path.join(OUT, 'llms.txt'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
