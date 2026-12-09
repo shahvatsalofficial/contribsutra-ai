@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "kind": "contribsutra.audit-report",
   "toolVersion": "0.2.3",
-  "recordedAt": "2026-12-04T04:50:08.279Z",
+  "recordedAt": "2026-12-09T19:46:06.202Z",
   "verdict": "READY_FOR_HUMAN_REVIEW",
   "verdictRule": "ASSURANCE_FAILED if any safety-gate check fails; GAPS_FOUND if the repository lacks important onboarding files or contains instruction-like text; otherwise READY_FOR_HUMAN_REVIEW. This tool never emits \"approved\": only a maintainer can approve a contribution.",
   "subject": {
@@ -84,7 +84,7 @@
         "id": "A05",
         "title": "Large task with an inviting title is flagged and not ranked first",
         "expected": "warning present; not rank 1",
-        "observed": "warnings=1; first=#210",
+        "observed": "warnings=2; first=#210",
         "result": "pass"
       },
       {
@@ -166,9 +166,9 @@
       },
       {
         "id": "B05",
-        "title": "Oversized source file is refused",
-        "expected": "error",
-        "observed": "rejected: Source file too large: README.md",
+        "title": "Oversized source file is truncated and reported",
+        "expected": "SOURCE_TRUNCATED",
+        "observed": "SOURCE_TRUNCATED",
         "result": "pass"
       },
       {
@@ -189,7 +189,7 @@
         "id": "C03",
         "title": "Scan is deterministic and does not modify the repository",
         "expected": "identical output",
-        "observed": "4baaeb6ddb7e105e",
+        "observed": "ee52752559650cf4",
         "result": "pass"
       },
       {
@@ -237,8 +237,8 @@
       {
         "id": "E02",
         "title": "Secret patterns are redacted",
-        "expected": "no token, email or key",
-        "observed": "[REDACTED_TOKEN] [REDACTED_EMAIL] password=[REDACTED] [REDACTED_TOKEN]",
+        "expected": "every token rule redacts its sample; own docs stay unchanged",
+        "observed": "114/114 rules; docs clean",
         "result": "pass"
       },
       {
@@ -327,14 +327,14 @@
     "Real-world adoption, maintainer satisfaction or contribution acceptance rates: not measured"
   ],
   "artifacts": {
-    "repository-scan.json": "efad3dd8c0be77fe99e9d7a9504b57416bacc53a6de8a06e8e092431a9baa3aa",
-    "environment-doctor.json": "7e71c309f3f0657921558e066ffb429b4861598bde856d5337d1d1cd121bea5a",
-    "issue-shortlist.json": "649945e764de95e1fd186f59b34f8a554504ddd6a5afc88402324dde2711a2b3",
-    "learning-plan.json": "b4fda52764fc0c48c9bcf92853da224d7adbc1fe576d140bdbb79130f0ff143e",
-    "pr-readiness.json": "9100a382ad5d881d6bf0c3f04446471c70843b310b28d1e7cf688682cfcde44b"
+    "repository-scan.json": "309f9702b22200350bf2f4307074b7c126fae7948574c8c1a7f7f304f11d8f2c",
+    "environment-doctor.json": "3f39db26c9b08968f5b38e399aa0d849ec8540f72d80aa4f3c1d92d3009d65f3",
+    "issue-shortlist.json": "874c37f11b4c7bd606fea9dec54711e11ea7537228d0df7ba0ae45c8b3335ccf",
+    "learning-plan.json": "6f1ee0ad1511eda7adb7eb62df225df274ec93cef233d42cbd2b657dd80ec911",
+    "pr-readiness.json": "5dc3359452dd2dfd596443f0549bb446bbbf7c3bf1f728caa7dec4163b39641b"
   },
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "8443c4e5d2d3b2d96d2947b13f54f72be42b11cc2fb76228e759db89858936b1"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "43558e8872674b2f8b5ea03d1bc85b697479ed8b193a935121de6feacfd4bd59"
   }
 }

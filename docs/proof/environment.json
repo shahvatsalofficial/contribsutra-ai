@@ -4,9 +4,9 @@
   "node": "v24.15.0",
   "platform": "win32/x64",
   "os": "10.0.26300",
-  "recordedAt": "2026-12-04T04:48:11.966Z",
-  "tests": 128,
-  "pass": 124,
+  "recordedAt": "2026-12-09T19:45:26.482Z",
+  "tests": 149,
+  "pass": 145,
   "fail": 0,
   "skipped": 4,
   "exitCode": 0
