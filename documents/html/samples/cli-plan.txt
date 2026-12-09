@@ -97,8 +97,8 @@ $ contribsutra plan --root fixtures/demo-repo --issues fixtures/issues.json --is
     }
   ],
   "references": {
-    "sourceScanHash": "4baaeb6ddb7e105ed1aee887c50159df12c87d158d11a355e268286b000d6b24",
-    "issueSnapshotHash": "c95b47021a0b07cf8f41d2d7a1a244481562d3f1edf025e3014bea6b5b361c3a"
+    "sourceScanHash": "ee52752559650cf4ba1aba8dec55535b1f5259291a157e21e6cb7f81fcda2a5a",
+    "issueSnapshotHash": "18c4009fad48622b5d16d6b048692f5ad1d3650f45fbb05367960313cea0fa32"
   },
   "status": "PLANNED_NOT_EXECUTED",
   "limitations": [
@@ -107,7 +107,7 @@ $ contribsutra plan --root fixtures/demo-repo --issues fixtures/issues.json --is
     "The plan teaches steps; it does not write the solution for you"
   ],
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "4d995d55a1a9a57a2960da6715c752c1b3d857c072e586cb430c1b20d6963daf"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "ad04c060ba1b348ec3c7a09867340e2b641a7dec905dc85dd569ec23e92fc9d9"
   }
 }

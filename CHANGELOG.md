@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Proof:** `docs/proof/` and the documentation site homepage were regenerated on 2026-12-09. The recorded Windows run is 149 tests, 145 pass, 0 fail, 4 skipped. That replaces the older 124-pass figure.
 - **Brand kit:** `docs/brand/` publishes the approved graphite and win-lime kit. The documentation site adds `/brand.html`, a web manifest, Open Graph and Twitter card images, and apple-touch / PWA icons. The GitHub social-preview API returned 404, so the preview PNG is in `assets/` for a manual upload.
 - **Logo:** README, the documentation site, report HTML, and the package use the approved graphite and win-lime mark. `assets/logo.svg` is the square mark. The README uses the light and dark lockups. The favicon is the small C-and-dot drawing.
 - **Scan no longer crashes** on a README over 256 KiB or a `package.json` that is not an object. The report records `SOURCE_TRUNCATED` or `MANIFEST_UNPARSABLE` and stays sealed. The hash of a truncated file covers the scanned prefix.

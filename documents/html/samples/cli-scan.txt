@@ -6,6 +6,14 @@ $ contribsutra scan --root fixtures/demo-repo
   "kind": "contribsutra.repository-scan",
   "product": "ContribSutra AI",
   "sourceDirectory": "demo-repo",
+  "git": {
+    "present": true,
+    "scanRootIsToplevel": false,
+    "revision": null,
+    "branch": null,
+    "dirty": null,
+    "remote": null
+  },
   "artifacts": [
     {
       "id": "readme",
@@ -178,11 +186,12 @@ $ contribsutra scan --root fixtures/demo-repo
     "No repository scripts, fetched content, or GitHub writes were executed",
     "Source hashes prove local file identity, not maintainer endorsement",
     "Policy signals and license detection are text-pattern heuristics, not legal conclusions",
-    "Documented commands are quoted from docs and were not run"
+    "Documented commands are quoted from docs and were not run",
+    "Git revision is local metadata, not a signature of the hashed files"
   ],
   "recommendations": [],
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "4baaeb6ddb7e105ed1aee887c50159df12c87d158d11a355e268286b000d6b24"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "ee52752559650cf4ba1aba8dec55535b1f5259291a157e21e6cb7f81fcda2a5a"
   }
 }

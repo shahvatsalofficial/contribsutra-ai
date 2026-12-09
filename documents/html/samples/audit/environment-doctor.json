@@ -36,7 +36,7 @@
     "No credentials, user home path or environment variables exported"
   ],
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "2a006957b5a97a5e45453ada7c82dcb94c9370c901e3cfc3164bd5c1b04a4e4b"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "39e0d499777ef301f549165177a755a6b6701143ed84e34d825d7528816791b1"
   }
 }
