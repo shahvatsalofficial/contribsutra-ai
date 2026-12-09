@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">ContribSutra AI</title>
-  <rect width="64" height="64" rx="16" fill="#4f46e5"/>
-  <circle cx="32" cy="34" r="14" fill="none" stroke="#ffffff" stroke-width="3"/>
-  <path fill="#ffffff" d="M32 12l4.2 10.2L32 19.2 27.8 22.2z"/>
-  <path fill="none" stroke="#c7d2fe" stroke-width="2.4" stroke-linecap="round" d="M32 34v10M24 38h16"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="t"><title id="t">ContribSutra AI</title><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2430"/><stop offset="1" stop-color="#3B4A5E"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#B8F03A" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><path d="M37.84 23.16A12.5 12.5 0 1 0 37.84 40.84" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30.5 32H42.5" fill="none" stroke="#B8F03A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.2 3"/><circle cx="47" cy="32" r="3.4" fill="#B8F03A"/></svg>

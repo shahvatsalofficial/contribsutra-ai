@@ -1,8 +1,18 @@
 // Copyright the ContribSutra AI contributors.
 // SPDX-License-Identifier: Apache-2.0
 
+import {readFileSync} from 'node:fs';
 import {markdownSafe, escapeHtml as esc, checkSeal} from '../core/util.mjs';
 import {VERSION} from '../core/version.mjs';
+
+function brandMark(file, prefix) {
+  return readFileSync(new URL(`../../assets/${file}`, import.meta.url), 'utf8')
+    .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`)
+    .replace(/\burl\(#([^)]+)\)/g, (_, id) => `url(#${prefix}${id})`)
+    .replace(/aria-labelledby="([^"]+)"/g, (_, id) => `aria-labelledby="${prefix}${id}"`);
+}
+const MARK = brandMark('logo.svg', 'c');
+const MONO = brandMark('logo-mark-mono.svg', 'm');
 
 // One neutral block list feeds both renderers, so Markdown and HTML always say the same thing.
 const TITLES = {
@@ -92,7 +102,7 @@ export function renderMarkdown(r) {
   return out.join('\n');
 }
 
-const CSS = `:root{--bg:#f6f8fb;--card:#fff;--ink:#14202b;--mute:#566574;--line:#d8e0e9;--brand:#0d6b7c;--ok:#13795b;--warn:#a15c00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--card:#16202a;--ink:#e6edf3;--mute:#9fb0bf;--line:#2a3846;--brand:#4cc3d6;--ok:#4cd6a3;--warn:#f0b254;--bad:#ff8a80}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}h1{font-size:1.6rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--mute);font-weight:600}tr:last-child td{border-bottom:0}.verdict{border-left:6px solid var(--warn);font-size:1.05rem}.verdict.bad{border-color:var(--bad)}.verdict.good{border-color:var(--ok)}.verdict b{font-size:1.3rem}.pill{display:inline-block;padding:.02rem .55rem;border-radius:99px;font-size:.78rem;border:1px solid currentColor;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.note{color:var(--mute);font-style:italic}pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px;white-space:pre-wrap}footer{color:var(--mute);font-size:.85rem;margin-top:2rem}a{color:var(--brand)}@media print{body{background:#fff;color:#000}}`;
+const CSS = `:root{--bg:#F6F8FA;--card:#fff;--ink:#11161D;--mute:#3B4A5E;--line:#D5DDE6;--brand:#3F6212;--ok:#13795b;--warn:#a15c00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#0B0F14;--card:#141B24;--ink:#E9EEF3;--mute:#9FB0C0;--line:#26323F;--brand:#C6F55A;--ok:#4cd6a3;--warn:#f0b254;--bad:#ff8a80}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}.brandbar{display:flex;align-items:center;margin:0 0 .6rem}.brandbar svg{width:40px;height:40px;display:block}.logo-mono{display:none}h1{font-size:1.6rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--mute);font-weight:600}tr:last-child td{border-bottom:0}.verdict{border-left:6px solid var(--warn);font-size:1.05rem}.verdict.bad{border-color:var(--bad)}.verdict.good{border-color:var(--ok)}.verdict b{font-size:1.3rem}.pill{display:inline-block;padding:.02rem .55rem;border-radius:99px;font-size:.78rem;border:1px solid currentColor;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.note{color:var(--mute);font-style:italic}pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px;white-space:pre-wrap}footer{color:var(--mute);font-size:.85rem;margin-top:2rem}a{color:var(--brand)}@media print{body{background:#fff;color:#000}.logo-color{display:none}.logo-mono{display:block;color:#111}}`;
 const OK = new Set(['pass', 'MATCH', 'satisfied', 'yes', 'READY_FOR_HUMAN_REVIEW', 'info']);
 const BAD = new Set(['fail', 'MISMATCH', 'not_satisfied', 'important', 'tool_missing', 'ASSURANCE_FAILED', 'STALE_OR_MISSING']);
 const WARN = new Set(['review', 'advisory', 'skipped', 'no', 'GAP', 'NOT_RUN', 'REVIEW', 'cannot_determine', 'GAPS_FOUND', 'HUMAN_REVIEW_REQUIRED', 'not_run', 'unverified_external_claim']);
@@ -110,6 +120,6 @@ export function renderHtml(r) {
     if (x.t === 'note') return `<p class="note">${esc(x.x)}</p>`;
     return `<pre>${esc(x.x)}</pre>`;
   }).join('\n');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><h1>${esc(title(r))}</h1>\n${body}\n<footer>ContribSutra AI ${esc(VERSION)} · Understand the code. Find your first win. Contribute with confidence. · created by Vatsal Shah · Apache-2.0</footer></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><header class="brandbar"><span class="logo-color">${MARK}</span><span class="logo-mono">${MONO}</span></header><h1>${esc(title(r))}</h1>\n${body}\n<footer>ContribSutra AI ${esc(VERSION)} · Understand the code. Find your first win. Contribute with confidence. · created by Vatsal Shah · Apache-2.0</footer></main></body></html>`;
 }
 export function asFileFormats(report) { return {json: JSON.stringify(report, null, 2) + '\n', md: renderMarkdown(report), html: renderHtml(report)}; }

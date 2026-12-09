@@ -16,7 +16,7 @@ import {runAudit} from '../packages/core/audit.mjs';
 import {renderMarkdown, renderHtml} from '../packages/reporting/index.mjs';
 import {checkSeal, sanitize} from '../packages/core/util.mjs';
 import {VERSION} from '../packages/core/version.mjs';
-import {parse} from '../packages/cli/index.mjs';
+import {parse, versionText} from '../packages/cli/index.mjs';
 import {trySymlink} from './helpers.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -218,6 +218,9 @@ test('parse supports boolean flags and rejects stray double dash', () => {
 });
 test('CLI --version, help and unknown command exit codes', () => {
   assert.equal(run('--version').stdout.trim(), VERSION);
+  assert.equal(versionText({tty: false, noColor: false, version: VERSION}), VERSION + '\n');
+  assert.equal(versionText({tty: true, noColor: true, version: VERSION}), `ContribSutra AI ${VERSION}\nUnderstand the Code. Find Your First Win. Contribute with Confidence.\n`);
+  assert.match(versionText({tty: true, noColor: false, version: VERSION}), /\u001b\[1mContribSutra AI\u001b\[0m/);
   const h = run('help'); assert.equal(h.status, 0); assert.match(h.stdout, /Understand the Code/);
   assert.equal(run('bogus').status, 2);
 });

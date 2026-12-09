@@ -26,7 +26,7 @@ test('documentation site has 15 pages, home and 404', async () => {
 test('light theme is the default and dark is remembered by choice only', async () => {
   const home = await readFile(path.join(html, 'index.html'), 'utf8');
   assert.match(home, /<html lang="en" data-theme="light">/);
-  assert.match(home, /t==='dark'\?'dark':'light'/);
+  assert.match(home, /ok\[t\]\?t:'light'/);
   assert.match(home, /class="icon-btn theme-btn"/);
 });
 test('every internal link and asset in the site resolves', async () => {
@@ -84,8 +84,13 @@ test('diagram labels are safe inside attributes', async () => {
 test('one logo is used by the README, the site and the npm package', async () => {
   const logo = (await readFile(path.join(root, 'assets/logo.svg'), 'utf8')).replace(/\r/g, '');
   assert.doesNotMatch(logo, /<script|href=|onload=/i);
+  assert.match(logo, /#1B2430/);
+  assert.match(logo, /#B8F03A/);
+  assert.doesNotMatch(logo, /#4f46e5/i);
   assert.equal((await readFile(path.join(html, 'assets/logo.svg'), 'utf8')).replace(/\r/g, ''), logo);
-  assert.match(await readFile(path.join(root, 'README.md'), 'utf8'), /assets\/logo\.svg/);
+  const readme = await readFile(path.join(root, 'README.md'), 'utf8');
+  assert.match(readme, /assets\/logo-horizontal-light\.svg/);
+  assert.match(readme, /assets\/logo-horizontal-dark\.svg/);
   assert.match(await readFile(path.join(html, 'index.html'), 'utf8'), /<img src="assets\/logo\.svg"/);
   assert.ok(JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).files.includes('assets'));
 });

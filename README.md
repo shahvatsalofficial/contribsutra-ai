@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="ContribSutra AI" width="96" height="96">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg">
+    <img src="assets/logo-horizontal-light.svg" alt="ContribSutra AI" width="360" height="72">
+  </picture>
 </p>
 
 # ContribSutra AI

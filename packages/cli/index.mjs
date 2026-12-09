@@ -78,6 +78,11 @@ async function persist(out, report, force) {
   return writeAll(path.dirname(stem), path.basename(stem), report, {force});
 }
 
+export function versionText({tty, noColor, version}) {
+  if (!tty) return version + '\n';
+  const title = noColor ? `ContribSutra AI ${version}` : `\u001b[1mContribSutra AI\u001b[0m ${version}`;
+  return `${title}\nUnderstand the Code. Find Your First Win. Contribute with Confidence.\n`;
+}
 export const HELP = `ContribSutra AI ${VERSION} — Understand the Code. Find Your First Win. Contribute with Confidence.
 Created by Vatsal Shah · Apache-2.0 · offline, no API keys, read-only by default
 
@@ -129,7 +134,10 @@ export async function main(argv = process.argv.slice(2)) {
   const {opts} = parse(cmd ? argv.slice(1) : argv);
   if (cmd) rejectUnknown(cmd, opts);
   const out = s => process.stdout.write(s);
-  if (!cmd && opts.version || cmd === 'version') return out(VERSION + '\n');
+  if (!cmd && opts.version || cmd === 'version') {
+    const noColor = typeof process.env.NO_COLOR === 'string' && process.env.NO_COLOR.length > 0;
+    return out(versionText({tty: Boolean(process.stdout.isTTY), noColor, version: VERSION}));
+  }
   if (!cmd || cmd === 'help') { out(HELP + '\n'); return; }
   if (opts.help) { out((COMMAND_HELP[cmd] || HELP) + '\n'); return; }
   let report;

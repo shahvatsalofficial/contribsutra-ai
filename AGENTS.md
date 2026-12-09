@@ -68,7 +68,7 @@ Claude Code, Cursor, Antigravity, Gemini CLI, and Kiro follow this section. A ho
 1. A file created for one task is deleted in that same session once the task no longer needs it. That includes probe scripts, downloaded pages, logs, draft exports, and a second copy of a rule, skill, logo, or report.
 2. Keep a file only when it is product source, a test, a schema, a fixture, documentation source, or generated output owned by `npm run proof`, `npm run demo`, `npm run audit`, or `npm run docs:build`.
 3. Do not add a folder under `skills/`. That pack is 25 skills. Tests fail if the count changes. Maintainer-only skills live in `.agents/skills/`.
-4. The public logo is `assets/logo.svg` only. README and the documentation build use that file. Do not add a second artwork.
+4. The public mark is `assets/logo.svg`. The README lockups are `assets/logo-horizontal-light.svg` and `assets/logo-horizontal-dark.svg`. The site favicon is `assets/favicon.svg`. These files are one brand kit. Do not add a different design.
 5. `steering/` is local and gitignored. Do not commit it. Do not copy it into the public tree or into ClickUp.
 6. Before stopping, run `git status`. Every new path is either required by the task or already deleted. Name the deleted paths.
 

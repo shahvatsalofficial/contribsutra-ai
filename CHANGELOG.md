@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Logo:** README, the documentation site, report HTML, and the package use the approved graphite and win-lime mark. `assets/logo.svg` is the square mark. The README uses the light and dark lockups. The favicon is the small C-and-dot drawing.
 - **Scan no longer crashes** on a README over 256 KiB or a `package.json` that is not an object. The report records `SOURCE_TRUNCATED` or `MANIFEST_UNPARSABLE` and stays sealed. The hash of a truncated file covers the scanned prefix.
 - **Reports:** new seals use canonical JSON (RFC 8785). Seals made with `SHA-256 JSON serialization` still verify. Markdown output escapes untrusted titles so raw HTML tags and Markdown links do not render. A scan records local git revision, branch, dirty state and origin URL. That metadata is not a signature.
 - **Secrets:** one tested prefix table covers 100+ token rules (GitHub, GitLab, Stripe, Slack, cloud keys, and others). URL userinfo is redacted for database and HTTP schemes, and `git@host:path` stays intact. This is a prefix match, not a proof that a value is live, and it is not a complete catalog of every vendor.
