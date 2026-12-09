@@ -1,0 +1,10 @@
+/* ContribSutra AI brand tokens v1.0 - Graphite + Win Lime */
+:root{--cs-graphite:#1B2430;--cs-slate:#3B4A5E;--cs-lime:#B8F03A;--cs-moss:#3F6212;--cs-glow:#C6F55A;--cs-ink:#11161D;--cs-paper:#F6F8FA;--cs-deep:#0B0F14;--cs-fog:#E9EEF3;--cs-border:#D5DDE6;--cs-mute:#9FB0C0}
+/* Light */
+[data-theme="light"],:root{--bg:var(--cs-paper);--text:var(--cs-ink);--accent:var(--cs-moss);--on-accent:#fff;--panel:#fff;--line:var(--cs-border);--hero-bg:var(--cs-paper);--hero-text:var(--cs-ink)}
+/* Dark */
+[data-theme="dark"]{--bg:var(--cs-deep);--text:var(--cs-fog);--accent:var(--cs-glow);--on-accent:var(--cs-deep);--panel:#141B24;--line:#26323F;--hero-bg:var(--cs-deep);--hero-text:var(--cs-fog)}
+/* Mix: light reading area, dark header/hero/code */
+[data-theme="mix"]{--bg:var(--cs-paper);--text:var(--cs-ink);--accent:var(--cs-moss);--on-accent:#fff;--panel:#fff;--line:var(--cs-border);--hero-bg:var(--cs-deep);--hero-text:var(--cs-fog);--code-bg:var(--cs-deep);--code-text:var(--cs-fog)}
+@media(prefers-color-scheme:dark){[data-theme="auto"]{--bg:var(--cs-deep);--text:var(--cs-fog);--accent:var(--cs-glow);--on-accent:var(--cs-deep);--panel:#141B24;--line:#26323F;--hero-bg:var(--cs-deep);--hero-text:var(--cs-fog)}}
+@media(prefers-color-scheme:light){[data-theme="auto"]{--bg:var(--cs-paper);--text:var(--cs-ink);--accent:var(--cs-moss);--on-accent:#fff;--panel:#fff;--line:var(--cs-border)}}
