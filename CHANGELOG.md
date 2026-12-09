@@ -2,13 +2,19 @@
 
 ## Unreleased
 
-- **Schemas and permissions:** reports are checked against `schemas/` on write, verify, and render. A missing field, an extra field, or a wrong boolean, integer, string, or array fails verify. `policies/permissions.json` is loaded at startup and a test fails if `packages/` exceeds it.
+- **Logo:** README, the documentation site, report HTML, and the package use the approved graphite and win-lime mark. `assets/logo.svg` is the square mark. The README uses the light and dark lockups. The favicon is the small C-and-dot drawing.
+- **Scan no longer crashes** on a README over 256 KiB or a `package.json` that is not an object. The report records `SOURCE_TRUNCATED` or `MANIFEST_UNPARSABLE` and stays sealed. The hash of a truncated file covers the scanned prefix.
+- **Reports:** new seals use canonical JSON (RFC 8785). Seals made with `SHA-256 JSON serialization` still verify. Markdown output escapes untrusted titles so raw HTML tags and Markdown links do not render. A scan records local git revision, branch, dirty state and origin URL. That metadata is not a signature.
+- **Secrets:** one tested prefix table covers 100+ token rules (GitHub, GitLab, Stripe, Slack, cloud keys, and others). URL userinfo is redacted for database and HTTP schemes, and `git@host:path` stays intact. This is a prefix match, not a proof that a value is live, and it is not a complete catalog of every vendor.
+- **Issues:** beginner label aliases score with the existing reason string. A title that only says "security documentation" stays eligible; a `security` label still declines. Stale detection runs when `--as-of` is omitted and prints the clock it used. A snapshot without `locked` warns. Instruction-like text is folded (hidden marks, `0`/`1` lookalikes) and the matched line is not copied. Snapshots may be JSON, NDJSON, or gzip, and a body over 4 KiB keeps a hash plus a 4 KiB prefix.
+- **CLI:** an unknown flag exits 2. `contribsutra <command> --help` prints that command. `install-skills` can `--list`, `--verify`, `--update` and `--uninstall` the 25-skill pack only. Optional `--sign KEY.pem` adds an Ed25519 signature over the seal hash. `verify --public-key` checks a key you already trust. The private key is not written into the report.
+- **Docs:** issue export example is `gh api --paginate`, which includes `locked` and `pull_request`. Limits in the technical reference match the code. `docs/QUALITY_GATES.md` records the public Scorecard run of 2026-12-08T19:24:41Z: aggregate 7.7. Gold is not earned.
+- **Schemas and permissions:** reports are checked against `schemas/` on write, verify, and render. A missing field, an extra field, or a wrong boolean, integer, string, or array fails verify. `policies/permissions.json` is loaded at startup and a test fails if `packages/` exceeds it. `packages/core/scan.mjs` is on the process allowlist because a repository-root scan reads local git metadata.
 - **Docs accuracy:** the published package has zero runtime dependencies. `fast-check` is a test dependency and is not published. Actions are pinned to commit SHAs. The release steps name the one code-owner review.
 - **Branch rules:** `main` has a repository ruleset. One approving review is required. Two required reviews and last-push approval stay off.
 - **Property tests:** `tests/fuzz.test.js` uses `fast-check` to check `safeText` and token redaction. It is a development dependency. The published package still has zero runtime dependencies.
 - **Governance and assurance:** `GOVERNANCE.md` records the current roles and review rule. `docs/ASSURANCE_CASE.md` and `docs/SECURITY_REVIEW.md` record the security argument and the 2026-12-08 code reading. Neither document claims a second release key.
 - **Source notices:** each `.mjs` file carries a copyright line and `SPDX-License-Identifier: Apache-2.0`. `scripts/style-check.mjs` enforces that in the quality workflow.
-
 ## 0.2.3 — 2026-12-04
 - **Logo:** `assets/logo.svg` is used by the README, the documentation site header, footer and favicon, and is included in the npm package.
 - **Clean-tree rule:** scratch files are deleted in the session that made them (`AGENTS.md`, `.agents/skills/clean-tree`, Kiro pointer). The Node badge reads 22+.

@@ -18,14 +18,14 @@ Binaries: `contribsutra` and `contribsutra-ai` (identical).
 | Command | Required options | Optional | Output |
 |---|---|---|---|
 | `doctor` | none | `--root DIR` | `contribsutra.environment-doctor` |
-| `scan` | `--root DIR` | `--out FILE` | `contribsutra.repository-scan` |
+| `scan` | `--root DIR` | `--out FILE` `--sign KEY.pem` | `contribsutra.repository-scan` |
 | `issues` | `--issues FILE` | `--skills a,b` `--as-of ISO` `--out FILE` | `contribsutra.issue-shortlist` |
 | `plan` | `--root` `--issues` `--issue N` | `--mode` `--skills` `--as-of` `--out` | `contribsutra.learning-plan` |
 | `pr-check` | `--root DIR` | `--issue N` `--evidence FILE` `--out FILE` | `contribsutra.pr-readiness` |
-| `verify` | `--report FILE` | `--root DIR` | JSON verdict on stdout |
+| `verify` | `--report FILE` | `--root DIR` `--public-key FILE` | JSON verdict on stdout |
 | `render` | `--report` `--out` | `--format md|html` | one file |
 | `audit` | `--out DIR` | `--root DIR` `--issues FILE` | HTML + MD + JSON + artifacts + checksums |
-| `install-skills` | `--ide` `--project DIR` | | JSON summary |
+| `install-skills` | `--list`, or `--ide` and `--project` | `--verify` `--update` `--uninstall` | JSON summary |
 | `serve` | `--report FILE` | `--port N` | local HTTP endpoint |
 | `demo` | none | | regenerates `examples/reports/` |
 
@@ -41,9 +41,11 @@ Global flags: `--json`, `--quiet`, `--force`, `-h`/`--help`, `-v`/`--version`.
 | 1 | `verify` failed, or `audit` verdict is `ASSURANCE_FAILED` |
 | 2 | Usage, input or runtime error |
 
+`--sign` is optional. It adds an Ed25519 signature over the seal hash. The private key stays on your machine. `verify --public-key` checks that signature against a public key you already trust. A public key stored inside the report does not prove authorship, because whoever edits the file can replace the key and the signature together. Unsigned reports still verify by the SHA-256 seal alone. This is not Sigstore and it does not sign the npm package. npm provenance on publish is a separate release step.
+
 ## Input formats
 
-Issue snapshot: a JSON array (maximum 250 items, 512 KiB). Fields used: `number`, `title`, `state`, `labels` (strings or `{name}`), `assignee`, `assignees`, `locked`, `pull_request`, `body`, `updated_at` (or `updatedAt`).
+Issue snapshot: a JSON array or NDJSON (one issue per line), optionally gzip-compressed. Maximum 2000 items and 8 MiB. A body longer than 4 KiB is stored as its SHA-256 plus the first 4 KiB. Fields used: `number`, `title`, `state`, `labels` (strings or `{name}`), `assignee`, `assignees`, `locked`, `pull_request`, `body`, `updated_at` (or `updatedAt`). A snapshot without `locked` is still ranked, and every issue gets a warning that a locked issue can look open.
 
 Evidence file for `pr-check`:
 
@@ -57,13 +59,13 @@ Evidence file for `pr-check`:
 
 | Signal | Effect |
 |---|---|
-| `good first issue` label | +50 |
+| `good first issue`, `good-first-issue`, `beginner`, `E-easy`, `up-for-grabs`, `good-first-bug`, `newbie`, `first timers only` | +50, reason text stays `Maintainer-provided good first issue label` |
 | `help wanted` label | +20 |
 | `documentation` or `docs` label | +8 |
 | Declared skill equals a label | +12 |
 | Declared skill appears in title | +6 |
 | Large-scope label or title | −25 (floor 0) |
-| Stale beyond 180 days (needs `--as-of`) | −10 |
+| Stale beyond 180 days | −10. The clock is `--as-of` when you pass it, otherwise the time of the run, and that time is written on the report |
 | Any decline rule | score 0, `eligible: false` |
 
 Decline rules: not open, pull request, assigned, locked, restricted label (`security`, `private`, `blocked`, `wontfix`, `invalid`, `needs-triage`, `duplicate`), security-like title, instruction-like text. Ties are broken by issue number, so output is deterministic.
@@ -72,9 +74,11 @@ Decline rules: not open, pull request, assigned, locked, restricted label (`secu
 
 | Limit | Value |
 |---|---|
-| Document size | 256 KiB each |
-| Issue snapshot | 512 KiB, 250 items |
+| Document size | Scan keeps the first 256 KiB and records `SOURCE_TRUNCATED`. The hash is of that prefix |
+| Issue snapshot | 8 MiB, 2000 items |
 | Report read | 8 MiB |
+| Seal | `RFC8785-JCS-SHA-256`. Reports sealed with `SHA-256 JSON serialization` still verify |
+| Unknown flag | Exit 2. `contribsutra <command> --help` prints that command |
 | Documented commands | 40 |
 | Policy excerpt | 140 characters |
 | Probe timeout | 10 s each |

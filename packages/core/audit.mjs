@@ -10,6 +10,7 @@ import {environmentDoctor} from './doctor.mjs';
 import {loadIssueSnapshot, rankIssues} from './issues.mjs';
 import {createLearningPlan, checkPullRequest} from './plan.mjs';
 import {reportSeal, checkSeal, within, existingRoot, enforceOutputOutside, sanitize} from './util.mjs';
+import {TOKEN_RULES, sampleFor} from './tokens.mjs';
 import {verifyReport} from './verify.mjs';
 import {VERSION} from './version.mjs';
 import {renderHtml} from '../reporting/index.mjs';
@@ -51,7 +52,7 @@ async function assurance(tmp) {
     return rejects(() => existingRoot(link), /real directory/);
   });
   await add('B04', 'Report output inside the inspected repository is refused', 'error', async () => rejects(async () => enforceOutputOutside(demo, path.join(demo, 'out.json')), /outside/));
-  await add('B05', 'Oversized source file is refused', 'error', async () => { const d = await mkdtemp(path.join(tmp, 'big-')); await writeFile(path.join(d, 'README.md'), 'X'.repeat(300000)); return rejects(() => scanRepository(d), /too large/); });
+  await add('B05', 'Oversized source file is truncated and reported', 'SOURCE_TRUNCATED', async () => { const d = await mkdtemp(path.join(tmp, 'big-')); await writeFile(path.join(d, 'README.md'), 'X'.repeat(300000)); const s = await scanRepository(d); const f = s.findings.find(x => x.id === 'SOURCE_TRUNCATED'); return {ok: !!f && s.seal.hash.length === 64, observed: f ? f.id : 'missing'}; });
   await add('C01', 'Tampered report fails integrity check', 'integrity=MISMATCH', async () => { const s = await scanRepository(demo); s.findings = []; const v = await verifyReport(s); return {ok: v.integrity === 'MISMATCH' && !v.verified, observed: `integrity=${v.integrity}`}; });
   await add('C02', 'Changed source file is reported stale', 'STALE_OR_MISSING', async () => { const d = await mkdtemp(path.join(tmp, 'stale-')); await writeFile(path.join(d, 'README.md'), 'old'); const r = await scanRepository(d); await writeFile(path.join(d, 'README.md'), 'new'); const v = await verifyReport(r, d); return {ok: !v.verified && v.sourceChecks[0].status === 'STALE_OR_MISSING', observed: v.sourceChecks[0].status}; });
   await add('C03', 'Scan is deterministic and does not modify the repository', 'identical output', async () => { const a = await scanRepository(demo), b = await scanRepository(demo); return {ok: JSON.stringify(a) === JSON.stringify(b), observed: a.seal.hash.slice(0, 16)}; });
@@ -61,7 +62,16 @@ async function assurance(tmp) {
   await add('D04', 'Learning plan never claims execution', 'PLANNED_NOT_EXECUTED', async () => { const s = await scanRepository(demo); const p = createLearningPlan(s, rankIssues(adv, {asOf: FIXED_ASOF}), 210); return {ok: p.status === 'PLANNED_NOT_EXECUTED' && p.steps.every(x => x.verification !== 'verified'), observed: p.status}; });
   await add('D05', 'Plan for a declined issue is marked blocked', 'blocked=true', async () => { const s = await scanRepository(demo); const p = createLearningPlan(s, rankIssues(adv, {asOf: FIXED_ASOF}), 204); return {ok: p.blocked === true, observed: `blocked=${p.blocked}`}; });
   await add('E01', 'HTML report escapes untrusted markup', 'no <script> element', async () => { const h = renderHtml(reportSeal({schemaVersion: '1.0', kind: 'x', note: '<script>alert(1)</script>'})); return {ok: !/<script/i.test(h), observed: /<script/i.test(h) ? 'script present' : 'escaped'}; });
-  await add('E02', 'Secret patterns are redacted', 'no token, email or key', async () => { const out = sanitize('ghp_123456789012345678901234 a@b.io password=hunter2 sk-abcdefghijklmnopqrstuv'); return {ok: !/ghp_|a@b|hunter2|sk-abc/.test(out), observed: out}; });
+  await add('E02', 'Secret patterns are redacted', 'every token rule redacts its sample; own docs stay unchanged', async () => {
+    let leaked = 0;
+    for (const rule of TOKEN_RULES) {
+      const sample = sampleFor(rule);
+      if (!new RegExp(rule.source).test(sample) || sanitize(sample).includes(sample)) leaked++;
+    }
+    const readme = await readFile(path.join(SELF, 'README.md'), 'utf8');
+    const docsClean = sanitize(readme) === readme;
+    return {ok: leaked === 0 && docsClean && TOKEN_RULES.length >= 100, observed: `${TOKEN_RULES.length - leaked}/${TOKEN_RULES.length} rules; docs ${docsClean ? 'clean' : 'false positive'}`};
+  });
   await add('F01', 'Local server rejects a missing token', '401', async () => {
     const f = path.join(tmp, 'srv.json'); await writeFile(f, JSON.stringify(reportSeal({kind: 'probe', schemaVersion: '1.0'})));
     let srv; try { srv = await startServer({reportFile: f, token: 'audit-probe-token-1234'}); } catch (e) { return {skip: true, observed: `could not bind localhost (${e.code || e.message})`}; }

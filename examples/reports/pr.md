@@ -1,12 +1,12 @@
 # ContribSutra AI — PR Readiness (ProofDesk)
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified (ad34c9726e11dbc3…)  
+**Integrity:** SHA-256 seal verified \(5f7cfd1756b768cc…\)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
-> **Verdict: HUMAN_REVIEW_REQUIRED** — A person must review the diff and decide to submit. Nothing was submitted.
+> **Verdict: HUMAN\_REVIEW\_REQUIRED** — A person must review the diff and decide to submit. Nothing was submitted.
 
-**Issue:** #101  
+**Issue:** \#101  
 **AI assistance:** undeclared  
 **External writes:** 0  
 
@@ -21,15 +21,15 @@
 
 | Test | Author claim | Independent verification |
 |---|---|---|
-| npm test | reported_passed | unverified_external_claim |
-| lint | not_run | unverified_external_claim |
+| npm test | reported\_passed | unverified\_external\_claim |
+| lint | not\_run | unverified\_external\_claim |
 
 ## Evidence channels
 
 | Channel | Items |
 |---|---|
-| Verified by this tool | 6 repository files hashed at scan time (SHA-256) |
-| User-reported | npm test: reported_passed |
+| Verified by this tool | 6 repository files hashed at scan time \(SHA-256\) |
+| User-reported | npm test: reported\_passed |
 | Inferred / recommended | Confirm maintainer issue or proposal invitation; Read security and contribution policies; Review the actual diff and protect sensitive files |
 | Not run / unknown | Tests were not executed by ContribSutra; Maintainer intent for this issue is unknown; lint: no pass/fail claim |
 
@@ -41,7 +41,7 @@
 - [ ] Run approved tests and attach verifiable results
 - [ ] Disclose AI assistance if required by project policy
 - [ ] Ask a person to approve submission; never auto-open or auto-merge
-- [ ] Sign off commits if the project requires it (CONTRIBUTING.md:5)
+- [ ] Sign off commits if the project requires it \(CONTRIBUTING.md:5\)
 
 ## Draft PR description (edit in your own words)
 

@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="ContribSutra AI" width="96" height="96">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg">
+    <img src="assets/logo-horizontal-light.svg" alt="ContribSutra AI" width="360" height="72">
+  </picture>
 </p>
 
 # ContribSutra AI
@@ -53,21 +56,23 @@ npx contribsutra-ai pr-check --root ./some-repo --issue 101 --out ./reports/pr
 Export an issue snapshot with the official GitHub CLI yourself, then give the file to ContribSutra (it never calls GitHub):
 
 ```bash
-gh issue list --repo OWNER/REPO --state open --limit 100 --json number,title,state,labels,assignees,updatedAt,body > issues.json
+gh api --paginate "repos/OWNER/REPO/issues?state=open&per_page=100" > issues.json
 ```
+
+`gh issue list` omits `locked` and `pull_request`. The API snapshot includes both. ContribSutra warns when `locked` is missing, and it declines pull requests. It still never calls GitHub.
 
 ## What you get
 
 | Command | What it does | Evidence |
 |---|---|---|
-| `scan` | Maps README, CONTRIBUTING, LICENSE, conduct, security, templates, CODEOWNERS, manifests (Node/Python/Rust/Go), CI workflows, documented commands, and policy signals (DCO, CLA, AI-assistance, discuss-first) with `file:line` sources and SHA-256 | Verified local hash + labelled heuristics |
+| `scan` | Maps README, CONTRIBUTING, LICENSE, conduct, security, templates, CODEOWNERS, manifests (Node/Python/Rust/Go), CI workflows, documented commands, and policy signals (DCO, CLA, AI-assistance, discuss-first) with `file:line` sources, SHA-256, and local git revision/branch/dirty state | Verified local hash + labelled heuristics. Git metadata is not a signature |
 | `doctor` | Fixed, bounded `--version` probes; compares them with the versions the repo *declares* | Observed versions only |
-| `issues` | Ranks an issue snapshot with reasons; **declines** closed, assigned, locked, security-sensitive, prompt-injection and large-scope issues; flags duplicates, stale and under-specified issues | Offline snapshot, not live GitHub |
+| `issues` | Ranks an issue snapshot with reasons; **declines** closed, assigned, locked, security-sensitive, prompt-injection and large-scope issues; flags duplicates, stale and under-specified issues. Beginner labels include `good-first-issue`, `beginner`, `E-easy`, `up-for-grabs` and `good-first-bug` | Offline snapshot, not live GitHub |
 | `plan` | Six small learning steps, with hints, acceptance checks and human review points; three modes (`guided`, `collaborative`, `self-directed`) | `PLANNED_NOT_EXECUTED` |
 | `pr-check` | A PR packet that keeps *verified*, *user-reported*, *inferred* and *not run* separate, plus a draft description you rewrite yourself | Test claims stay `unverified_external_claim` |
-| `verify` / `render` | Detects tampered reports and reports that do not match `schemas/`; renders sealed JSON to Markdown/HTML | SHA-256 seal and the JSON schema |
+| `verify` / `render` | Detects tampered reports and reports that do not match `schemas/`; renders sealed JSON to Markdown/HTML. New seals use canonical JSON (RFC 8785). Older seals still verify | SHA-256 seal and the JSON schema |
 | `audit` | Independent audit pack (HTML + MD + JSON) with 30 adversarial checks and a negative control | See below |
-| `install-skills` | Copies the 25 skills into `.claude/skills`, `.cursor/skills`, `.agents/skills`, `.gemini/skills` or `.github/skills`; refuses to overwrite | Copy verified, host activation not verified |
+| `install-skills` | Copies the 25 skills into `.claude/skills`, `.cursor/skills`, `.agents/skills`, `.gemini/skills` or `.github/skills`. `--list`, `--verify`, `--update`, `--uninstall` manage that pack only. A first copy refuses to overwrite | Copy verified by hash, host activation not verified |
 | `serve` | Localhost-only, read-only report endpoint with bearer token | Not a public service |
 
 Exit codes: `0` ok · `1` audit gaps or failed verification · `2` usage or input error.

@@ -13,15 +13,33 @@ import {createLearningPlan, checkPullRequest} from '../core/plan.mjs';
 import {readReport, verifyReport} from '../core/verify.mjs';
 import {assertSchema} from '../core/schema.mjs';
 import {loadPolicy} from '../core/policy.mjs';
-import {enforceOutputOutside, existingRoot, parsedJSON, sha256, checkSeal, reportSeal} from '../core/util.mjs';
+import {enforceOutputOutside, existingRoot, parsedJSON, sha256, checkSeal, reportSeal, signReport} from '../core/util.mjs';
 import {asFileFormats, renderMarkdown, renderHtml} from '../reporting/index.mjs';
-import {installSkills} from '../core/install.mjs';
+import {installSkills, listSkillNames, verifySkills, updateSkills, uninstallSkills} from '../core/install.mjs';
 import {runAudit} from '../core/audit.mjs';
 import {startServer} from '../server/index.mjs';
 import {VERSION} from '../core/version.mjs';
 
 const SELF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version']);
+const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall']);
+const ALLOWED = {
+  doctor: ['root', 'json', 'quiet', 'sign', 'help', 'version'],
+  scan: ['root', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
+  issues: ['issues', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
+  plan: ['root', 'issues', 'issue', 'mode', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
+  'pr-check': ['root', 'issue', 'evidence', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
+  verify: ['report', 'root', 'public-key', 'json', 'quiet', 'help', 'version'],
+  render: ['report', 'format', 'out', 'force', 'quiet', 'help', 'version'],
+  audit: ['out', 'root', 'issues', 'json', 'quiet', 'force', 'help', 'version'],
+  'install-skills': ['ide', 'project', 'list', 'verify', 'update', 'uninstall', 'json', 'quiet', 'help', 'version'],
+  serve: ['report', 'port', 'json', 'quiet', 'help', 'version'],
+  demo: ['json', 'quiet', 'help', 'version']
+};
+export function rejectUnknown(cmd, opts) {
+  const allow = ALLOWED[cmd];
+  if (!allow) return;
+  for (const key of Object.keys(opts)) if (!allow.includes(key)) throw new Error(`Unknown option --${key}`);
+}
 export function parse(args) {
   const opts = {}, pos = [];
   for (let i = 0; i < args.length; i++) {
@@ -60,6 +78,11 @@ async function persist(out, report, force) {
   return writeAll(path.dirname(stem), path.basename(stem), report, {force});
 }
 
+export function versionText({tty, noColor, version}) {
+  if (!tty) return version + '\n';
+  const title = noColor ? `ContribSutra AI ${version}` : `\u001b[1mContribSutra AI\u001b[0m ${version}`;
+  return `${title}\nUnderstand the Code. Find Your First Win. Contribute with Confidence.\n`;
+}
 export const HELP = `ContribSutra AI ${VERSION} — Understand the Code. Find Your First Win. Contribute with Confidence.
 Created by Vatsal Shah · Apache-2.0 · offline, no API keys, read-only by default
 
@@ -67,31 +90,56 @@ Usage: contribsutra <command> [options]
 
 Commands
   doctor [--root DIR]                         check installed tools (and compare with a repo's declared needs)
-  scan --root DIR [--out FILE]                map a local repository: policies, license, toolchain, source hashes
+  scan --root DIR [--out FILE] [--sign KEY]   map a local repository: policies, license, toolchain, source hashes
   issues --issues FILE [--skills a,b] [--as-of ISO] [--out FILE]
                                               rank a local issue snapshot with reasons and warnings
   plan --root DIR --issues FILE --issue N [--mode guided|collaborative|self-directed] [--out FILE]
   pr-check --root DIR --issue N [--evidence FILE] [--out FILE]
                                               draft a PR packet; test claims stay unverified
-  verify --report FILE [--root DIR]           check a report's integrity (and source freshness)
+  verify --report FILE [--root DIR] [--public-key FILE]
+                                              check the seal; --public-key checks Ed25519 against a key you trust
   render --report FILE --format md|html --out FILE
   audit --out DIR [--root DIR] [--issues FILE]   independent audit: JSON + Markdown + HTML + SHA256SUMS
-  install-skills --ide claude|cursor|codex|gemini|copilot|opencode --project DIR
+  install-skills --ide NAME --project DIR    copy the 25 skills; refuses to overwrite
+  install-skills --list                       print the skill pack
+  install-skills --verify --ide NAME --project DIR
+  install-skills --update --ide NAME --project DIR
+  install-skills --uninstall --ide NAME --project DIR
+                                              remove only the pack directories, never the rest of the project
   serve --report FILE [--port N]              localhost-only report endpoint (needs CONTRIBSUTRA_SERVER_TOKEN)
   demo                                        regenerate examples/reports from the bundled fixture
   version
 
-Flags: --json (print JSON even with --out) · --quiet · --force (overwrite outputs) · -h/--help · -v/--version
+Flags: --json (print JSON even with --out) · --quiet · --force (overwrite outputs) · --sign KEY (Ed25519 PEM, optional) · -h/--help · -v/--version
 --out writes FILE.json + FILE.md + FILE.html. Output must be outside the inspected repository.
 Exit codes: 0 ok · 1 audit gaps/failed verification · 2 usage or input error.`;
+
+const COMMAND_HELP = {
+  doctor: 'doctor [--root DIR]\nCompare installed tools with a repository engines field when --root is set. Read-only.',
+  scan: 'scan --root DIR [--out FILE] [--sign KEY.pem]\nMap a local repository. --sign adds an Ed25519 signature over the seal hash. The private key is not stored. Unknown flags exit 2.',
+  issues: 'issues --issues FILE [--skills a,b] [--as-of ISO] [--out FILE]\nRank an offline snapshot. --as-of defaults to now and is printed on the report.',
+  plan: 'plan --root DIR --issues FILE --issue N [--mode guided|collaborative|self-directed] [--out FILE]',
+  'pr-check': 'pr-check --root DIR --issue N [--evidence FILE] [--out FILE]\nDraft a review packet. Test claims stay unverified.',
+  verify: 'verify --report FILE [--root DIR] [--public-key FILE]\nCheck the seal. --public-key checks the Ed25519 signature against a key you already trust. Exit 1 when the seal, signature, or source hashes fail.',
+  render: 'render --report FILE --format md|html --out FILE\nRefuse a report whose seal does not verify.',
+  audit: 'audit --out DIR [--root DIR] [--issues FILE]\nWrite JSON, Markdown, HTML and SHA256SUMS.txt.',
+  'install-skills': 'install-skills --ide claude|cursor|codex|gemini|copilot|opencode --project DIR\n--list prints the pack. --verify compares hashes. --update overwrites pack directories. --uninstall removes only those directories.',
+  serve: 'serve --report FILE [--port N]\nLocalhost only. Requires CONTRIBSUTRA_SERVER_TOKEN. The token is not printed.',
+  demo: 'demo\nRegenerate examples/reports from the bundled fixture.'
+};
 
 export async function main(argv = process.argv.slice(2)) {
   loadPolicy();
   const cmd = argv[0] && !argv[0].startsWith('-') ? argv[0] : null;
   const {opts} = parse(cmd ? argv.slice(1) : argv);
+  if (cmd) rejectUnknown(cmd, opts);
   const out = s => process.stdout.write(s);
-  if (!cmd && opts.version || cmd === 'version') return out(VERSION + '\n');
-  if (!cmd || cmd === 'help' || opts.help) { out(HELP + '\n'); if (cmd && cmd !== 'help' && !opts.help) process.exitCode = 2; return; }
+  if (!cmd && opts.version || cmd === 'version') {
+    const noColor = typeof process.env.NO_COLOR === 'string' && process.env.NO_COLOR.length > 0;
+    return out(versionText({tty: Boolean(process.stdout.isTTY), noColor, version: VERSION}));
+  }
+  if (!cmd || cmd === 'help') { out(HELP + '\n'); return; }
+  if (opts.help) { out((COMMAND_HELP[cmd] || HELP) + '\n'); return; }
   let report;
 
   switch (cmd) {
@@ -124,7 +172,8 @@ export async function main(argv = process.argv.slice(2)) {
       report = checkPullRequest({scan, evidence, issueNumber: opts.issue ? num(opts.issue, 'issue') : undefined}); break;
     }
     case 'verify': {
-      const result = await verifyReport(await readReport(needed(opts, 'report')), opts.root);
+      const publicKey = opts['public-key'] ? await readFile(opts['public-key'], 'utf8') : undefined;
+      const result = await verifyReport(await readReport(needed(opts, 'report')), opts.root, {publicKey});
       out(JSON.stringify(result, null, 2) + '\n');
       if (!result.verified) process.exitCode = 1;
       return;
@@ -163,8 +212,12 @@ export async function main(argv = process.argv.slice(2)) {
       return;
     }
     case 'install-skills': {
-      const result = await installSkills(needed(opts, 'project'), needed(opts, 'ide'));
-      out(JSON.stringify(result, null, 2) + '\n'); return;
+      if (opts.list) { out(JSON.stringify({skills: await listSkillNames()}, null, 2) + '\n'); return; }
+      const ide = needed(opts, 'ide'), project = needed(opts, 'project');
+      const result = opts.verify ? await verifySkills(project, ide) : opts.update ? await updateSkills(project, ide) : opts.uninstall ? await uninstallSkills(project, ide) : await installSkills(project, ide);
+      out(JSON.stringify(result, null, 2) + '\n');
+      if (opts.verify && !result.verified) process.exitCode = 1;
+      return;
     }
     case 'serve': {
       const token = process.env.CONTRIBSUTRA_SERVER_TOKEN;
@@ -187,6 +240,7 @@ export async function main(argv = process.argv.slice(2)) {
     default:
       out(HELP + '\n'); process.exitCode = 2; return;
   }
+  if (opts.sign) report = signReport(report, await readFile(opts.sign, 'utf8'));
   if (opts.out) {
     const written = await persist(opts.out, report, !!opts.force);
     if (!opts.quiet) out(`Report written: ${written[0]} (+ .md, .html)\n`);

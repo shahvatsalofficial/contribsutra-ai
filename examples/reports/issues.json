@@ -31,6 +31,7 @@
         "Declared skill matches labels: documentation"
       ],
       "warnings": [
+        "Locked state is not in the snapshot; a locked issue can look open",
         "Little detail or acceptance criteria detected; clarify the expected outcome first"
       ],
       "freshness": "unknown",
@@ -51,6 +52,7 @@
         "Declared skill matches labels: javascript"
       ],
       "warnings": [
+        "Locked state is not in the snapshot; a locked issue can look open",
         "Little detail or acceptance criteria detected; clarify the expected outcome first"
       ],
       "freshness": "unknown",
@@ -67,6 +69,7 @@
       "eligible": true,
       "reasons": [],
       "warnings": [
+        "Locked state is not in the snapshot; a locked issue can look open",
         "Maintainer invitation is not evidenced by recognized labels; seek permission before proposing work",
         "Likely large scope for a first contribution; ask a maintainer to narrow it",
         "Little detail or acceptance criteria detected; clarify the expected outcome first"
@@ -88,6 +91,7 @@
         "Maintainer-provided help wanted label"
       ],
       "warnings": [
+        "Locked state is not in the snapshot; a locked issue can look open",
         "Issue labels indicate restricted or non-actionable work",
         "Possible security-sensitive issue: follow the project SECURITY policy and report privately, not through a public PR",
         "Little detail or acceptance criteria detected; clarify the expected outcome first"
@@ -109,6 +113,7 @@
       ],
       "warnings": [
         "Not an open issue",
+        "Locked state is not in the snapshot; a locked issue can look open",
         "Issue body is not in the snapshot; read the full issue before starting"
       ],
       "freshness": "unknown",
@@ -128,6 +133,7 @@
       ],
       "warnings": [
         "Issue appears assigned; check with maintainer before work",
+        "Locked state is not in the snapshot; a locked issue can look open",
         "Issue body is not in the snapshot; read the full issue before starting"
       ],
       "freshness": "unknown",
@@ -142,7 +148,7 @@
     "Issue bodies are scanned for risk but never copied into reports"
   ],
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "2b7a4718c8caf212d2e3c5f85d8de25996288e8d461b4bdfdc3e6e18ed1f75f6"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "f4fd425ceaedd9b128dff7c59b8684cd059927a6a49d17540bb393d12298a861"
   }
 }

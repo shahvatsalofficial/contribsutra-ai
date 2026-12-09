@@ -25,7 +25,7 @@ const rd = p => JSON.parse(fs.readFileSync(path.join(PROJECT, p), 'utf8'));
 const env = rd('docs/proof/environment.json'), fuzz = rd('docs/proof/fuzz-results.json'), sample = rd('docs/proof/audit-sample/audit-report.json');
 const V = rd('package.json').version;
 const LOGO = fs.readFileSync(path.join(PROJECT, 'assets/logo.svg'), 'utf8');
-const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(LOGO);
+const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(fs.readFileSync(path.join(PROJECT, 'assets/favicon.svg'), 'utf8'));
 const adv = rankIssues(rd('fixtures/issues-adversarial.json'), {skills: ['documentation'], asOf: '2026-11-16T00:00:00Z'});
 // Negative control computed live: an empty repository must NOT get a clean verdict.
 const emptyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-docs-empty-'));
@@ -151,8 +151,8 @@ const ctx = {
 };
 
 // ---------- page shell ----------
-const themeInit = `try{var t=localStorage.getItem('contribsutra-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}`;
-const head = ({title, desc, canon}) => `<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#4f46e5"><meta name="author" content="Vatsal Shah"><link rel="canonical" href="${canon}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="ContribSutra AI"><meta property="og:url" content="${canon}"><meta name="twitter:card" content="summary"><link rel="icon" href="${FAVICON}"><script>${themeInit}</script><link rel="stylesheet" href="assets/site.css">`;
+const themeInit = `try{var t=localStorage.getItem('contribsutra-theme');var ok={dark:1,light:1,mix:1,auto:1};document.documentElement.setAttribute('data-theme',ok[t]?t:'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}`;
+const head = ({title, desc, canon}) => `<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1B2430"><meta name="author" content="Vatsal Shah"><link rel="canonical" href="${canon}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="ContribSutra AI"><meta property="og:url" content="${canon}"><meta name="twitter:card" content="summary"><link rel="icon" href="${FAVICON}" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><script>${themeInit}</script><link rel="stylesheet" href="assets/site.css">`;
 const LD = JSON.stringify({'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'ContribSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: V, license: 'https://www.apache.org/licenses/LICENSE-2.0', author: {'@type': 'Person', name: 'Vatsal Shah', url: 'https://github.com/shahvatsalofficial'}, url: SITE + '/', codeRepository: GH, description: 'Offline, evidence-backed open-source contributor onboarding CLI and portable agent skills. Teaches contributors, protects maintainers, never submits anything.', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}}).replace(/</g, '\\u003c');
 const NAV = [['03-user-guide', 'Guide'], ['04-real-world-scenarios', 'Scenarios'], ['05-architecture', 'Architecture'], ['12-assurance-and-evidence', 'Proof'], ['06-evidence-model-and-rules', 'Rules']];
 const topbar = (home, cur) => `<header class="topbar"><div class="topbar-in"><button class="icon-btn menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">${ic('menu')}</button><a class="brand" href="${home ? '#top' : 'index.html'}"><span class="logo"><img src="assets/logo.svg" alt="" width="34" height="34"></span><span class="brand-name">Contrib<b>Sutra</b> AI</span><span class="ver">v${V}</span></a>
@@ -191,6 +191,7 @@ fs.cpSync(path.join(PROOF, 'audit-sample'), path.join(OUT, 'samples/audit'), {re
 fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync(path.join(HERE, 'site/site.css'), 'utf8') + fs.readFileSync(path.join(HERE, 'site/extra.css'), 'utf8') + '\n.dia-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.dia-scroll svg.dia{min-width:600px}.table-wrap td:first-child code{white-space:nowrap;overflow-wrap:normal}\n');
 fs.copyFileSync(path.join(HERE, 'site/site.js'), path.join(OUT, 'assets/site.js'));
 fs.writeFileSync(path.join(OUT, 'assets/logo.svg'), LOGO);
+fs.copyFileSync(path.join(PROJECT, 'assets/favicon.ico'), path.join(OUT, 'assets/favicon.ico'));
 
 pages.forEach((p, n) => {
   const {html, toc} = mdToHtml(p.raw, ctx);

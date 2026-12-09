@@ -1,21 +1,29 @@
 const root = document.documentElement;
 const KEY = 'contribsutra-theme';
+const ORDER = ['light', 'dark', 'mix', 'auto'];
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
 };
-// Light is the default. Dark only when the visitor chose it with the toggle.
-function applyTheme(theme) {
-  root.setAttribute('data-theme', theme);
-  document.querySelectorAll('.theme-btn').forEach((b) => {
-    b.setAttribute('aria-pressed', String(theme === 'dark'));
-    b.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  });
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#4f46e5');
+function themeColor(theme) {
+  if (theme === 'dark' || theme === 'mix') return '#0B0F14';
+  if (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) return '#0B0F14';
+  return '#1B2430';
 }
-applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+// Light is the default. Dark, mix, and auto apply only after the visitor chooses them.
+function applyTheme(theme) {
+  const next = ORDER.includes(theme) ? theme : 'light';
+  root.setAttribute('data-theme', next);
+  document.querySelectorAll('.theme-btn').forEach((b) => {
+    b.setAttribute('aria-pressed', String(next !== 'light'));
+    b.setAttribute('aria-label', `Theme ${next}. Switch theme`);
+  });
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', themeColor(next));
+}
+applyTheme(ORDER.includes(root.getAttribute('data-theme')) ? root.getAttribute('data-theme') : 'light');
 document.querySelectorAll('.theme-btn').forEach((b) => b.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const current = root.getAttribute('data-theme');
+  const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
   applyTheme(next);
   store.set(KEY, next);
 }));
