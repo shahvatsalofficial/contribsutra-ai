@@ -14,8 +14,8 @@
     "secrets",
     "credentials"
   ],
-  "externalUpdates": "not_implemented",
-  "allowedProcessFiles": ["packages/core/doctor.mjs", "packages/core/scan.mjs"],
-  "allowedFetchFiles": ["packages/core/audit.mjs"],
+  "externalUpdates": "only_when_you_run_intel_update",
+  "allowedProcessFiles": ["packages/core/doctor.mjs", "packages/core/scan.mjs", "packages/intel/diff.mjs"],
+  "allowedFetchFiles": ["packages/core/audit.mjs", "packages/intel/bundle.mjs"],
   "allowedListenFiles": ["packages/server/index.mjs"]
 }

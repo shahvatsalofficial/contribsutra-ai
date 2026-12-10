@@ -83,6 +83,15 @@ Your "passed" appears as an author claim, not a verified result. That is intenti
 
 Open the pull request yourself, link the issue, and answer reviewers politely. "Ready for review" is not "accepted".
 
+## Intel: check what you are walking into
+
+```bash
+contribsutra intel scan --root ./repo --out ./reports/intel
+contribsutra intel diff --root ./repo --staged
+```
+
+`intel scan` lists vulnerable or malicious dependencies, end-of-life runtimes, risky Docker, Terraform, Kubernetes and CI settings, and committed keys. `intel diff` checks only the lines you are about to push. Values of secrets are never printed. The shipped intel bundle is a small seed and goes stale after 30 days (`INTEL_STALE`); run `contribsutra intel update` to fetch a newer sealed bundle. A clean result means "nothing found by these checks", not "safe". Details: `docs/INTEL.md` in the repository.
+
 ## Using skills in your IDE
 
 ```bash

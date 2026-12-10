@@ -18,10 +18,12 @@ import {asFileFormats, renderMarkdown, renderHtml} from '../reporting/index.mjs'
 import {installSkills, listSkillNames, verifySkills, updateSkills, uninstallSkills} from '../core/install.mjs';
 import {runAudit} from '../core/audit.mjs';
 import {startServer} from '../server/index.mjs';
+import {intelCommand, INTEL_OPTIONS, INTEL_BOOLEAN, INTEL_HELP} from '../intel/cli.mjs';
+import {runIntel} from '../intel/index.mjs';
 import {VERSION} from '../core/version.mjs';
 
 const SELF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall']);
+const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall', ...INTEL_BOOLEAN]);
 const ALLOWED = {
   doctor: ['root', 'json', 'quiet', 'sign', 'help', 'version'],
   scan: ['root', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
@@ -33,6 +35,7 @@ const ALLOWED = {
   audit: ['out', 'root', 'issues', 'json', 'quiet', 'force', 'help', 'version'],
   'install-skills': ['ide', 'project', 'list', 'verify', 'update', 'uninstall', 'json', 'quiet', 'help', 'version'],
   serve: ['report', 'port', 'json', 'quiet', 'help', 'version'],
+  intel: INTEL_OPTIONS,
   demo: ['json', 'quiet', 'help', 'version']
 };
 export function rejectUnknown(cmd, opts) {
@@ -107,6 +110,8 @@ Commands
   install-skills --uninstall --ide NAME --project DIR
                                               remove only the pack directories, never the rest of the project
   serve --report FILE [--port N]              localhost-only report endpoint (needs CONTRIBSUTRA_SERVER_TOKEN)
+  intel <scan|diff|history|brief|sbom|bundle-info|update|build|sign-bundle|disclose>
+                                              dependency, end-of-life, service, cloud, CI and secret intel (run: contribsutra intel)
   demo                                        regenerate examples/reports from the bundled fixture
   version
 
@@ -124,6 +129,7 @@ const COMMAND_HELP = {
   render: 'render --report FILE --format md|html --out FILE\nRefuse a report whose seal does not verify.',
   audit: 'audit --out DIR [--root DIR] [--issues FILE]\nWrite JSON, Markdown, HTML and SHA256SUMS.txt.',
   'install-skills': 'install-skills --ide claude|cursor|codex|gemini|copilot|opencode --project DIR\n--list prints the pack. --verify compares hashes. --update overwrites pack directories. --uninstall removes only those directories.',
+  intel: INTEL_HELP,
   serve: 'serve --report FILE [--port N]\nLocalhost only. Requires CONTRIBSUTRA_SERVER_TOKEN. The token is not printed.',
   demo: 'demo\nRegenerate examples/reports from the bundled fixture.'
 };
@@ -131,7 +137,7 @@ const COMMAND_HELP = {
 export async function main(argv = process.argv.slice(2)) {
   loadPolicy();
   const cmd = argv[0] && !argv[0].startsWith('-') ? argv[0] : null;
-  const {opts} = parse(cmd ? argv.slice(1) : argv);
+  const {opts, pos} = parse(cmd ? argv.slice(1) : argv);
   if (cmd) rejectUnknown(cmd, opts);
   const out = s => process.stdout.write(s);
   if (!cmd && opts.version || cmd === 'version') {
@@ -225,6 +231,8 @@ export async function main(argv = process.argv.slice(2)) {
       const started = await startServer({reportFile: needed(opts, 'report'), token, port: opts.port ? Number(opts.port) : 0});
       out(`ContribSutra localhost API on http://127.0.0.1:${started.address.port}/report ; token not printed\n`); return;
     }
+    case 'intel':
+      return intelCommand(pos[0], opts, {out});
     case 'demo': {
       const root = path.join(SELF, 'fixtures/demo-repo');
       const dest = path.join(SELF, 'examples/reports');
@@ -234,7 +242,8 @@ export async function main(argv = process.argv.slice(2)) {
       const plan = createLearningPlan(scan, issues, 101);
       const evidence = parsedJSON(await readFile(path.join(SELF, 'fixtures/pr-evidence.json'), 'utf8'), 'Evidence');
       const pr = checkPullRequest({scan, evidence, issueNumber: 101});
-      for (const [n, v] of Object.entries({scan, issues, plan, pr})) await writeAll(dest, n, v, {force: true});
+      const intel = (await runIntel({root, asOf: '2026-12-10T00:00:00Z'})).report;
+      for (const [n, v] of Object.entries({scan, issues, plan, pr, intel})) await writeAll(dest, n, v, {force: true});
       out('Demo completed; see examples/reports/*.json, *.md, *.html\n'); return;
     }
     default:

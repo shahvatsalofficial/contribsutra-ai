@@ -94,8 +94,8 @@
     }
   ],
   "references": {
-    "sourceScanHash": "4baaeb6ddb7e105ed1aee887c50159df12c87d158d11a355e268286b000d6b24",
-    "issueSnapshotHash": "2b7a4718c8caf212d2e3c5f85d8de25996288e8d461b4bdfdc3e6e18ed1f75f6"
+    "sourceScanHash": "ee52752559650cf4ba1aba8dec55535b1f5259291a157e21e6cb7f81fcda2a5a",
+    "issueSnapshotHash": "f4fd425ceaedd9b128dff7c59b8684cd059927a6a49d17540bb393d12298a861"
   },
   "status": "PLANNED_NOT_EXECUTED",
   "limitations": [
@@ -104,7 +104,7 @@
     "The plan teaches steps; it does not write the solution for you"
   ],
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "8244050c10146c0f6db8a4f4a559c4d59ad014dd6257f07d48e8974686817806"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "17f0d60ef97d73aaa8ab681281183259c44c9cba24c3b453877126fdac1a4158"
   }
 }

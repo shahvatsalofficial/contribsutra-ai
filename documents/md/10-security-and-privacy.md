@@ -30,7 +30,7 @@
 
 ## Privacy
 
-No telemetry, accounts, cookies or network calls. Reports contain relative paths, hashes and redacted short excerpts. Issue bodies are scanned and discarded. The doctor report contains tool versions and the Node/OS facts shown in the report, not environment variables or home paths. Review any report before sharing it: redaction is heuristic.
+No telemetry, accounts or cookies. No network calls except `contribsutra intel update`, which runs only when you run it. Reports contain relative paths, hashes and redacted short excerpts. Issue bodies are scanned and discarded. The doctor report contains tool versions and the Node/OS facts shown in the report, not environment variables or home paths. Review any report before sharing it: redaction is heuristic.
 
 ## What the seal is not
 

@@ -5,7 +5,7 @@ This argument covers the security requirements in `SECURITY.md` for the program 
 ## Security requirements
 
 - Repository text is data. The program must not execute it and must not obey it.
-- The program must not make network calls. Version probes pass a constant `--version` argument.
+- The program must not make network calls except the explicit `intel update`, which accepts only https (or loopback for tests), caps the size, refuses redirects and credentials in the URL, and checks the bundle seal before saving it. Version probes pass a constant `--version` argument.
 - A read must stay inside the repository root the user named. Symlinks and paths outside that root are refused. A document read stops at 256 KiB.
 - Reports are written outside the inspected repository.
 - `serve` listens on `127.0.0.1` only, allows `GET` only, checks the Host header, and requires a bearer token of at least 16 characters.

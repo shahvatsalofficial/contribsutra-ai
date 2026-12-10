@@ -11,7 +11,7 @@ Apache-2.0 for all original code, skills, schemas, rules and documentation (see 
 - **No external resources in reports:** inline CSS only; no fonts, scripts, trackers or CDN calls.
 
 ## Privacy
-No telemetry. No network access in the CLI (the optional `serve` binds `127.0.0.1`). Reports contain file paths relative to the inspected repository, hashes, and redacted short excerpts of policy text. Issue bodies are scanned for risk but never copied into reports. Redaction is heuristic and cannot prove that nothing sensitive remains: review a report before sharing it.
+No telemetry. No network access in the CLI except `intel update`, which a person must run and which downloads one sealed bundle (the optional `serve` binds `127.0.0.1`). Reports contain file paths relative to the inspected repository, hashes, and redacted short excerpts of policy text. Issue bodies are scanned for risk but never copied into reports. Redaction is heuristic and cannot prove that nothing sensitive remains: review a report before sharing it.
 
 ## Third-party content you analyze
 ContribSutra reads files you point it at. It records hashes and short quoted lines with line numbers, not full copies. Respect the license of any repository you inspect and the terms of the service you exported issues from. Exporting an issue snapshot with your own GitHub account is subject to GitHub's Terms and API rules; ContribSutra does not fetch anything itself.

@@ -1,7 +1,7 @@
 {
   "name": "contribsutra-ai",
-  "version": "0.2.3",
-  "description": "ContribSutra AI: offline, evidence-backed open-source contributor onboarding CLI plus 25 portable Agent Skills (Claude Code, Cursor, Codex, Copilot, Gemini CLI). Teaches contributors; protects maintainers from PR spam. No API keys, no network.",
+  "version": "0.3.0",
+  "description": "ContribSutra AI: offline, evidence-backed open-source contributor onboarding and pre-contribution intel CLI (dependency risk, end-of-life, cloud and CI checks, exposed keys) plus 25 portable Agent Skills (Claude Code, Cursor, Codex, Copilot, Gemini CLI). Teaches contributors; protects maintainers from PR spam. No API keys. Offline by default; the network is used only when you run intel update.",
   "author": {
     "name": "Vatsal Shah",
     "url": "https://github.com/shahvatsalofficial"

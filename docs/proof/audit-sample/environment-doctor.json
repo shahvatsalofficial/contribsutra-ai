@@ -9,7 +9,7 @@
   },
   "tools": {
     "git": "git version 2.52.0.windows.1",
-    "npm": "11.13.0",
+    "npm": "not found or failed",
     "gh": "gh version 2.102.0 (2026-09-30)",
     "python3": "Python 3.14.3",
     "python": "Python 3.14.3",
@@ -27,7 +27,9 @@
       "source": "package.json:1"
     }
   ],
-  "recommendations": [],
+  "recommendations": [
+    "npm not available from PATH; check a supported Node.js installation and official https://nodejs.org/en/download instructions"
+  ],
   "status": "INFORMATION_ONLY",
   "restrictions": [
     "Only fixed version probes (git, npm, gh, python, cargo, rustc, go, docker) are launched; no repository scripts executed",
@@ -37,6 +39,6 @@
   ],
   "seal": {
     "method": "RFC8785-JCS-SHA-256",
-    "hash": "39e0d499777ef301f549165177a755a6b6701143ed84e34d825d7528816791b1"
+    "hash": "b32b787c925dd990adeb298b4daee1af18d61e7b2233e98c88a176a5e3375837"
   }
 }

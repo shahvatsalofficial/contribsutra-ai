@@ -10,6 +10,8 @@ Every JSON report has `schemaVersion` ("1.0"), `kind`, semantic fields and a `se
 | `learning-plan.schema.json` | `contribsutra.learning-plan` |
 | `pr-readiness.schema.json` | `contribsutra.pr-readiness` |
 | `audit-report.schema.json` | `contribsutra.audit-report` |
+| `intel.schema.json` | `contribsutra.intel` |
+| `intel-bundle.schema.json` | input: the sealed intel bundle (`kind` `contribsutra.intel-bundle`) |
 | `issue-snapshot.schema.json` | input: the issue snapshot file you supply |
 
 Top-level `additionalProperties` is false. `verify`, report writing, and `render` load the schema for `kind` and reject a missing field or an extra field. Tests also fail when `packages/` uses a process, fetch, or listen call that `policies/permissions.json` does not name.
