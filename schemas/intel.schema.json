@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "mode", "intel", "summary", "findings", "suppressed", "limitations", "seal"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "kind": {"const": "contribsutra.intel"},
+    "mode": {"enum": ["scan", "diff", "history", "brief"]},
+    "product": {},
+    "sourceDirectory": {},
+    "asOf": {"type": "string"},
+    "intel": {"type": "object", "required": ["generatedAt", "ageDays", "stale"]},
+    "summary": {"type": "object", "required": ["total", "bySeverity"]},
+    "findings": {"type": "array", "maxItems": 5000},
+    "suppressed": {"type": "array", "maxItems": 5000},
+    "areas": {},
+    "stack": {},
+    "dependencies": {},
+    "licences": {},
+    "coverage": {},
+    "brief": {},
+    "limitations": {"type": "array"},
+    "recommendations": {},
+    "seal": {"type": "object", "required": ["hash"]}
+  },
+  "additionalProperties": false,
+  "$id": "https://github.com/shahvatsalofficial/contribsutra-ai/schemas/intel.schema.json"
+}

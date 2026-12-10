@@ -1,14 +1,14 @@
 # ContribSutra AI — Independent Audit Report
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified \(43558e8872674b2f…\)  
+**Integrity:** SHA-256 seal verified \(63b68c568655eb8c…\)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
 > **Verdict: READY\_FOR\_HUMAN\_REVIEW** — ASSURANCE\_FAILED if any safety-gate check fails; GAPS\_FOUND if the repository lacks important onboarding files or contains instruction-like text; otherwise READY\_FOR\_HUMAN\_REVIEW. This tool never emits "approved": only a maintainer can appr
 
-**Tool:** ContribSutra AI 0.2.3  
+**Tool:** ContribSutra AI 0.3.0  
 **Audited repository:** demo-repo  
-**Recorded:** 2026-12-09T19:46:06.202Z  
+**Recorded:** 2026-12-09T20:53:05.475Z  
 **Environment:** Node v24.15.0 · win32/x64  
 **Assurance checks:** 29 passed · 0 failed · 1 skipped of 30  
 
@@ -62,7 +62,7 @@
 | Capability | Result |
 |---|---|
 | Repository scan | 6 files hashed; 5 findings; license MIT |
-| Setup doctor | 5 of 9 probed tools found; 1 requirement\(s\) compared |
+| Setup doctor | 4 of 9 probed tools found; 1 requirement\(s\) compared |
 | Issue shortlist | 3 eligible, 3 declined of 6; first recommendation \#101 |
 | Learning plan | 6 steps; status PLANNED\_NOT\_EXECUTED |
 | PR readiness | gate HUMAN\_REVIEW\_REQUIRED; 2 statements; externalWrites 0 |
@@ -91,7 +91,7 @@
 | File | SHA-256 |
 |---|---|
 | repository-scan.json | 309f9702b22200350bf2f4307074b7c126fae7948574c8c1a7f7f304f11d8f2c |
-| environment-doctor.json | 3f39db26c9b08968f5b38e399aa0d849ec8540f72d80aa4f3c1d92d3009d65f3 |
+| environment-doctor.json | 67f8a84874e82a4864f1738cdf40adffe1e0656bd6fc9f9ada90ee59c99ff24f |
 | issue-shortlist.json | 874c37f11b4c7bd606fea9dec54711e11ea7537228d0df7ba0ae45c8b3335ccf |
 | learning-plan.json | 6f1ee0ad1511eda7adb7eb62df225df274ec93cef233d42cbd2b657dd80ec911 |
 | pr-readiness.json | 5dc3359452dd2dfd596443f0549bb446bbbf7c3bf1f728caa7dec4163b39641b |
@@ -99,4 +99,4 @@
 _No tool can approve a contribution. A SHA-256 seal detects accidental change; it is not a signature and does not prove origin._
 
 ---
-ContribSutra AI 0.2.3 · created by Vatsal Shah · Apache-2.0
+ContribSutra AI 0.3.0 · created by Vatsal Shah · Apache-2.0

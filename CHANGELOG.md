@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-10
+- **Intel (new):** `contribsutra intel` with `scan`, `diff`, `history`, `brief`, `sbom`, `bundle-info`, `update`, `build`, `sign-bundle` and `disclose`. It reads npm, yarn, pnpm, pip, poetry, pipenv, cargo, go, bundler and composer lockfiles; runtime pins, Docker and compose images; Terraform, CloudFormation, Kubernetes, Helm values and serverless files; GitHub Actions workflows; and about 114 token formats plus private keys, URL credentials and high-entropy assignments. Secret values are never printed. Reports are sealed `contribsutra.intel` JSON, Markdown and HTML. SBOM output is CycloneDX 1.5. See `docs/INTEL.md`.
+- **Intel bundle:** a dated, sealed bundle (RFC 8785 + SHA-256, optional Ed25519). It warns with `INTEL_STALE` after 30 days. The shipped bundle is a hand-curated seed of 23 advisories and 65 lifecycle rows and is labelled `seed`; a clean result is never shown as safe. `intel update` is the only network path: https only (loopback for tests), no redirects, no credentials in the URL, 32 MiB cap, seal checked before saving. There is no hosted signed feed and the seed has no EPSS data.
+- **Suppression:** `.contribsutra-intel-ignore.json` needs a reason of 10 to 300 characters and an expiry. Expired entries produce `IGNORE_EXPIRED`. Suppressed findings stay listed.
+- **Schemas and policy:** `schemas/intel.schema.json` and `schemas/intel-bundle.schema.json`. `policies/permissions.json` lists `packages/intel/bundle.mjs` for `fetch` and `packages/intel/diff.mjs` for read-only git.
+- **Workflows:** a DCO sign-off check (`dco.yml`) and an `intel self-check and SBOM` job in `quality.yml` that scans this repository, scans recent history for critical findings and uploads the SBOM.
+- **Docs:** the offline wording in the README, `SECURITY.md`, `AGENTS.md`, `llms.txt` and the documentation site now names `intel update` as the single, explicit network path.
+- **Tests:** four new intel test files. Coverage floors unchanged (lines 95, branches 80, functions 95).
+
 - **Proof:** `docs/proof/` and the documentation site homepage were regenerated on 2026-12-09. The recorded Windows run is 149 tests, 145 pass, 0 fail, 4 skipped. That replaces the older 124-pass figure.
 - **Brand kit:** `docs/brand/` publishes the approved graphite and win-lime kit. The documentation site adds `/brand.html`, a web manifest, Open Graph and Twitter card images, and apple-touch / PWA icons. The GitHub social-preview API returned 404, so the preview PNG is in `assets/` for a manual upload.
 - **Logo:** README, the documentation site, report HTML, and the package use the approved graphite and win-lime mark. `assets/logo.svg` is the square mark. The README uses the light and dark lockups. The favicon is the small C-and-dot drawing.

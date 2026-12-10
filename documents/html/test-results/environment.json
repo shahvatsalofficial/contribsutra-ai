@@ -1,12 +1,12 @@
 {
   "tool": "contribsutra-ai",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "node": "v24.15.0",
   "platform": "win32/x64",
   "os": "10.0.26300",
-  "recordedAt": "2026-12-09T19:45:26.482Z",
-  "tests": 149,
-  "pass": 145,
+  "recordedAt": "2026-12-09T20:44:11.566Z",
+  "tests": 190,
+  "pass": 186,
   "fail": 0,
   "skipped": 4,
   "exitCode": 0

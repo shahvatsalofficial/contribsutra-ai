@@ -7,7 +7,8 @@
 | Phase | Scope | State |
 |---|---|---|
 | 0 | Truthful baseline: inspect, test, fix regressions | Done |
-| 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in 0.2.3 |
+| 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in 0.3.0 |
+| 1.5 | Intel: lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief | Done in 0.3.0 (seed bundle, no hosted feed) |
 | 2 | Developer environment: safe git change summary, Dev Container checks, opt-in sandboxed test runner with captured output | Next |
 | 3 | GitHub read-only: paginated issues, ETags, rate limits, staleness display | Planned |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
@@ -24,7 +25,7 @@ The four gates for any future write: an explicit user request, a minimum-scope t
 No. It prepares you and your reviewer. You write the change and decide whether to submit.
 
 **Do I need an API key, an account or internet access?**
-No. Everything runs offline on Node.js 22 or newer.
+No. Everything runs offline on Node.js 22 or newer. Only `intel update` uses the network, and only when you run it.
 
 **Why was a "good first issue" declined?**
 Labels go stale. The issue may be closed, assigned, locked, security-related, very large or contain instruction-like text. The reason is printed next to it.

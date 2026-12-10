@@ -1,6 +1,6 @@
 # Quick start
 
-> Five minutes from nothing to a sealed audit report. You need Node.js 22 or newer. No account, API key or network access is required after install.
+> Five minutes from nothing to a sealed audit report. You need Node.js 22 or newer. No account, API key or network access is required after install. Only `intel update` uses the network, and only when you run it.
 
 {{flow:quickstart}}
 

@@ -98,7 +98,7 @@ $ contribsutra plan --root fixtures/demo-repo --issues fixtures/issues.json --is
   ],
   "references": {
     "sourceScanHash": "ee52752559650cf4ba1aba8dec55535b1f5259291a157e21e6cb7f81fcda2a5a",
-    "issueSnapshotHash": "18c4009fad48622b5d16d6b048692f5ad1d3650f45fbb05367960313cea0fa32"
+    "issueSnapshotHash": "8ea2de79f5e065078f197fe11ca1fbd1fb51e022771189c4ad63b00ceeafaf66"
   },
   "status": "PLANNED_NOT_EXECUTED",
   "limitations": [
@@ -108,6 +108,6 @@ $ contribsutra plan --root fixtures/demo-repo --issues fixtures/issues.json --is
   ],
   "seal": {
     "method": "RFC8785-JCS-SHA-256",
-    "hash": "ad04c060ba1b348ec3c7a09867340e2b641a7dec905dc85dd569ec23e92fc9d9"
+    "hash": "7b4a09af1502e4c1d7f5a66e337ac20b546223eba4cb8795c9bc8f501546c587"
   }
 }

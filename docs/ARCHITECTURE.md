@@ -1,7 +1,7 @@
 # Architecture (v0.2)
 
 ## C4 context
-Users are individual contributors and maintainers. The offline CLI inspects a user-selected local repository and an optional issue snapshot the user exported. It never submits changes. Network APIs, GitHub and IDE agents are outside the core trust boundary.
+Users are individual contributors and maintainers. The offline CLI inspects a user-selected local repository and an optional issue snapshot the user exported. It never submits changes. Network APIs, GitHub and IDE agents are outside the core trust boundary. The single exception is `intel update`, which fetches one sealed intel bundle on request.
 
 ## Containers and modules
 | Module | Responsibility |

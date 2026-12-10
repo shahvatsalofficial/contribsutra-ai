@@ -1,0 +1,940 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "staleAfterDays": 30,
+  "coverage": "seed",
+  "sources": [
+    {
+      "id": "seed-curated",
+      "name": "Hand-curated seed of well-known advisories and malicious-package incidents. Not exhaustive. Replace it with intel update.",
+      "retrievedAt": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "endoflife-date",
+      "name": "Lifecycle dates for common runtimes, databases and operating systems, following endoflife.date and vendor policy. Refresh with intel update.",
+      "retrievedAt": "2026-12-10T00:00:00Z"
+    }
+  ],
+  "advisories": [
+    {
+      "id": "CVE-2021-44228",
+      "aliases": [
+        "GHSA-jfh8-c2jp-5v3q"
+      ],
+      "ecosystem": "Maven",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ranges": [
+        {
+          "introduced": "2.0-beta9",
+          "fixed": "2.15.0"
+        }
+      ],
+      "severity": "critical",
+      "summary": "Log4Shell: remote code execution through JNDI lookups in log messages",
+      "kev": true,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    },
+    {
+      "id": "CVE-2021-45046",
+      "aliases": [
+        "GHSA-7rjr-3q55-vv33"
+      ],
+      "ecosystem": "Maven",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ranges": [
+        {
+          "introduced": "2.0-beta9",
+          "fixed": "2.16.0"
+        }
+      ],
+      "severity": "critical",
+      "summary": "Log4j incomplete fix for Log4Shell in non-default configurations",
+      "kev": true,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+    },
+    {
+      "id": "CVE-2022-22965",
+      "aliases": [
+        "GHSA-36p3-wjmg-h94x"
+      ],
+      "ecosystem": "Maven",
+      "package": "org.springframework:spring-beans",
+      "ranges": [
+        {
+          "introduced": "5.3.0",
+          "fixed": "5.3.18"
+        },
+        {
+          "introduced": "0",
+          "fixed": "5.2.20"
+        }
+      ],
+      "severity": "critical",
+      "summary": "Spring4Shell: remote code execution through data binding on JDK 9+",
+      "kev": true,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+    },
+    {
+      "id": "CVE-2017-5638",
+      "aliases": [
+        "GHSA-c9hw-wf7x-jp9j"
+      ],
+      "ecosystem": "Maven",
+      "package": "org.apache.struts:struts2-core",
+      "ranges": [
+        {
+          "introduced": "2.3.5",
+          "fixed": "2.3.32"
+        },
+        {
+          "introduced": "2.5.0",
+          "fixed": "2.5.10.1"
+        }
+      ],
+      "severity": "critical",
+      "summary": "Apache Struts Jakarta Multipart parser remote code execution",
+      "kev": true,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-5638"
+    },
+    {
+      "id": "CVE-2021-23337",
+      "aliases": [
+        "GHSA-35jh-r3h4-6jhm"
+      ],
+      "ecosystem": "npm",
+      "package": "lodash",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "4.17.21"
+        }
+      ],
+      "severity": "high",
+      "summary": "lodash command injection through the template function",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+    },
+    {
+      "id": "CVE-2020-8203",
+      "aliases": [
+        "GHSA-p6mc-m468-83gw"
+      ],
+      "ecosystem": "npm",
+      "package": "lodash",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "4.17.19"
+        }
+      ],
+      "severity": "high",
+      "summary": "lodash prototype pollution in zipObjectDeep",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8203"
+    },
+    {
+      "id": "CVE-2021-44906",
+      "aliases": [
+        "GHSA-xvch-5gv4-984h"
+      ],
+      "ecosystem": "npm",
+      "package": "minimist",
+      "ranges": [
+        {
+          "introduced": "1.0.0",
+          "fixed": "1.2.6"
+        },
+        {
+          "introduced": "0",
+          "fixed": "0.2.4"
+        }
+      ],
+      "severity": "critical",
+      "summary": "minimist prototype pollution",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+    },
+    {
+      "id": "CVE-2020-28168",
+      "aliases": [
+        "GHSA-4w2v-q235-vp99"
+      ],
+      "ecosystem": "npm",
+      "package": "axios",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "0.21.1"
+        }
+      ],
+      "severity": "medium",
+      "summary": "axios server-side request forgery through redirects",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-28168"
+    },
+    {
+      "id": "CVE-2022-23529",
+      "aliases": [
+        "GHSA-27h2-hvpr-p74q"
+      ],
+      "ecosystem": "npm",
+      "package": "jsonwebtoken",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "9.0.0"
+        }
+      ],
+      "severity": "high",
+      "summary": "jsonwebtoken insecure key retrieval allows remote code execution",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-23529"
+    },
+    {
+      "id": "CVE-2022-0235",
+      "aliases": [
+        "GHSA-r683-j2x4-v87g"
+      ],
+      "ecosystem": "npm",
+      "package": "node-fetch",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "2.6.7"
+        },
+        {
+          "introduced": "3.0.0",
+          "fixed": "3.1.1"
+        }
+      ],
+      "severity": "high",
+      "summary": "node-fetch exposes sensitive headers to third-party hosts on redirect",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0235"
+    },
+    {
+      "id": "CVE-2025-29927",
+      "aliases": [
+        "GHSA-f82v-jwr5-mffw"
+      ],
+      "ecosystem": "npm",
+      "package": "next",
+      "ranges": [
+        {
+          "introduced": "15.0.0",
+          "fixed": "15.2.3"
+        },
+        {
+          "introduced": "14.0.0",
+          "fixed": "14.2.25"
+        },
+        {
+          "introduced": "13.0.0",
+          "fixed": "13.5.9"
+        },
+        {
+          "introduced": "11.1.4",
+          "fixed": "12.3.5"
+        }
+      ],
+      "severity": "critical",
+      "summary": "Next.js middleware authorization bypass",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
+    },
+    {
+      "id": "GHSA-mh6f-8j2x-4483",
+      "aliases": [],
+      "ecosystem": "npm",
+      "package": "event-stream",
+      "ranges": [
+        {
+          "introduced": "3.3.6",
+          "lastAffected": "3.3.6"
+        }
+      ],
+      "severity": "critical",
+      "summary": "event-stream 3.3.6 pulled in the malicious flatmap-stream package (wallet-stealing payload)",
+      "kev": false,
+      "epss": null,
+      "malicious": true,
+      "url": "https://github.com/advisories/GHSA-mh6f-8j2x-4483"
+    },
+    {
+      "id": "GHSA-mh6f-8j2x-4483-FS",
+      "aliases": [],
+      "ecosystem": "npm",
+      "package": "flatmap-stream",
+      "ranges": [
+        {
+          "introduced": "0.1.1",
+          "lastAffected": "0.1.1"
+        }
+      ],
+      "severity": "critical",
+      "summary": "flatmap-stream 0.1.1 contains a malicious payload targeting a Bitcoin wallet",
+      "kev": false,
+      "epss": null,
+      "malicious": true,
+      "url": "https://github.com/advisories/GHSA-mh6f-8j2x-4483"
+    },
+    {
+      "id": "GHSA-pjwm-rvh2-c87w",
+      "aliases": [],
+      "ecosystem": "npm",
+      "package": "ua-parser-js",
+      "ranges": [
+        {
+          "introduced": "0.7.29",
+          "lastAffected": "0.7.29"
+        },
+        {
+          "introduced": "0.8.0",
+          "lastAffected": "0.8.0"
+        },
+        {
+          "introduced": "1.0.0",
+          "lastAffected": "1.0.0"
+        }
+      ],
+      "severity": "critical",
+      "summary": "Hijacked ua-parser-js releases installed a password stealer and cryptominer",
+      "kev": false,
+      "epss": null,
+      "malicious": true,
+      "url": "https://github.com/advisories/GHSA-pjwm-rvh2-c87w"
+    },
+    {
+      "id": "GHSA-97m3-w2cp-4xx6",
+      "aliases": [
+        "CVE-2022-23812"
+      ],
+      "ecosystem": "npm",
+      "package": "node-ipc",
+      "ranges": [
+        {
+          "introduced": "10.1.1",
+          "lastAffected": "10.1.2"
+        }
+      ],
+      "severity": "critical",
+      "summary": "node-ipc protestware wiped files on machines with Russian or Belarusian IP addresses",
+      "kev": false,
+      "epss": null,
+      "malicious": true,
+      "url": "https://github.com/advisories/GHSA-97m3-w2cp-4xx6"
+    },
+    {
+      "id": "GHSA-x5rq-j2xg-h7qm",
+      "aliases": [],
+      "ecosystem": "npm",
+      "package": "colors",
+      "ranges": [
+        {
+          "introduced": "1.4.1",
+          "lastAffected": "1.4.2"
+        }
+      ],
+      "severity": "high",
+      "summary": "colors 1.4.1 and 1.4.2 were sabotaged by the maintainer and loop forever",
+      "kev": false,
+      "epss": null,
+      "malicious": true,
+      "url": "https://github.com/advisories/GHSA-x5rq-j2xg-h7qm"
+    },
+    {
+      "id": "CVE-2023-32681",
+      "aliases": [
+        "GHSA-j8r2-6x86-q33q"
+      ],
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "ranges": [
+        {
+          "introduced": "2.3.0",
+          "fixed": "2.31.0"
+        }
+      ],
+      "severity": "medium",
+      "summary": "requests leaks Proxy-Authorization headers to destination servers on redirect",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32681"
+    },
+    {
+      "id": "CVE-2023-4863",
+      "aliases": [
+        "GHSA-j7hp-h8jx-5ppr"
+      ],
+      "ecosystem": "PyPI",
+      "package": "pillow",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "10.0.1"
+        }
+      ],
+      "severity": "high",
+      "summary": "libwebp heap buffer overflow bundled in Pillow wheels",
+      "kev": true,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4863"
+    },
+    {
+      "id": "CVE-2023-43804",
+      "aliases": [
+        "GHSA-v845-jxx5-vc9f"
+      ],
+      "ecosystem": "PyPI",
+      "package": "urllib3",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "1.26.17"
+        },
+        {
+          "introduced": "2.0.0",
+          "fixed": "2.0.6"
+        }
+      ],
+      "severity": "high",
+      "summary": "urllib3 leaks the Cookie header on cross-origin redirects",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-43804"
+    },
+    {
+      "id": "CVE-2020-14343",
+      "aliases": [
+        "GHSA-8q59-q68h-6hv4"
+      ],
+      "ecosystem": "PyPI",
+      "package": "pyyaml",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "5.4"
+        }
+      ],
+      "severity": "critical",
+      "summary": "PyYAML arbitrary code execution when loading untrusted YAML with the full loader",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14343"
+    },
+    {
+      "id": "CVE-2024-34064",
+      "aliases": [
+        "GHSA-h750-6k93-j6j5"
+      ],
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "3.1.4"
+        }
+      ],
+      "severity": "medium",
+      "summary": "Jinja xmlattr filter accepts keys with spaces, enabling attribute injection",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34064"
+    },
+    {
+      "id": "CVE-2024-45337",
+      "aliases": [
+        "GHSA-v778-237x-gjrc"
+      ],
+      "ecosystem": "Go",
+      "package": "golang.org/x/crypto",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "0.31.0"
+        }
+      ],
+      "severity": "critical",
+      "summary": "x/crypto ssh PublicKeyCallback misuse can bypass authorization",
+      "kev": false,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45337"
+    },
+    {
+      "id": "CVE-2023-44487",
+      "aliases": [
+        "GHSA-qppj-fm5r-hxr3"
+      ],
+      "ecosystem": "Go",
+      "package": "golang.org/x/net",
+      "ranges": [
+        {
+          "introduced": "0",
+          "fixed": "0.17.0"
+        }
+      ],
+      "severity": "high",
+      "summary": "HTTP/2 Rapid Reset denial of service",
+      "kev": true,
+      "epss": null,
+      "malicious": false,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-44487"
+    }
+  ],
+  "eol": [
+    {
+      "product": "node",
+      "cycle": "12",
+      "eol": "2022-04-30"
+    },
+    {
+      "product": "node",
+      "cycle": "14",
+      "eol": "2023-04-30"
+    },
+    {
+      "product": "node",
+      "cycle": "16",
+      "eol": "2023-09-11"
+    },
+    {
+      "product": "node",
+      "cycle": "18",
+      "eol": "2025-04-30"
+    },
+    {
+      "product": "node",
+      "cycle": "19",
+      "eol": "2023-06-01"
+    },
+    {
+      "product": "node",
+      "cycle": "20",
+      "eol": "2026-04-30"
+    },
+    {
+      "product": "node",
+      "cycle": "21",
+      "eol": "2024-06-01"
+    },
+    {
+      "product": "node",
+      "cycle": "22",
+      "eol": "2027-04-30"
+    },
+    {
+      "product": "node",
+      "cycle": "23",
+      "eol": "2025-06-01"
+    },
+    {
+      "product": "node",
+      "cycle": "24",
+      "eol": "2028-04-30"
+    },
+    {
+      "product": "python",
+      "cycle": "2.7",
+      "eol": "2020-01-01"
+    },
+    {
+      "product": "python",
+      "cycle": "3.6",
+      "eol": "2021-12-23"
+    },
+    {
+      "product": "python",
+      "cycle": "3.7",
+      "eol": "2023-06-27"
+    },
+    {
+      "product": "python",
+      "cycle": "3.8",
+      "eol": "2024-10-07"
+    },
+    {
+      "product": "python",
+      "cycle": "3.9",
+      "eol": "2025-10-31"
+    },
+    {
+      "product": "python",
+      "cycle": "3.10",
+      "eol": "2026-10-31"
+    },
+    {
+      "product": "python",
+      "cycle": "3.11",
+      "eol": "2027-10-31"
+    },
+    {
+      "product": "python",
+      "cycle": "3.12",
+      "eol": "2028-10-31"
+    },
+    {
+      "product": "python",
+      "cycle": "3.13",
+      "eol": "2029-10-31"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "10",
+      "eol": "2022-11-10"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "11",
+      "eol": "2023-11-09"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "12",
+      "eol": "2024-11-14"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "13",
+      "eol": "2025-11-13"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "14",
+      "eol": "2026-11-12"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "15",
+      "eol": "2027-11-11"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "16",
+      "eol": "2028-11-09"
+    },
+    {
+      "product": "postgresql",
+      "cycle": "17",
+      "eol": "2029-11-08"
+    },
+    {
+      "product": "mysql",
+      "cycle": "5.6",
+      "eol": "2021-02-05"
+    },
+    {
+      "product": "mysql",
+      "cycle": "5.7",
+      "eol": "2023-10-31"
+    },
+    {
+      "product": "mysql",
+      "cycle": "8.0",
+      "eol": "2026-04-30"
+    },
+    {
+      "product": "mysql",
+      "cycle": "8.4",
+      "eol": "2032-04-30"
+    },
+    {
+      "product": "mariadb",
+      "cycle": "10.4",
+      "eol": "2024-06-18"
+    },
+    {
+      "product": "mariadb",
+      "cycle": "10.5",
+      "eol": "2025-06-24"
+    },
+    {
+      "product": "mariadb",
+      "cycle": "10.6",
+      "eol": "2026-07-06"
+    },
+    {
+      "product": "mariadb",
+      "cycle": "10.11",
+      "eol": "2028-02-16"
+    },
+    {
+      "product": "mariadb",
+      "cycle": "11.4",
+      "eol": "2029-05-19"
+    },
+    {
+      "product": "mongodb",
+      "cycle": "4.2",
+      "eol": "2023-04-30"
+    },
+    {
+      "product": "mongodb",
+      "cycle": "4.4",
+      "eol": "2024-02-29"
+    },
+    {
+      "product": "mongodb",
+      "cycle": "5.0",
+      "eol": "2024-10-31"
+    },
+    {
+      "product": "mongodb",
+      "cycle": "6.0",
+      "eol": "2025-07-31"
+    },
+    {
+      "product": "mongodb",
+      "cycle": "7.0",
+      "eol": "2027-08-31"
+    },
+    {
+      "product": "mongodb",
+      "cycle": "8.0",
+      "eol": "2029-10-31"
+    },
+    {
+      "product": "php",
+      "cycle": "7.4",
+      "eol": "2022-11-28"
+    },
+    {
+      "product": "php",
+      "cycle": "8.0",
+      "eol": "2023-11-26"
+    },
+    {
+      "product": "php",
+      "cycle": "8.1",
+      "eol": "2025-12-31"
+    },
+    {
+      "product": "php",
+      "cycle": "8.2",
+      "eol": "2026-12-31"
+    },
+    {
+      "product": "php",
+      "cycle": "8.3",
+      "eol": "2027-12-31"
+    },
+    {
+      "product": "php",
+      "cycle": "8.4",
+      "eol": "2028-12-31"
+    },
+    {
+      "product": "ruby",
+      "cycle": "2.7",
+      "eol": "2023-03-31"
+    },
+    {
+      "product": "ruby",
+      "cycle": "3.0",
+      "eol": "2024-03-31"
+    },
+    {
+      "product": "ruby",
+      "cycle": "3.1",
+      "eol": "2025-03-31"
+    },
+    {
+      "product": "ruby",
+      "cycle": "3.2",
+      "eol": "2026-03-31"
+    },
+    {
+      "product": "ruby",
+      "cycle": "3.3",
+      "eol": "2027-03-31"
+    },
+    {
+      "product": "ubuntu",
+      "cycle": "18.04",
+      "eol": "2023-05-31"
+    },
+    {
+      "product": "ubuntu",
+      "cycle": "20.04",
+      "eol": "2025-05-31"
+    },
+    {
+      "product": "ubuntu",
+      "cycle": "22.04",
+      "eol": "2027-04-01"
+    },
+    {
+      "product": "ubuntu",
+      "cycle": "24.04",
+      "eol": "2029-05-31"
+    },
+    {
+      "product": "debian",
+      "cycle": "10",
+      "eol": "2022-09-10"
+    },
+    {
+      "product": "debian",
+      "cycle": "11",
+      "eol": "2026-08-31"
+    },
+    {
+      "product": "debian",
+      "cycle": "12",
+      "eol": "2028-06-30"
+    },
+    {
+      "product": "django",
+      "cycle": "3.2",
+      "eol": "2024-04-01"
+    },
+    {
+      "product": "django",
+      "cycle": "4.2",
+      "eol": "2026-04-01"
+    },
+    {
+      "product": "django",
+      "cycle": "5.0",
+      "eol": "2025-04-01"
+    },
+    {
+      "product": "django",
+      "cycle": "5.1",
+      "eol": "2025-12-01"
+    },
+    {
+      "product": "django",
+      "cycle": "5.2",
+      "eol": "2028-04-30"
+    }
+  ],
+  "popular": [
+    {
+      "ecosystem": "npm",
+      "names": [
+        "react",
+        "react-dom",
+        "lodash",
+        "express",
+        "axios",
+        "chalk",
+        "debug",
+        "commander",
+        "moment",
+        "request",
+        "webpack",
+        "typescript",
+        "eslint",
+        "jquery",
+        "vue",
+        "next",
+        "tslib",
+        "uuid",
+        "dotenv",
+        "jest",
+        "prettier",
+        "mongoose",
+        "colors",
+        "color",
+        "minimist",
+        "yargs",
+        "async",
+        "bluebird",
+        "underscore",
+        "rimraf",
+        "glob",
+        "semver",
+        "inquirer",
+        "cross-env",
+        "body-parser",
+        "cors",
+        "mysql",
+        "redis",
+        "socket.io",
+        "nodemon",
+        "passport",
+        "bcrypt",
+        "jsonwebtoken",
+        "crypto-js",
+        "node-fetch",
+        "ws",
+        "rxjs",
+        "angular",
+        "vite",
+        "mocha",
+        "chai",
+        "sinon",
+        "nuxt",
+        "svelte"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "names": [
+        "requests",
+        "numpy",
+        "pandas",
+        "django",
+        "flask",
+        "urllib3",
+        "setuptools",
+        "boto3",
+        "pyyaml",
+        "jinja2",
+        "pillow",
+        "scipy",
+        "cryptography",
+        "pytest",
+        "tensorflow",
+        "torch",
+        "matplotlib",
+        "sqlalchemy",
+        "beautifulsoup4",
+        "selenium",
+        "colorama",
+        "openpyxl",
+        "fastapi",
+        "pydantic",
+        "click",
+        "attrs",
+        "certifi",
+        "idna",
+        "six",
+        "wheel"
+      ]
+    }
+  ],
+  "kind": "contribsutra.intel-bundle",
+  "seal": {
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "8ed3b30ba1932f3bcb234c7464d75c29d14cf86637749094c78c509a0ccae6c6"
+  }
+}

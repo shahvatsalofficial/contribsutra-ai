@@ -26,6 +26,14 @@ Binaries: `contribsutra` and `contribsutra-ai` (identical).
 | `render` | `--report` `--out` | `--format md|html` | one file |
 | `audit` | `--out DIR` | `--root DIR` `--issues FILE` | HTML + MD + JSON + artifacts + checksums |
 | `install-skills` | `--list`, or `--ide` and `--project` | `--verify` `--update` `--uninstall` | JSON summary |
+| `intel scan` | `--root DIR` | `--only a,b` `--bundle FILE` `--as-of ISO` `--ignore FILE` `--out FILE` `--fail-on LEVEL` | `contribsutra.intel` |
+| `intel diff` | `--root DIR` and one of `--staged` `--worktree` `--range A...B` | `--out` `--fail-on` | `contribsutra.intel` |
+| `intel history` | `--root DIR` | `--max-commits N` `--out` `--fail-on` | `contribsutra.intel` |
+| `intel brief` | `--root DIR` `--previous REPORT` | `--watch` `--interval S` `--max-runs N` | `contribsutra.intel` |
+| `intel sbom` | `--root DIR` `--out FILE` | | CycloneDX 1.5 JSON |
+| `intel bundle-info` | none | `--bundle FILE` `--public-key FILE` | JSON on stdout |
+| `intel update` | `--from FILE or https URL` `--out FILE` | `--public-key FILE` | sealed bundle (the only network call) |
+| `intel build` / `sign-bundle` / `disclose` | see `intel --help` | | bundle, signed bundle, private report draft |
 | `serve` | `--report FILE` | `--port N` | local HTTP endpoint |
 | `demo` | none | | regenerates `examples/reports/` |
 
@@ -38,7 +46,7 @@ Global flags: `--json`, `--quiet`, `--force`, `-h`/`--help`, `-v`/`--version`.
 | Code | Meaning |
 |---|---|
 | 0 | Success |
-| 1 | `verify` failed, or `audit` verdict is `ASSURANCE_FAILED` |
+| 1 | `verify` failed, `audit` verdict is `ASSURANCE_FAILED`, or an `intel` finding is at or above `--fail-on` |
 | 2 | Usage, input or runtime error |
 
 `--sign` is optional. It adds an Ed25519 signature over the seal hash. The private key stays on your machine. `verify --public-key` checks that signature against a public key you already trust. A public key stored inside the report does not prove authorship, because whoever edits the file can replace the key and the signature together. Unsigned reports still verify by the SHA-256 seal alone. This is not Sigstore and it does not sign the npm package. npm provenance on publish is a separate release step.

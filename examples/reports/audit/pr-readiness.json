@@ -42,11 +42,11 @@
   ],
   "description": "## Purpose\n\nAddresses #101. (Replace with one sentence in your own words.)\n\n## Scope\n\n(List changed files.)\n\n## Tests\n\n- Not run (no evidence supplied)\n\n## Not run / limits\n\n- (List checks you did not run and risks you see.)\n\n## AI assistance\n\n- (Declare whether AI tools helped, as the project requires.)\n\n## Checklist\n\n- [ ] Confirm maintainer issue or proposal invitation\n- [ ] Read security and contribution policies\n- [ ] Review the actual diff and protect sensitive files\n- [ ] Run approved tests and attach verifiable results\n- [ ] Disclose AI assistance if required by project policy\n- [ ] Ask a person to approve submission; never auto-open or auto-merge\n- [ ] Sign off commits if the project requires it (CONTRIBUTING.md:5)",
   "references": {
-    "scanHash": "4baaeb6ddb7e105ed1aee887c50159df12c87d158d11a355e268286b000d6b24"
+    "scanHash": "ee52752559650cf4ba1aba8dec55535b1f5259291a157e21e6cb7f81fcda2a5a"
   },
   "externalWrites": 0,
   "seal": {
-    "method": "SHA-256 JSON serialization",
-    "hash": "4278afa29b9dfd675670265fa71b1101e1c74d04321cd64bd0544b29d339fb10"
+    "method": "RFC8785-JCS-SHA-256",
+    "hash": "f934ef3a17e4d41b5f7c800764186ef837ce6a8bc78a4a7a1866a92d8215d46d"
   }
 }

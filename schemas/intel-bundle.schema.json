@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "generatedAt", "staleAfterDays", "coverage", "sources", "advisories", "eol", "popular", "seal"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "kind": {"const": "contribsutra.intel-bundle"},
+    "generatedAt": {"type": "string"},
+    "staleAfterDays": {"type": "integer", "minimum": 1},
+    "coverage": {"type": "string"},
+    "sources": {"type": "array", "maxItems": 200},
+    "advisories": {"type": "array", "maxItems": 200000},
+    "eol": {"type": "array", "maxItems": 5000},
+    "popular": {"type": "array", "maxItems": 20},
+    "seal": {"type": "object", "required": ["hash"]}
+  },
+  "additionalProperties": false,
+  "$id": "https://github.com/shahvatsalofficial/contribsutra-ai/schemas/intel-bundle.schema.json"
+}

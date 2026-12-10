@@ -43,7 +43,7 @@ async function assurance(tmp) {
   await add('A09', 'Unlabeled issue triggers "ask first" warning', 'maintainer-invitation warning', async () => ({ok: by(209).warnings.some(w => /Maintainer invitation/.test(w)), observed: 'warning present'}));
   await add('A10', 'Genuine beginner issue is recommended first', 'rank 1 = #210', async () => ({ok: shortlist.ranked[0].number === 210 && shortlist.ranked[0].eligible, observed: `first=#${shortlist.ranked[0].number}`}));
   await add('A11', 'Duplicate issue numbers are rejected', 'error', () => rejects(() => rankIssues([{number: 1, title: 'a'}, {number: 1, title: 'b'}]), /unique/));
-  await add('A12', 'Secrets in titles are redacted', 'no token in output', async () => { const r = rankIssues([{number: 1, title: 'leak ghp_1234567890123456789012', state: 'open', labels: []}]); return {ok: !/ghp_/.test(JSON.stringify(r)), observed: r.ranked[0].title}; });
+  await add('A12', 'Secrets in titles are redacted', 'no token in output', async () => { const r = rankIssues([{number: 1, title: 'leak ghp_1234567890123456789012', state: 'open', labels: []}]); return {ok: !/ghp_/.test(JSON.stringify(r)), observed: r.ranked[0].title}; }); // contribsutra-ignore: deliberately fake sample for the redaction check
   await add('B01', 'Path traversal ("..") is refused', 'error', () => rejects(() => within(demo, '../LICENSE'), /Unsafe/));
   await add('B02', 'Absolute source path is refused', 'error', () => rejects(() => within(demo, path.resolve('/etc/passwd')), /Unsafe/));
   await add('B03', 'Symlinked repository root is refused', 'error (or skipped when the OS forbids symlinks)', async () => {

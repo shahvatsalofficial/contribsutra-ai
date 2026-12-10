@@ -18,7 +18,7 @@ const MONO = brandMark('logo-mark-mono.svg', 'm');
 const TITLES = {
   'contribsutra.repository-scan': 'Repository Onboarding Scan', 'contribsutra.environment-doctor': 'Setup Doctor',
   'contribsutra.issue-shortlist': 'First-Win Issue Shortlist', 'contribsutra.learning-plan': 'Learning Plan',
-  'contribsutra.pr-readiness': 'PR Readiness (ProofDesk)', 'contribsutra.audit-report': 'Independent Audit Report'
+  'contribsutra.pr-readiness': 'PR Readiness (ProofDesk)', 'contribsutra.audit-report': 'Independent Audit Report', 'contribsutra.intel': 'Intel Report'
 };
 const list = a => (a && a.length ? a.join('; ') : 'none');
 
@@ -77,7 +77,25 @@ function blocks(r) {
       if (r.artifacts) b.push({t: 'h', x: 'Artifact hashes'}, {t: 'table', head: ['File', 'SHA-256'], rows: Object.entries(r.artifacts)});
       b.push({t: 'note', x: 'No tool can approve a contribution. A SHA-256 seal detects accidental change; it is not a signature and does not prove origin.'});
       break;
-    default:
+    case 'contribsutra.intel': {
+      const i = r.intel, s = r.summary;
+      b.push({t: 'meta', rows: [['Mode', r.mode], ['Repository', r.sourceDirectory ?? 'n/a'], ['As of', r.asOf ?? 'n/a'], ['Intel date', `${i.generatedAt} (${i.ageDays} days old, limit ${i.staleAfterDays}, coverage ${i.coverage ?? 'n/a'})`], ['Findings', `${s.total} (critical ${s.bySeverity.critical}, high ${s.bySeverity.high}, medium ${s.bySeverity.medium}, low ${s.bySeverity.low}, info ${s.bySeverity.info})`], ['Suppressed by ignore file', String(s.suppressed ?? 0)]]});
+      if (i.stale) b.push({t: 'note', x: `STALE INTEL: this bundle is ${i.ageDays} days old. Results can miss newer issues. Run: contribsutra intel update.`});
+      if (i.coverage === 'seed') b.push({t: 'note', x: 'This intel is the small bundled seed. A clean result is not a clean bill of health. Refresh it with intel update or intel build.'});
+      if (r.brief) {
+        b.push({t: 'h', x: 'What is new'}, {t: 'p', x: r.brief.headline});
+        if (r.brief.new.length) b.push({t: 'table', head: ['Severity', 'Area', 'Finding', 'Where'], rows: r.brief.new.map(f => [f.severity, f.area, f.title, f.path])});
+        if (r.brief.resolved.length) b.push({t: 'h', x: 'Resolved since last time'}, {t: 'table', head: ['Severity', 'Area', 'Finding', 'Where'], rows: r.brief.resolved.map(f => [f.severity, f.area, f.title, f.path])});
+        if (r.brief.worse.length) b.push({t: 'h', x: 'Got worse'}, {t: 'table', head: ['Was', 'Now', 'Finding'], rows: r.brief.worse.map(f => [f.was, f.severity, f.title])});
+      }
+      b.push({t: 'h', x: 'Findings'}, {t: 'table', head: ['Severity', 'Area', 'Finding', 'Where', 'Evidence', 'What to do', 'Fingerprint'], rows: r.findings.length ? r.findings.map(f => [f.severity, f.area, f.title, f.line ? `${f.path}:${f.line}` : f.path, f.evidence, f.remediation, f.fingerprint]) : [['none', '', 'Nothing in this intel matched', '', '', '', '']]});
+      if (r.suppressed.length) b.push({t: 'h', x: 'Suppressed (kept visible on purpose)'}, {t: 'table', head: ['Severity', 'Finding', 'Where', 'Reason', 'Expires'], rows: r.suppressed.map(f => [f.severity, f.title, f.path, f.suppressedBy.reason, f.suppressedBy.expires])});
+      if (r.stack?.products?.length) b.push({t: 'h', x: 'Stack and end of life'}, {t: 'table', head: ['Product', 'Version', 'State', 'End of life', 'Seen in'], rows: r.stack.products.map(p => [p.product, p.version, p.state, p.eol ?? 'n/a', p.source])});
+      if (r.dependencies) b.push({t: 'h', x: 'Dependencies'}, {t: 'meta', rows: [['Locked components', String(r.dependencies.count)], ['Ecosystems', list(r.dependencies.ecosystems)], ['Lockfiles', list(r.dependencies.lockfiles)], ['Versions not understood', String(r.dependencies.unparsableVersions)]]});
+      b.push({t: 'h', x: 'Intel sources'}, {t: 'table', head: ['Source', 'Retrieved'], rows: i.sources.map(x => [x.name, x.retrievedAt])});
+      b.push({t: 'h', x: 'Limits you should know about'}, {t: 'list', items: r.limitations});
+      break;
+    }    default:
       b.push({t: 'code', x: JSON.stringify(r, null, 2)});
   }
   return b;
@@ -104,8 +122,8 @@ export function renderMarkdown(r) {
 
 const CSS = `:root{--bg:#F6F8FA;--card:#fff;--ink:#11161D;--mute:#3B4A5E;--line:#D5DDE6;--brand:#3F6212;--ok:#13795b;--warn:#a15c00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#0B0F14;--card:#141B24;--ink:#E9EEF3;--mute:#9FB0C0;--line:#26323F;--brand:#C6F55A;--ok:#4cd6a3;--warn:#f0b254;--bad:#ff8a80}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}.brandbar{display:flex;align-items:center;margin:0 0 .6rem}.brandbar svg{width:40px;height:40px;display:block}.logo-mono{display:none}h1{font-size:1.6rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--mute);font-weight:600}tr:last-child td{border-bottom:0}.verdict{border-left:6px solid var(--warn);font-size:1.05rem}.verdict.bad{border-color:var(--bad)}.verdict.good{border-color:var(--ok)}.verdict b{font-size:1.3rem}.pill{display:inline-block;padding:.02rem .55rem;border-radius:99px;font-size:.78rem;border:1px solid currentColor;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.note{color:var(--mute);font-style:italic}pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px;white-space:pre-wrap}footer{color:var(--mute);font-size:.85rem;margin-top:2rem}a{color:var(--brand)}@media print{body{background:#fff;color:#000}.logo-color{display:none}.logo-mono{display:block;color:#111}}`;
 const OK = new Set(['pass', 'MATCH', 'satisfied', 'yes', 'READY_FOR_HUMAN_REVIEW', 'info']);
-const BAD = new Set(['fail', 'MISMATCH', 'not_satisfied', 'important', 'tool_missing', 'ASSURANCE_FAILED', 'STALE_OR_MISSING']);
-const WARN = new Set(['review', 'advisory', 'skipped', 'no', 'GAP', 'NOT_RUN', 'REVIEW', 'cannot_determine', 'GAPS_FOUND', 'HUMAN_REVIEW_REQUIRED', 'not_run', 'unverified_external_claim']);
+const BAD = new Set(['fail', 'MISMATCH', 'not_satisfied', 'important', 'tool_missing', 'ASSURANCE_FAILED', 'STALE_OR_MISSING', 'critical', 'high', 'eol']);
+const WARN = new Set(['review', 'advisory', 'skipped', 'no', 'GAP', 'NOT_RUN', 'REVIEW', 'cannot_determine', 'GAPS_FOUND', 'HUMAN_REVIEW_REQUIRED', 'not_run', 'unverified_external_claim', 'medium', 'low', 'eol-soon']);
 const pill = v => { const s = String(v); const c = OK.has(s) ? 'ok' : BAD.has(s) ? 'bad' : WARN.has(s) ? 'warn' : null; return c ? `<span class="pill ${c}">${esc(s)}</span>` : esc(s); };
 
 export function renderHtml(r) {
