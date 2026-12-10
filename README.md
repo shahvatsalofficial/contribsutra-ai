@@ -74,6 +74,7 @@ gh api --paginate "repos/OWNER/REPO/issues?state=open&per_page=100" > issues.jso
 | `audit` | Independent audit pack (HTML + MD + JSON) with 30 adversarial checks and a negative control | See below |
 | `install-skills` | Copies the 25 skills into `.claude/skills`, `.cursor/skills`, `.agents/skills`, `.gemini/skills` or `.github/skills`. `--list`, `--verify`, `--update`, `--uninstall` manage that pack only. A first copy refuses to overwrite | Copy verified by hash, host activation not verified |
 | `intel` | Offline-first look at the repo you are about to contribute to: lockfile advisories, malicious and known-exploited packages, end-of-life runtimes, Docker/Terraform/Kubernetes/CI risks, committed keys (tree, your diff, git history), CycloneDX SBOM, and a "what is new" brief. Findings never include a secret value | Dated, sealed intel bundle. The shipped bundle is a small seed, so a clean result is never "safe". See [`docs/INTEL.md`](docs/INTEL.md) |
+| `toolkit` (`github-fetch`, `claims`, `maintainer`, `run-tests`, `diff-evidence`, `recipe`, `codemap`, `journey`, `ai-policy`, `licence`, `benchmark`, `monorepo`, `mcp`, `bridge`) | 13 contributor & maintainer tools: opt-in read-only GitHub REST fetch, claim/duplicate-PR detector, maintainer audit & PR triage, Docker-sandboxed test runner, diff evidence, project recipe, static code map, private journey & programme packs, AI-policy gate & skill hash-lock, offline SPDX licence conflict check, 500-issue ranking benchmark, monorepo scanner, read-only MCP server, SARIF/hooks/Action | Offline & read-only by default. `github-fetch` and `run-tests` require explicit opt-in. See [`docs/UNIQUE_FEATURES.md`](docs/UNIQUE_FEATURES.md) |
 | `serve` | Localhost-only, read-only report endpoint with bearer token | Not a public service |
 
 Exit codes: `0` ok · `1` audit gaps or failed verification · `2` usage or input error.
@@ -129,7 +130,7 @@ Apache-2.0 with an express patent grant; zero runtime dependencies; no model wei
 
 ## Learn more
 
-[Intel](docs/INTEL.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence model](docs/EVIDENCE_MODEL.md) · [Audit reports](docs/AUDIT_REPORTS.md) · [Threat model](docs/THREAT_MODEL.md) · [Workflows](docs/WORKFLOWS.md) · [Competitor analysis](docs/COMPETITOR_ANALYSIS.md) · [Tool and plugin catalog](docs/TOOL_AND_PLUGIN_CATALOG.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [`llms.txt`](llms.txt)
+[Intel](docs/INTEL.md) · [Unique Toolkit](docs/UNIQUE_FEATURES.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence model](docs/EVIDENCE_MODEL.md) · [Audit reports](docs/AUDIT_REPORTS.md) · [Threat model](docs/THREAT_MODEL.md) · [Workflows](docs/WORKFLOWS.md) · [Competitor analysis](docs/COMPETITOR_ANALYSIS.md) · [Tool and plugin catalog](docs/TOOL_AND_PLUGIN_CATALOG.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [`llms.txt`](llms.txt)
 
 ## FAQ
 

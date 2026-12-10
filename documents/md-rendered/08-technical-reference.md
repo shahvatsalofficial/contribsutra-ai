@@ -34,6 +34,7 @@ Binaries: `contribsutra` and `contribsutra-ai` (identical).
 | `intel bundle-info` | none | `--bundle FILE` `--public-key FILE` | JSON on stdout |
 | `intel update` | `--from FILE or https URL` `--out FILE` | `--public-key FILE` | sealed bundle (the only network call) |
 | `intel build` / `sign-bundle` / `disclose` | see `intel --help` | | bundle, signed bundle, private report draft |
+| `github-fetch` / `claims` / `maintainer` / `run-tests` / `diff-evidence` / `recipe` / `codemap` / `journey` / `ai-policy` / `licence` / `benchmark` / `monorepo` / `mcp` / `bridge` | see `contribsutra <cmd> --help` | opt-in network/sandbox only where noted | JSON / SARIF / Markdown (see `docs/UNIQUE_FEATURES.md`) |
 | `serve` | `--report FILE` | `--port N` | local HTTP endpoint |
 | `demo` | none | | regenerates `examples/reports/` |
 

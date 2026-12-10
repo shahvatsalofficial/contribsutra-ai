@@ -20,10 +20,15 @@ import {runAudit} from '../core/audit.mjs';
 import {startServer} from '../server/index.mjs';
 import {intelCommand, INTEL_OPTIONS, INTEL_BOOLEAN, INTEL_HELP} from '../intel/cli.mjs';
 import {runIntel} from '../intel/index.mjs';
+import {uniqueCommand, UNIQUE_OPTIONS, UNIQUE_BOOLEAN, UNIQUE_HELP} from '../unique/cli.mjs';
 import {VERSION} from '../core/version.mjs';
 
 const SELF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall', ...INTEL_BOOLEAN]);
+const UNIQUE_CMDS = new Set([
+  'github-fetch', 'claims', 'maintainer', 'run-tests', 'diff-evidence', 'recipe',
+  'codemap', 'journey', 'ai-policy', 'licence', 'benchmark', 'monorepo', 'mcp', 'bridge'
+]);
+const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall', ...INTEL_BOOLEAN, ...UNIQUE_BOOLEAN]);
 const ALLOWED = {
   doctor: ['root', 'json', 'quiet', 'sign', 'help', 'version'],
   scan: ['root', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
@@ -36,7 +41,8 @@ const ALLOWED = {
   'install-skills': ['ide', 'project', 'list', 'verify', 'update', 'uninstall', 'json', 'quiet', 'help', 'version'],
   serve: ['report', 'port', 'json', 'quiet', 'help', 'version'],
   intel: INTEL_OPTIONS,
-  demo: ['json', 'quiet', 'help', 'version']
+  demo: ['json', 'quiet', 'help', 'version'],
+  ...Object.fromEntries([...UNIQUE_CMDS].map(c => [c, UNIQUE_OPTIONS]))
 };
 export function rejectUnknown(cmd, opts) {
   const allow = ALLOWED[cmd];
@@ -112,6 +118,8 @@ Commands
   serve --report FILE [--port N]              localhost-only report endpoint (needs CONTRIBSUTRA_SERVER_TOKEN)
   intel <scan|diff|history|brief|sbom|bundle-info|update|build|sign-bundle|disclose>
                                               dependency, end-of-life, service, cloud, CI and secret intel (run: contribsutra intel)
+  github-fetch | claims | maintainer | run-tests | diff-evidence | recipe | codemap | journey | ai-policy | licence | benchmark | monorepo | mcp | bridge
+                                              contributor & maintainer toolkit (run: contribsutra <cmd> --help)
   demo                                        regenerate examples/reports from the bundled fixture
   version
 
@@ -131,7 +139,8 @@ const COMMAND_HELP = {
   'install-skills': 'install-skills --ide claude|cursor|codex|gemini|copilot|opencode --project DIR\n--list prints the pack. --verify compares hashes. --update overwrites pack directories. --uninstall removes only those directories.',
   intel: INTEL_HELP,
   serve: 'serve --report FILE [--port N]\nLocalhost only. Requires CONTRIBSUTRA_SERVER_TOKEN. The token is not printed.',
-  demo: 'demo\nRegenerate examples/reports from the bundled fixture.'
+  demo: 'demo\nRegenerate examples/reports from the bundled fixture.',
+  ...Object.fromEntries([...UNIQUE_CMDS].map(c => [c, UNIQUE_HELP]))
 };
 
 export async function main(argv = process.argv.slice(2)) {
@@ -233,6 +242,24 @@ export async function main(argv = process.argv.slice(2)) {
     }
     case 'intel':
       return intelCommand(pos[0], opts, {out});
+    case 'github-fetch':
+    case 'claims':
+    case 'maintainer':
+    case 'run-tests':
+    case 'diff-evidence':
+    case 'recipe':
+    case 'codemap':
+    case 'journey':
+    case 'ai-policy':
+    case 'licence':
+    case 'benchmark':
+    case 'monorepo':
+    case 'mcp':
+    case 'bridge': {
+      const code = await uniqueCommand(cmd, pos[0], opts, {out});
+      if (code) process.exitCode = code;
+      return;
+    }
     case 'demo': {
       const root = path.join(SELF, 'fixtures/demo-repo');
       const dest = path.join(SELF, 'examples/reports');

@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+# ContribSutra AI pre-commit hook (read-only offline secret and diff check)
+set -eu
+
+if ! command -v contribsutra >/dev/null 2>&1; then
+  echo "ContribSutra AI CLI (contribsutra) is not on PATH. Install contribsutra-ai or skip with --no-verify." >&2
+  exit 1
+fi
+
+exec contribsutra intel diff --root . --staged --fail-on high

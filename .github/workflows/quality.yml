@@ -73,6 +73,8 @@ jobs:
         run: node packages/cli/index.mjs intel history --root . --max-commits 200 --out "$RUNNER_TEMP/intel/history" --fail-on critical
       - name: Write a CycloneDX SBOM
         run: node packages/cli/index.mjs intel sbom --root . --out "$RUNNER_TEMP/intel/sbom.cdx.json"
+      - name: Verify issue-ranking benchmark precision gate
+        run: node packages/cli/index.mjs benchmark --fail-on-threshold --quiet
       - name: Upload the intel reports and SBOM
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
