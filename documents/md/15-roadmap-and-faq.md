@@ -9,6 +9,7 @@
 | 0 | Truthful baseline: inspect, test, fix regressions | Done |
 | 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in {{VERSION}} |
 | 1.5 | Intel: lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief | Done in {{VERSION}} (seed bundle, no hosted feed) |
+| 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in {{VERSION}} |
 | 2 | Developer environment: safe git change summary, Dev Container checks, opt-in sandboxed test runner with captured output | Next |
 | 3 | GitHub read-only: paginated issues, ETags, rate limits, staleness display | Planned |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |

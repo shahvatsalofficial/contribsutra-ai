@@ -1,0 +1,40 @@
+{
+  "host": "vscode",
+  "readOnly": true,
+  "mcp": {
+    "servers": {
+      "contribsutra": {
+        "type": "stdio",
+        "command": "contribsutra",
+        "args": [
+          "mcp",
+          "--root",
+          "${workspaceFolder}"
+        ]
+      }
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "ContribSutra: Intel Scan (Read-Only)",
+        "type": "shell",
+        "command": "contribsutra",
+        "args": [
+          "intel",
+          "scan",
+          "--root",
+          "${workspaceFolder}",
+          "--json"
+        ],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

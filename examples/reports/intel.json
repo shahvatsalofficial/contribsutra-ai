@@ -27,7 +27,7 @@
     "lifecycleRows": 65,
     "bundleSha256": "97a267cd336f3aca9d2542fc9b119deb6a4b6930270c7fe800952bf134e17295",
     "signed": false,
-    "toolVersion": "0.3.0"
+    "toolVersion": "0.4.0"
   },
   "summary": {
     "total": 3,
@@ -186,6 +186,6 @@
   ],
   "seal": {
     "method": "RFC8785-JCS-SHA-256",
-    "hash": "d4f642747d30031503fbf1b618b925be697a60f6bba73222339405eafea47527"
+    "hash": "942d00dd0e2df17f225d870dc988edbe22c240d1bf48badd8b7e4182190d9428"
   }
 }

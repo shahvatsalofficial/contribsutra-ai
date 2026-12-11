@@ -1,4 +1,4 @@
-# Implementation status — ContribSutra AI 0.3.0
+# Implementation status — ContribSutra AI 0.4.0
 
 | Capability | Source | Test | Status |
 |---|---|---|---|
@@ -9,6 +9,7 @@
 | PR readiness packet | `packages/core/plan.mjs` | `tests/features.test.mjs` | Implemented, tested |
 | Report verify / render | `packages/core/verify.mjs`, `packages/reporting` | CLI tests | Implemented, tested |
 | Audit pack (HTML + MD + JSON) | `packages/core/audit.mjs` | `tests/features.test.mjs` | Implemented, tested |
+| Unique toolkit (GitHub read-only fetch, claims, maintainer mode, sandboxed test runner, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licence check, ranking benchmark, monorepo, read-only MCP & SARIF/Action bridges) | `packages/unique/` | `tests/unique-*.test.mjs` | Implemented, tested. Offline/read-only default; `github-fetch` and `run-tests` opt-in; benchmark uses synthetic corpus |
 | Intel: dependencies, stack, services, IaC, CI, secrets, diff, history, brief, SBOM | `packages/intel/` | `tests/intel-*.test.mjs` | Implemented, tested. Shipped bundle is a seed (23 advisories); no hosted feed |
 | Skill installer (6 hosts) | `packages/core/install.mjs` | `tests/core.test.mjs` | Copy implemented and tested; **host activation not verified** |
 | Localhost report server | `packages/server/index.mjs` | `tests/core.test.mjs` | Implemented, tested |

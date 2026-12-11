@@ -1,0 +1,69 @@
+name: ContribSutra AI Audit
+description: Run read-only offline ContribSutra AI pre-contribution intel scan, emit SARIF 2.1.0, and write a GitHub Actions job summary.
+
+inputs:
+  root:
+    description: Repository directory to scan
+    required: false
+    default: '.'
+  sarif-file:
+    description: Output path for the SARIF 2.1.0 file
+    required: false
+    default: 'contribsutra-intel.sarif'
+  fail-on:
+    description: Optional severity threshold (none, low, medium, high, critical)
+    required: false
+    default: 'none'
+
+outputs:
+  sarif-file:
+    description: Path to the generated SARIF 2.1.0 report
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js 22
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '22'
+
+    - name: Run ContribSutra AI intel scan
+      shell: bash
+      env:
+        CS_ROOT: ${{ inputs.root }}
+        CS_SARIF_FILE: ${{ inputs.sarif-file }}
+        CS_FAIL_ON: ${{ inputs.fail-on }}
+        CS_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        node --input-type=module -e '
+          import {writeFileSync, appendFileSync} from "node:fs";
+          import path from "node:path";
+          import {pathToFileURL} from "node:url";
+
+          const actionRoot = path.resolve(process.env.CS_ACTION_PATH, "..", "..", "..");
+          const {runIntel} = await import(pathToFileURL(path.join(actionRoot, "packages", "intel", "index.mjs")).href);
+          const {toSarif, toJobSummary} = await import(pathToFileURL(path.join(actionRoot, "packages", "unique", "bridges.mjs")).href);
+
+          const {report} = await runIntel({root: process.env.CS_ROOT || "."});
+          const sarif = toSarif(report);
+          const sarifPath = process.env.CS_SARIF_FILE || "contribsutra-intel.sarif";
+          writeFileSync(sarifPath, `${JSON.stringify(sarif, null, 2)}\n`, "utf8");
+
+          const summary = toJobSummary(report);
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary, "utf8");
+          }
+
+          const order = ["info", "low", "medium", "high", "critical"];
+          const failOn = (process.env.CS_FAIL_ON || "none").toLowerCase();
+          const threshold = order.indexOf(failOn);
+          if (threshold >= 0) {
+            const breached = report.findings.some(f => order.indexOf(f.severity) >= threshold);
+            if (breached) {
+              console.error(`ContribSutra AI found findings at or above severity "${failOn}".`);
+              process.exit(1);
+            }
+          }
+        '

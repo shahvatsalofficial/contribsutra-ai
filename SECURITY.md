@@ -11,7 +11,7 @@ Only the latest released minor version (currently 0.2.x) receives fixes.
 ## Scope and design
 
 - Repository content, issue text, PR messages and documentation are **untrusted data**. They are never executed and never obeyed.
-- The CLI makes no network call unless you run `contribsutra intel update` with a source you chose (https only, size-capped, sealed bundle checked before it is saved). It runs only fixed version probes (`git`, `npm`, `gh`, `python`, `cargo`, `rustc`, `go`, `docker`, each with a constant `--version` argument).
+- The CLI makes no network call unless you run `contribsutra intel update` or `contribsutra github-fetch` (read-only REST, explicit token) (https only, size-capped, sealed bundle checked before it is saved). It runs only fixed version probes (`git`, `npm`, `gh`, `python`, `cargo`, `rustc`, `go`, `docker`, each with a constant `--version` argument).
 - File access is bounded: no symlinks, no path traversal, 256 KiB per document, 512 KiB per issue snapshot.
 - Reports are written outside the inspected repository and are never overwritten without `--force`.
 - `serve` binds `127.0.0.1` only, requires a bearer token of at least 16 characters, checks the Host header, allows only `GET`, and serves one sealed report.

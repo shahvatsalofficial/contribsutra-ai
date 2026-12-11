@@ -1,6 +1,6 @@
 # ContribSutra AI — documents
 
-Documentation website and Markdown set for **ContribSutra AI 0.3.0**.
+Documentation website and Markdown set for **ContribSutra AI 0.4.0**.
 
 - Website source: `md/` (Markdown) built by `build.mjs` into `html/` (light default, dark toggle, responsive)
 - Rendered Markdown with real numbers: `md-rendered/`

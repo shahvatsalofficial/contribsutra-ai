@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-10
+- **Unique Contributor & Maintainer Toolkit (new, epic `14yh2xk1v6d`, 13 features):**
+  - `github-fetch`: opt-in read-only GitHub REST adapter with explicit fine-grained token, ETag disk cache, rate-limit backoff, `locked`/`pull_request`/`CODEOWNERS` support. Never writes; offline stays the default.
+  - `claims`: detects assignees, fresh and stale (>14d) claims, and open PRs closing `#N`; drafts a polite question for the human to post. Never posts.
+  - `maintainer audit` & `maintainer triage`: scores good-first-issues (top 5 fixes + improved draft) and builds a pasteable PR triage checklist (linked issue, size, AI disclosure, verified vs claimed tests, secrets, CI touches).
+  - `run-tests`: opt-in Docker sandbox (`--network none --read-only`, CPU/memory/time limits, SHA-256 hashed output) requiring explicit approval of the exact command; refuses dangerous commands; honest `not_run` fallback when Docker is absent.
+  - `diff-evidence`: safe read-only git diff summary with scope bar, risky file flags (`.github/workflows`, lockfiles, `.env`, `LICENSE`), DCO/signed commit check, and secret scan over added lines.
+  - `recipe`: fence-aware Markdown parser for `CONTRIBUTING.md`, PR templates, `.editorconfig`, linters/formatters, pre-commit, risk-labelled commands; unknown parts say `"ask a maintainer"`.
+  - `codemap`: bounded static import graph (JS/TS, Python, Go, Rust), entry points, test-to-source map, `CODEOWNERS`, explainable issue file suggestions, reading order, Mermaid diagram.
+  - `journey`: private contribution log (enforced outside inspected repos), honest CV export (evidenced items only), Hacktoberfest/GSoC/Outreachy/LFX programme packs.
+  - `ai-policy`: hard stop when a repo bans AI help (unless written override >=15 chars), disclosure text generator, and SHA-256 skill/agent hash-lock tamper check.
+  - `licence`: offline SPDX inbound=outbound explanation, DCO/CLA fit, dependency licence conflict detector, and `package.json` vs `LICENSE` mismatch check.
+  - `benchmark`: deterministic 500-issue / 50-repo offline ranking benchmark (Precision@5, false-decline rate, ASCII factor bars) wired into `quality.yml` as a CI precision gate.
+  - `monorepo`: workspace detector for npm/pnpm/yarn, Cargo, `go.work`, Maven, Gradle, Nx, Turborepo, and Bazel with closest-file-wins policy merging and `--package` hints.
+  - `mcp` & `bridge`: zero-dep read-only MCP JSON-RPC 2.0 server (`scan`, `issues`, `intel`, `secrets`, path allow-list, `untrusted: true` wrapping), SARIF 2.1.0, GitHub job summary, `pre-commit`/`pre-push` hooks, VS Code/JetBrains bridge config, and composite `.github/actions/audit/action.yml`.
+- **Policy & CI:** `policies/permissions.json` adds `packages/unique/github.mjs` to `allowedFetchFiles` and `packages/unique/sandbox.mjs` + `packages/unique/diff-evidence.mjs` to `allowedProcessFiles`. `quality.yml` runs `benchmark --fail-on-threshold`.
+
 ## 0.3.0 — 2026-12-10
 - **Intel (new):** `contribsutra intel` with `scan`, `diff`, `history`, `brief`, `sbom`, `bundle-info`, `update`, `build`, `sign-bundle` and `disclose`. It reads npm, yarn, pnpm, pip, poetry, pipenv, cargo, go, bundler and composer lockfiles; runtime pins, Docker and compose images; Terraform, CloudFormation, Kubernetes, Helm values and serverless files; GitHub Actions workflows; and about 114 token formats plus private keys, URL credentials and high-entropy assignments. Secret values are never printed. Reports are sealed `contribsutra.intel` JSON, Markdown and HTML. SBOM output is CycloneDX 1.5. See `docs/INTEL.md`.
 - **Intel bundle:** a dated, sealed bundle (RFC 8785 + SHA-256, optional Ed25519). It warns with `INTEL_STALE` after 30 days. The shipped bundle is a hand-curated seed of 23 advisories and 65 lifecycle rows and is labelled `seed`; a clean result is never shown as safe. `intel update` is the only network path: https only (loopback for tests), no redirects, no credentials in the URL, 32 MiB cap, seal checked before saving. There is no hosted signed feed and the seed has no EPSS data.

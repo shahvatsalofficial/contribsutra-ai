@@ -10,7 +10,7 @@
   "tools": {
     "git": "git version 2.52.0.windows.1",
     "npm": "not found or failed",
-    "gh": "gh version 2.102.0 (2026-09-30)",
+    "gh": "not found or failed",
     "python3": "Python 3.14.3",
     "python": "Python 3.14.3",
     "cargo": "not found or failed",
@@ -39,6 +39,6 @@
   ],
   "seal": {
     "method": "RFC8785-JCS-SHA-256",
-    "hash": "b32b787c925dd990adeb298b4daee1af18d61e7b2233e98c88a176a5e3375837"
+    "hash": "670ce92a23ecd985964b6d2b73cb6f56f056b897e9a6aee581dcb616b407e242"
   }
 }

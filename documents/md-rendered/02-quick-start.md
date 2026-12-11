@@ -10,7 +10,7 @@
 npx contribsutra-ai --version
 ```
 
-It prints the version (`0.3.0`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies.
+It prints the version (`0.4.0`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies.
 
 ## 2. See the proof first
 
