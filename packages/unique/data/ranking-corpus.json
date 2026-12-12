@@ -1,7 +1,7 @@
 {
   "source": "github-public-issues",
   "retrievedAt": "2026-12-12T17:37:07.276Z",
-  "method": "gh search issues --label \"good first issue\" on eslint/eslint, vitejs/vite, cli/cli, fastify/fastify, prettier/prettier, mochajs/mocha, sindresorhus/got, and lodash/lodash. sindresorhus/got and lodash/lodash returned no matching issues. GitHub state_reason completed within 14 days of creation is merged_fast, later completed is merged_slow, not_planned is rejected. Open issues last updated before 2026-06-01 are abandoned. This retrieval found no abandoned issues. Closed issues are stored with state open so the ranker sees the view a newcomer had. Assignee is kept when GitHub still lists one. Labels are the labels at retrieval.",
+  "method": "gh search issues --label \"good first issue\" on eslint/eslint, vitejs/vite, cli/cli, fastify/fastify, prettier/prettier, mochajs/mocha, sindresorhus/got, and lodash/lodash. sindresorhus/got and lodash/lodash returned no matching issues. GitHub state_reason completed within 14 days of creation is merged_fast, later completed is merged_slow, not_planned is rejected. Open issues last updated before 2026-06-01 are abandoned. This retrieval found no abandoned issues. Closed issues are stored with state open so the ranker sees the view a newcomer had. Assignee is kept when GitHub still lists one. Labels are the labels at retrieval. Three credential-shaped strings in copied issue bodies were replaced with [redacted] before this file was committed. They were not checked against any service.",
   "limits": "Recorded public GitHub issues. Outcomes are GitHub close reasons and stale-open status, not a judgement of patch quality. The synthetic 500-issue generator remains a separate check. Measured on this file: Precision@5 0.9667, false-decline rate 0.1556.",
   "baselinePrecisionAt5": 0.9667,
   "baselineFalseDeclineRate": 0.1556,
@@ -670,7 +670,7 @@
       "repo": "prettier/prettier",
       "number": 18171,
       "title": "Inconsistent formatting logic of `CallExpression` and `NewExpression`",
-      "body": "**Prettier 3.6.2**\n[Playground link](https://prettier.io/playground#N4Igxg9gdgLgprEAuEB6VACAwtAJgSxn2gEMAbAUQA8AHAJzgGdHioAdKAMygAoOMMAI3ycIdKFjr4oAczh0AshEYALOLgAK8mmThUAyiQDuueQBp+GEowDWAFToQAbghIAhOK4AicGglyMAEoQRiRQjBZQAjJk+AC2jHAA4mQAnjQqjAASJABeJHS4AHIQEDSMdvhwlXAYALwNVi50DLhuJDBqdIxuEFSOEHFuAK4yMqlFw3RkGABks5YCYRC4qVBwOFC4ygrkHXAA8s37gXBEUBBkiwIYAPxWUFDDZAU4EJ64+jr4YEwA6uQbIwAakQdcBEgMDYIGAVCRBG8qkkSHFDlADoJLnAAKpQIxwEguDgASgA3BwOOsjBhuHwokIRGIJFJZPIlKp1Fo6Do9IYTOZLNZ7I4XFB3J4xT4-FsgiEwhF",
+      "body": "**Prettier 3.6.2**\n[Playground link](https://prettier.io/playground#N4Igxg9gdgLgprEAuEB6VACAwtAJgSxn2gEMAbAUQA8AHAJzgGdHioAdKAMygAoOMMAI3ycIdKFjr4oAczh0AshEYALOLgAK8mmThUAyiQDuueQBp+GEowDWAFToQAbghIAhOK4AicGglyMAEoQRiRQjBZQAjJk+AC2jHAA4mQAnjQqjAASJABeJHS4AHIQEDSMdvhwlXAYALwNVi50DLhuJDBqdIxuEFSOEHFuAK4yMqlFw3RkGABks5[redacted]xWUFDDZAU4EJ64+jr4YEwA6uQbIwAakQdcBEgMDYIGAVCRBG8qkkSHFDlADoJLnAAKpQIxwEguDgASgA3BwOOsjBhuHwokIRGIJFJZPIlKp1Fo6Do9IYTOZLNZ7I4XFB3J4xT4-FsgiEwhF",
       "labels": [
         "help wanted",
         "lang:javascript",
@@ -714,7 +714,7 @@
       "repo": "prettier/prettier",
       "number": 17729,
       "title": "Preserve formatting of multi-line template literal values assigned to Angular attributes? Since 3.6",
-      "body": "**Prettier 3.6.2**\n[Playground link](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEAeMACA2gQwLoC8AOiAAYCMRUATKSRgPQB8VIANCBAA4wCW0AZ2SgcAJ1EQA7gAUxCIShwAbSTgCeQjgCNROMAGs4MAMo4AtnAAyvKHGQAzZQLgcIWgFZwwMAOq6uyCBconDOogBudtq6BkbGXHo2AObIMKIAri4gzma8qRlZcAAeXHCivBawygDypbowEKLSEAK8fNCBCAAm7CDFdRUIMMoAKmVQYryhDk5ZrVBJSnAAiukQ8DNKzhzuAkXGyUur63ZIjltZAI5r8NISXAogOAIAtLZwXR+9aTi8SskAYQgZjMOECyiUvXmizgAEEYGleFp0rcytZbJttiAABYwMxKHzYtqhBJgODGeRtXjhNpqQJgASaEDhTIASSgn1gxjA5R4sI5xhgaiWmKywRacD8OACKGCoT",
+      "body": "**Prettier 3.6.2**\n[Playground link](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEAeMACA2gQwLoC8AOiAA[redacted]7gAUxCIShwAbSTgCeQjgCNROMAGs4MAMo4AtnAAyvKHGQAzZQLgcIWgFZwwMAOq6uyCBconDOogBudtq6BkbGXHo2AObIMKIAri4gzma8qRlZcAAeXHCivBawygDypbowEKLSEAK8fNCBCAAm7CDFdRUIMMoAKmVQYryhDk5ZrVBJSnAAiukQ8DNKzhzuAkXGyUur63ZIjltZAI5r8NISXAogOAIAtLZwXR+9aTi8SskAYQgZjMOECyiUvXmizgAEEYGleFp0rcytZbJttiAABYwMxKHzYtqhBJgODGeRtXjhNpqQJgASaEDhTIASSgn1gxjA5R4sI5xhgaiWmKywRacD8OACKGCoT",
       "labels": [
         "help wanted",
         "locked-due-to-inactivity",
@@ -736,7 +736,7 @@
       "repo": "prettier/prettier",
       "number": 16356,
       "title": "handlebars attrbutes changed: {{@x.y.z}} becomes {{@x}}",
-      "body": "**Prettier 3.3.1**\r\n[Playground link](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEACVAeAJgSwG7qFgA2AhgM7kC8AOiAjAE4CedhqAfDVOhgBYBGDsGDoYOGMTjsAvjIwB6QVx6ZcBdCQrU6AIwhZWIFexEABAB4A6ZlYBec7u2eERhfYZeFHUReo6YCv4gADQgEAAO4tDkyKCkjIwQAO4ACgkIsSikxMmkzLFhuoykYADWcDAAyqQAtnAAMjhQcMgAZjnkcEUl5ZVVEaXNAObITACu3SBdtThjjJNhcBYRcIw49bA5ACprUAk4cFkdxF1h5CNSAIrjEPDtnVMAVuQWVZdwN3etSCdnIABHW7wVJJCJZEAUAC0LTgWDhoRATFIOGIIwAwhBarVSMhIcRiIiLlBhlIAIIwJg4XTjEFrJotB6nKZ8GC1YgAdT4EiOgzAcCqmQk+AkzDxYEoiLwkwAklB4",
+      "body": "**Prettier 3.3.1**\r\n[Playground link](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEACVAeAJgSwG7qFgA2AhgM7kC8AOiAjAE4CedhqAfDVOhgBYBGDsGDoYOGMTjsAvjIwB6QVx6ZcBdCQrU6AIwhZWIFexEABAB4A6ZlYBec7u2eERhfYZeFHUReo6[redacted]kzLFhuoykYADWcDAAyqQAtnAAMjhQcMgAZjnkcEUl5ZVVEaXNAObITACu3SBdtThjjJNhcBYRcIw49bA5ACprUAk4cFkdxF1h5CNSAIrjEPDtnVMAVuQWVZdwN3etSCdnIABHW7wVJJCJZEAUAC0LTgWDhoRATFIOGIIwAwhBarVSMhIcRiIiLlBhlIAIIwJg4XTjEFrJotB6nKZ8GC1YgAdT4EiOgzAcCqmQk+AkzDxYEoiLwkwAklB4",
       "labels": [
         "help wanted",
         "lang:handlebars",
