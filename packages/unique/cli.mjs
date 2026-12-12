@@ -16,7 +16,7 @@ import {buildCodeMap} from './codemap.mjs';
 import {loadJourney, recordJourneyEntry, summarizeJourney, exportJourneyProfile, getProgrammePack, listProgrammes} from './journey.mjs';
 import {detectAiPolicy, evaluateAiGate, generateAiDisclosure, computeSkillManifest, verifySkillIntegrity} from './ai-policy.mjs';
 import {analyzeLicences} from './licence.mjs';
-import {DEFAULT_WEIGHTS, loadWeightsConfig, runRankingBenchmark, generateBenchmarkDataset} from './benchmark.mjs';
+import {DEFAULT_WEIGHTS, loadWeightsConfig, runRankingBenchmark, generateBenchmarkDataset, loadRankingCorpus} from './benchmark.mjs';
 import {scanMonorepo} from './monorepo.mjs';
 import {startMcpServer} from './mcp.mjs';
 import {toSarif, toJobSummary, generateGitHook, generateIdeBridgeConfig} from './bridges.mjs';
@@ -30,12 +30,12 @@ export const UNIQUE_OPTIONS = [
   'root', 'repo', 'token', 'cache-dir', 'api-base', 'issues', 'issue', 'as-of', 'stale-days',
   'packet', 'command', 'approved', 'approved-command', 'image', 'timeout', 'base', 'range',
   'file', 'type', 'ref', 'date', 'evidence-url', 'skills', 'programme', 'override-reason',
-  'manifest', 'verify-skills', 'weights', 'min-precision', 'max-false-decline', 'fail-on-threshold',
+  'manifest', 'verify-skills', 'weights', 'corpus', 'min-precision', 'max-false-decline', 'fail-on-threshold',
   'export-profile', 'include-details', 'kind', 'host', 'out', 'json', 'quiet', 'help', 'version',
   'summary', 'sarif', 'max-files', 'max-packages'
 ];
 
-export const UNIQUE_HELP = `contribsutra <command> — contributor & maintainer toolkit (0.4.0)
+export const UNIQUE_HELP = `contribsutra <command> — contributor & maintainer toolkit (0.4.1)
   github-fetch --repo OWNER/REPO --token TOKEN [--cache-dir DIR] [--out FILE]
   claims --issues FILE --issue N [--as-of ISO] [--stale-days 14]
   maintainer audit --issues FILE  |  maintainer triage --packet FILE [--root DIR]
@@ -46,7 +46,7 @@ export const UNIQUE_HELP = `contribsutra <command> — contributor & maintainer 
   journey --file FILE [record|summary|export|programmes] [--programme NAME]
   ai-policy --root DIR [--override-reason TEXT] [--verify-skills --manifest FILE]
   licence --root DIR
-  benchmark [--weights FILE] [--min-precision 0.75] [--max-false-decline 0.10] [--fail-on-threshold]
+  benchmark [--weights FILE] [--corpus FILE] [--min-precision 0.75] [--max-false-decline 0.10] [--fail-on-threshold]
   monorepo --root DIR [--issues FILE --issue N]
   mcp --root DIR
   bridge [sarif|summary|hook|ide] [--root DIR] [--kind pre-commit|pre-push] [--host vscode|jetbrains] [--out FILE]`;
@@ -199,13 +199,22 @@ export async function uniqueCommand(cmd, sub, opts, io) {
 
   if (cmd === 'benchmark') {
     const weights = opts.weights ? await loadWeightsConfig(opts.weights) : DEFAULT_WEIGHTS;
-    const dataset = generateBenchmarkDataset();
+    const corpus = opts.corpus ? loadRankingCorpus(opts.corpus) : null;
+    const dataset = corpus ? corpus.issues : generateBenchmarkDataset();
+    const minPrecisionAt5 = opts['min-precision']
+      ? Number(opts['min-precision'])
+      : (typeof corpus?.baselinePrecisionAt5 === 'number' ? corpus.baselinePrecisionAt5 : 0.75);
+    const maxFalseDeclineRate = opts['max-false-decline']
+      ? Number(opts['max-false-decline'])
+      : (typeof corpus?.baselineFalseDeclineRate === 'number' ? corpus.baselineFalseDeclineRate : 0.10);
     const res = runRankingBenchmark({
       dataset,
       weights,
-      minPrecisionAt5: opts['min-precision'] ? Number(opts['min-precision']) : 0.75,
-      maxFalseDeclineRate: opts['max-false-decline'] ? Number(opts['max-false-decline']) : 0.10
+      minPrecisionAt5,
+      maxFalseDeclineRate,
+      limitsNote: corpus?.limits
     });
+    if (corpus) res.corpus = {source: corpus.source, retrievedAt: corpus.retrievedAt, issues: corpus.issues.length};
     await emit(res, opts, io);
     return opts['fail-on-threshold'] && !res.passed ? 1 : 0;
   }

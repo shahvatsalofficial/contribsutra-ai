@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 
 import {analyzeLicences, checkCompatibility, normalizeSpdx, SPDX_LICENCES} from '../packages/unique/licence.mjs';
-import {DEFAULT_WEIGHTS, loadWeightsConfig, explainIssueScore, generateBenchmarkDataset, runRankingBenchmark} from '../packages/unique/benchmark.mjs';
+import {DEFAULT_WEIGHTS, loadWeightsConfig, explainIssueScore, generateBenchmarkDataset, runRankingBenchmark, loadRankingCorpus} from '../packages/unique/benchmark.mjs';
 import {detectWorkspaces, scanMonorepo} from '../packages/unique/monorepo.mjs';
 
 function makeTempDir(prefix = 'cs-unique-') {
@@ -342,6 +342,49 @@ test('benchmark.mjs: explainIssueScore factor bars, loadWeightsConfig, and valid
     assert.throws(() => runRankingBenchmark({dataset: []}), /non-empty array/);
     assert.throws(() => runRankingBenchmark({dataset: [{title: 'x'}], minPrecisionAt5: 2}), /between 0 and 1/);
     assert.throws(() => runRankingBenchmark({dataset: [{title: 'x'}], maxFalseDeclineRate: -1}), /between 0 and 1/);
+  } finally {
+    rmSync(base, {recursive: true, force: true});
+  }
+});
+
+test('loadRankingCorpus holds the recorded public snapshot at its measured baseline', () => {
+  const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+  const corpus = loadRankingCorpus(path.join(repoRoot, 'packages/unique/data/ranking-corpus.json'));
+  assert.equal(corpus.source, 'github-public-issues');
+  assert.ok(corpus.issues.length >= 40);
+  assert.ok(corpus.issues.every(item => item.state === 'open' && item.rankingView === 'before_close'));
+  const held = runRankingBenchmark({
+    dataset: corpus.issues,
+    minPrecisionAt5: corpus.baselinePrecisionAt5,
+    maxFalseDeclineRate: corpus.baselineFalseDeclineRate,
+    limitsNote: corpus.limits
+  });
+  assert.equal(held.precisionAt5, corpus.baselinePrecisionAt5);
+  assert.equal(held.falseDeclineRate, corpus.baselineFalseDeclineRate);
+  assert.equal(held.passed, true);
+  assert.match(held.limits, /Recorded public GitHub/);
+
+  const stricter = runRankingBenchmark({
+    dataset: corpus.issues,
+    minPrecisionAt5: Math.min(1, Number((corpus.baselinePrecisionAt5 + 0.0001).toFixed(4))),
+    maxFalseDeclineRate: corpus.baselineFalseDeclineRate
+  });
+  assert.equal(stricter.passed, false);
+
+  const base = makeTempDir('cs-corpus-');
+  try {
+    assert.throws(() => loadRankingCorpus(''), /non-empty string/);
+    assert.throws(() => loadRankingCorpus(path.join(base, 'missing.json')), /not found/);
+    assert.throws(() => loadRankingCorpus(base), /not found/);
+    const bad = path.join(base, 'bad.json');
+    writeFileSync(bad, '{', 'utf8');
+    assert.throws(() => loadRankingCorpus(bad), /not valid JSON/);
+    writeFileSync(bad, JSON.stringify({issues: []}), 'utf8');
+    assert.throws(() => loadRankingCorpus(bad), /non-empty issues/);
+    writeFileSync(bad, JSON.stringify({issues: [{repo: 'a/b', title: 't', outcome: 'nope'}]}), 'utf8');
+    assert.throws(() => loadRankingCorpus(bad), /outcome/);
+    writeFileSync(bad, 'x'.repeat(2 * 1024 * 1024 + 1));
+    assert.throws(() => loadRankingCorpus(bad), /over 2 MiB/);
   } finally {
     rmSync(base, {recursive: true, force: true});
   }

@@ -77,6 +77,13 @@ test('uniqueCommand handles help, benchmark, recipe, codemap, licence, monorepo,
     assert.equal(JSON.parse(io.text()).passed, true);
     io = makeIo();
     assert.equal(await uniqueCommand('benchmark', undefined, {'min-precision': '0.999', 'fail-on-threshold': true}, io), 1);
+    io = makeIo();
+    assert.equal(await uniqueCommand('benchmark', undefined, {corpus: path.join(repoRoot, 'packages/unique/data/ranking-corpus.json'), 'fail-on-threshold': true}, io), 0);
+    const corpusBench = JSON.parse(io.text());
+    assert.equal(corpusBench.passed, true);
+    assert.equal(corpusBench.corpus.source, 'github-public-issues');
+    assert.ok(corpusBench.corpus.issues >= 40);
+    assert.match(corpusBench.limits, /Recorded public GitHub/);
 
     // claims + missing issue error
     io = makeIo();

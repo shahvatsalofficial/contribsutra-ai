@@ -10,4 +10,4 @@
 | OpenCode | `.agents/skills/` | Skill copying tested locally; native host activation not tested |
 | Any other IDE | Read `AGENTS.md` and the canonical `skills/` manually | Fallback guidance only |
 
-The CLI runs without AI host inference; skills are instruction files. All paths should be periodically revalidated against each IDE release and installed version. Host-specific APIs, agent orchestration and native triggers vary; never promise universal support or credential-free proprietary inference.
+The CLI runs without AI host inference; skills are instruction files. `quality.yml` speaks JSON-RPC to `contribsutra mcp` on stdin and stdout. That job does not launch Claude Code, Cursor, Codex, Gemini CLI, Copilot, or OpenCode, so the table above stays "native host activation not tested". All paths should be periodically revalidated against each IDE release and installed version. Host-specific APIs, agent orchestration and native triggers vary; never promise universal support or credential-free proprietary inference.

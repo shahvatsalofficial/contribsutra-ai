@@ -7,11 +7,11 @@
 | Phase | Scope | State |
 |---|---|---|
 | 0 | Truthful baseline: inspect, test, fix regressions | Done |
-| 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in 0.4.0 |
-| 1.5 | Intel: lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief | Done in 0.4.0 (seed bundle, no hosted feed) |
-| 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in 0.4.0 |
-| 2 | Developer environment: safe git change summary, Dev Container checks, opt-in sandboxed test runner with captured output | Next |
-| 3 | GitHub read-only: paginated issues, ETags, rate limits, staleness display | Planned |
+| 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in 0.4.1 |
+| 1.5 | Intel: lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief | Done in 0.4.1 (seed bundle, no hosted feed) |
+| 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in 0.4.1 |
+| 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
+| 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
 | 5 | Multi-IDE evidence: real activation tests in each host | Planned |
 | 6 | Server and dashboard: OIDC, RBAC, tenant isolation, accessible UI | Planned |
@@ -26,13 +26,13 @@ The four gates for any future write: an explicit user request, a minimum-scope t
 No. It prepares you and your reviewer. You write the change and decide whether to submit.
 
 **Do I need an API key, an account or internet access?**
-No. Everything runs offline on Node.js 22 or newer. Only `intel update` uses the network, and only when you run it.
+No account is required. Everything stays offline on Node.js 22 or newer unless you run `intel update` or read-only `github-fetch`.
 
 **Why was a "good first issue" declined?**
 Labels go stale. The issue may be closed, assigned, locked, security-related, very large or contain instruction-like text. The reason is printed next to it.
 
 **Why does my passing test show as "unverified"?**
-ContribSutra did not run it. The label tells the reviewer what to trust. Attach the captured output.
+By default ContribSutra did not run it. `run-tests` runs a command only after you approve that exact command. Without Docker the result is `verified_local_process` and is not a sandbox pass. Attach the captured output.
 
 **Does it work in my IDE?**
 The skill files are copied and tested. Whether your IDE activates them has not been verified. The CLI works everywhere Node.js does.

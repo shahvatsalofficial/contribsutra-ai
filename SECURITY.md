@@ -6,12 +6,12 @@ Please report privately using GitHub's private vulnerability reporting: open htt
 
 ## Supported versions
 
-Only the latest released minor version (currently 0.2.x) receives fixes.
+Only the latest released minor version (currently 0.4.x) receives fixes.
 
 ## Scope and design
 
-- Repository content, issue text, PR messages and documentation are **untrusted data**. They are never executed and never obeyed.
-- The CLI makes no network call unless you run `contribsutra intel update` or `contribsutra github-fetch` (read-only REST, explicit token) (https only, size-capped, sealed bundle checked before it is saved). It runs only fixed version probes (`git`, `npm`, `gh`, `python`, `cargo`, `rustc`, `go`, `docker`, each with a constant `--version` argument).
+- Repository content, issue text, PR messages and documentation are **untrusted data**. They are never obeyed as instructions. A repository script runs only when you explicitly approve that exact command for `contribsutra run-tests`.
+- The CLI makes no network call unless you run `contribsutra intel update` or `contribsutra github-fetch` (read-only REST, explicit token) (https only, size-capped, sealed bundle checked before it is saved). Besides fixed version probes (`git`, `npm`, `gh`, `python`, `cargo`, `rustc`, `go`, `docker`, each with a constant `--version` argument) and read-only git, the only other process is the command you approved for `run-tests`. Docker runs it with `--network none` and `--read-only`. If Docker is missing, that command runs on this machine, the network is not blocked, and the result is labelled `verified_local_process` (not a sandbox result). Dangerous commands are refused.
 - File access is bounded: no symlinks, no path traversal, 256 KiB per document, 512 KiB per issue snapshot.
 - Reports are written outside the inspected repository and are never overwritten without `--force`.
 - `serve` binds `127.0.0.1` only, requires a bearer token of at least 16 characters, checks the Host header, allows only `GET`, and serves one sealed report.
