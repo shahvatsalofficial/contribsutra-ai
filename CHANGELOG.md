@@ -7,6 +7,7 @@
 - **benchmark:** `--corpus FILE` scores a recorded snapshot of public GitHub issues (`packages/unique/data/ranking-corpus.json`, retrieved 2026-12-12, 46 issues, 6 repositories). Outcomes are GitHub `state_reason` values and stale-open status. Closed issues are stored as `state: open` with `rankingView: before_close`. CI fails if Precision@5 or the false-decline rate moves off the recorded baseline (0.9667 and 0.1556). The synthetic 500-issue gate (0.75 / 0.10) still runs on its own.
 - **MCP:** `quality.yml` speaks JSON-RPC to the real `contribsutra mcp` process (initialize, tools/list, tools/call `contribsutra_scan`). That check does not start Cursor, Claude Code, or Copilot. Native IDE activation remains unverified.
 - **Unchanged on purpose:** `github-fetch` and `intel update` stay opt-in. Offline and read-only stay the default. macOS stays the manual `macOS (manual)` workflow and is not an automatic required check.
+- **macOS:** manual run [49022722979](https://github.com/shahvatsalofficial/contribsutra-ai/actions/runs/49022722979) passed on this branch (Node 24, `npm ci`, `npm test`, `npm run demo`). That run is not a required status check.
 - **Scan:** local git metadata probes wait up to 20 seconds, so a slow disk records the revision instead of a false null.
 
 ## 0.4.0 — 2026-12-10

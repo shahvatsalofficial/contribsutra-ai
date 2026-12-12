@@ -18,6 +18,6 @@
 
 **Planned, not implemented:** hosted signed intel feed, EPSS data, live issue freshness on by default, clone/fork actions, patch analysis, Dev Containers support, OIDC/RBAC server, accessible web dashboard, native skill-activation proof across IDEs, draft-PR writes. Opt-in `github-fetch` and opt-in `run-tests` (Docker sandbox, or a labelled local process) are implemented.
 
-**Cross-platform:** results are whatever the GitHub Actions matrix shows for the commit. The recorded local run is in `docs/proof/`. Symlink tests skip on hosts that forbid symlinks and execute on Linux CI. macOS is not part of automatic CI and is not verified unless the manual workflow was run.
+**Cross-platform:** results are whatever the GitHub Actions matrix shows for the commit. The recorded local run is in `docs/proof/`. Symlink tests skip on hosts that forbid symlinks and execute on Linux CI. macOS is not part of automatic CI. The manual workflow passed on 2026-12-12 for the 0.4.1 branch (run 49022722979, Node 24). That run is not a required check.
 
 **Release claim:** published only when the npm registry and GitHub show it; see `CHANGELOG.md`.
