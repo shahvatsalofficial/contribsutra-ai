@@ -1,0 +1,10 @@
+{
+  "note": "Navigation labels only. Documentation chapters are English. This file is not a translation of the product.",
+  "locales": {
+    "en": {"start": "Start", "do": "Do", "understand": "Understand", "prove": "Prove"},
+    "hi": {"start": "शुरू", "do": "करें", "understand": "समझें", "prove": "सिद्ध करें"},
+    "es": {"start": "Empezar", "do": "Hacer", "understand": "Entender", "prove": "Probar"},
+    "pt": {"start": "Começar", "do": "Fazer", "understand": "Entender", "prove": "Provar"},
+    "zh": {"start": "开始", "do": "动手", "understand": "理解", "prove": "证明"}
+  }
+}

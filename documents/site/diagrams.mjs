@@ -18,7 +18,7 @@ export const DIAGRAMS = {
     box(8, 62, 108, 70, 'Scan', 'repo + policies') + box(134, 62, 108, 70, 'Doctor', 'tools vs needs') + box(260, 62, 108, 70, 'Shortlist', 'issues + reasons', 'warn') + box(386, 62, 108, 70, 'Plan', 'small steps') + box(512, 62, 108, 70, 'PR packet', 'claims separated') + box(646, 62, 126, 70, 'You decide', 'a person submits', 'ok') +
     arrow('M116 97 H134') + arrow('M242 97 H260') + arrow('M368 97 H386') + arrow('M494 97 H512') + arrow('M620 97 H646') +
     `<rect class="bx zone" x="2" y="30" width="624" height="116" rx="16" fill="none"/>` + txt(314, 24, 'ContribSutra: read-only, offline, sealed reports', 'tb') +
-    txt(390, 186, 'no GitHub writes, no network calls, no repository scripts, no invented test results', 't2')),
+    txt(390, 186, 'no GitHub writes, network is opt-in, no repository scripts, no invented test results', 't2')),
 
   lifecycle: () => svg(780, 330, 'Lifecycle: discovered, understood, shortlisted, approved scope, planning. ContribSutra can reach planning. Implementation authorized, observed tests, review ready and submitted by human are human-only transitions.',
     `<rect class="bx zone" x="8" y="16" width="764" height="108" rx="16"/>` + txt(390, 40, 'THE TOOL CAN HELP UP TO HERE', 'tb') +
@@ -31,7 +31,7 @@ export const DIAGRAMS = {
 
   trust: () => svg(780, 240, 'Trust boundaries: untrusted repository files, issue snapshots and README commands go into the ContribSutra process, which has no network access, runs no repository scripts and enforces size and path limits, and writes only report files you choose outside the inspected repository.',
     `<rect class="bx zone" x="8" y="18" width="224" height="204" rx="16"/>${txt(120, 44, 'UNTRUSTED INPUT', 't1')}${txt(120, 80, 'README, CONTRIBUTING')}${txt(120, 104, 'issue titles and bodies')}${txt(120, 128, 'commands in code blocks')}${txt(120, 152, 'package manifests')}${txt(120, 186, 'hostile text stays data', 't2')}` +
-    `<rect class="bx br" x="282" y="18" width="224" height="204" rx="16"/>${txt(394, 44, 'CONTRIBSUTRA PROCESS', 'tb')}${txt(394, 80, 'no network calls')}${txt(394, 104, 'no repository scripts')}${txt(394, 128, 'no symlinks, no ..')}${txt(394, 152, 'size caps on every read')}${txt(394, 186, 'secrets redacted', 't2')}` +
+    `<rect class="bx br" x="282" y="18" width="224" height="204" rx="16"/>${txt(394, 44, 'CONTRIBSUTRA PROCESS', 'tb')}${txt(394, 80, 'network is opt-in')}${txt(394, 104, 'no repository scripts')}${txt(394, 128, 'no symlinks, no ..')}${txt(394, 152, 'size caps on every read')}${txt(394, 186, 'secrets redacted', 't2')}` +
     `<rect class="bx ok" x="556" y="18" width="216" height="204" rx="16"/>${txt(664, 44, 'OUTPUT (YOU CHOOSE)', 'tg')}${txt(664, 80, 'scan.json  .md  .html')}${txt(664, 104, 'issues, plan, pr-check')}${txt(664, 128, 'audit-report .html')}${txt(664, 152, 'SHA256SUMS.txt')}${txt(664, 186, 'outside the inspected repo', 't2')}` +
     arrow('M232 120 H282') + arrow('M506 120 H556')),
 

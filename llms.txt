@@ -28,5 +28,47 @@ ContribSutra never opens PRs, comments, assigns issues or runs a repository's sc
 - Exit codes: 0 ok, 1 audit gaps or failed verification, 2 usage or input error.
 - Optional Ed25519 report signing: `--sign KEY.pem` signs the seal hash; `verify --public-key` checks a key you already hold. A key inside the file does not prove authorship. npm provenance is separate and is not a report signature.
 - `policies/permissions.json` is loaded at startup: read-only, external network denied, GitHub writes denied, arbitrary process execution denied. `verify` rejects a report that is missing a schema field or has an extra field.
-- Not implemented (honestly stated): live GitHub API, sandboxed test execution, native IDE activation proof, hosted dashboard, draft-PR writes, Sigstore signatures on the report itself, offline CVE/EOL intel bundle.
+- Not implemented (honestly stated): a hosted signed intel feed, EPSS scores in the shipped bundle, live GitHub on by default, Dev Containers, patch analysis, a hosted dashboard, OIDC, draft-PR writes, native IDE activation proof, and OpenSSF gold. Opt-in `github-fetch` and opt-in `run-tests` exist. Without Docker, `run-tests` is `verified_local_process`, not a sandbox result.
 - Source: https://github.com/shahvatsalofficial/contribsutra-ai
+
+<!-- faq:start -->
+## FAQ
+
+Reviewed 2026-12-13. Source: docs/faq.json. Do not edit this copy by hand.
+
+- **What is ContribSutra AI, in one sentence?** (shipped) It is an offline command-line tool and 25 text skill files that help a first-time contributor understand a repository, pick a suitable issue, plan a small change, and prepare an honest review packet.
+- **Who is it for?** (shipped) First-time contributors, maintainers who want fewer low-quality pull requests, mentors running a workshop, and people who use an AI coding tool and still want a human to submit the change.
+- **Is it a bot?** (shipped) No. It does not open pull requests, comment, assign issues, or merge anything. You write the change and you decide whether to submit it.
+- **Will it open pull requests or comment for me?** (shipped) No. The tool stops at planning. Submitting a pull request is a human step, and there is no command that writes to GitHub.
+- **Does it need internet, an account, or an API key?** (shipped) No, not for scan, issues, plan, pr-check, or audit. Two commands use the network only when you run them: intel update, and read-only github-fetch with a token you supply.
+- **How do I try it in 30 seconds?** (shipped) Run npx contribsutra-ai audit --out ./contribsutra-audit and open audit-report.html. That pack is a self-assessment of this tool, with expected and observed checks.
+- **Is it safe to run on a repository I do not trust?** (shipped) Scan reads files and does not run that repository's scripts. Treat the files as data. run-tests runs a command only after you approve that exact command, and a run without Docker is not a sandbox.
+- **What does it never run?** (shipped) It never runs npm install, make, pip, or a script found in a README or an issue unless you pass that exact command to run-tests and approve it. Dangerous commands are refused.
+- **Where do my reports go?** (shipped) They stay in the folder you pass to --out. That folder must be outside the repository you inspect. Nothing is uploaded.
+- **Is anything sent anywhere?** (shipped) Not by the default commands. intel update downloads one sealed bundle when you ask. github-fetch reads GitHub only when you pass a token. There is no telemetry.
+- **Can I share a report safely?** (shipped) Read it first. Redaction is a heuristic and cannot prove that nothing sensitive remains. A SHA-256 seal detects accidental change. It is not a signature.
+- **Does the documentation site work offline?** (shipped) After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.
+- **What does scan give me?** (shipped) A map of README, CONTRIBUTING, license, conduct, security policy, templates, manifests, and CI, each with a file path and a SHA-256. Git metadata is not a signature.
+- **What does issues give me?** (shipped) A ranked shortlist from an issue snapshot you exported yourself. It declines closed, assigned, locked, security-like, and instruction-like issues and prints the reason.
+- **What does plan give me?** (shipped) Six small learning steps with hints and acceptance checks. The status is PLANNED_NOT_EXECUTED. The plan does not write your patch.
+- **What does pr-check give me?** (shipped) A review packet that keeps verified, user-reported, inferred, and not-run claims apart, plus a draft description you rewrite yourself. It does not open the pull request.
+- **What does audit give me?** (shipped) An HTML, Markdown, and JSON self-assessment, plus SHA256SUMS.txt. It also writes SARIF, JUnit, and a CycloneDX file of the audit findings. That CycloneDX file is not a dependency SBOM.
+- **What do verified, inferred, not run, and unknown mean?** (shipped) Verified means this tool observed it. Inferred means a heuristic. Not run and unknown mean nobody should treat it as done. A person's claim stays user-reported.
+- **Why was a good first issue declined?** (shipped) A label can be stale. The issue may be closed, assigned, locked, security-related, very large, or full of instruction-like text. The reason is printed next to the decline.
+- **Why does my passing test show as unverified?** (shipped) pr-check did not run it. Attach the output you captured. run-tests runs a command only after you approve that exact command.
+- **What is a local test run versus a sandbox?** (limit) With Docker, run-tests uses --network none and --read-only. Without Docker, the same approved command runs on your machine, the network is not blocked, and the result is verified_local_process. That is not a sandbox result.
+- **Is the audit a certification?** (shipped) No. It is a self-assessment you can rerun. It is not third-party certification, not an approval, and not OpenSSF gold.
+- **Which Node version do I need?** (shipped) Node.js 22 or newer. The package has zero runtime dependencies. fast-check is a test-only dependency.
+- **Does it work on Windows, macOS, and Linux?** (limit) Linux and Windows run in automatic CI. macOS runs only when someone starts the manual workflow. A manual run is not a required check. Do not treat an unrun operating system as verified.
+- **Does it work in Claude Code, Cursor, Codex, Copilot, and Gemini CLI?** (limit) install-skills copies files into those folders, and the copy is hash-checked. Whether the IDE activates the skills is not verified. CI talks JSON-RPC to the CLI and does not start those apps.
+- **Can maintainers use it on their own repository?** (shipped) Yes. scan and audit show which onboarding files, policies, and workflows a newcomer can see. maintainer triage builds a checklist. Nothing is posted for you.
+- **How do I fix the gaps it shows?** (shipped) Each finding names a path and a reason. Add the missing file or policy, then rerun the same command and compare the two reports with audit --compare.
+- **What was not tested?** (shipped) Every audit report lists what was not tested. Native IDE activation, live GitHub as the default, and other people's repositories are not claimed as verified.
+- **What is planned and not built?** (planned) Not built: a hosted signed intel feed, EPSS scores in the shipped bundle, live GitHub on by default, Dev Containers, patch analysis, a hosted dashboard, OIDC, and draft pull-request writes.
+- **Is a clean intel result a clean bill of health?** (limit) No. The bundle that ships with the package is a small seed. A clean result only means that seed did not match. Refresh it with intel update if you choose to use the network.
+- **Is this repository OpenSSF gold?** (limit) No. Gold is not earned. The Best Practices badge is in progress. This project does not show a gold badge or a Scorecard score of 10.
+- **How do I report a bug?** (shipped) Open a GitHub issue and include the command, the version, and what you expected. Do not paste secrets or a full report you have not read.
+- **How do I report a security problem?** (shipped) Follow SECURITY.md and contact the maintainer in private. Do not file a public issue for a vulnerability you have not been asked to disclose.
+- **How do I contribute to this project?** (shipped) Read CONTRIBUTING.md and talk to the maintainer before a large change. Add a FAQ question in docs/faq.json, then run npm run docs:build. Sign off commits with Signed-off-by.
+- **Where do FAQ answers come from?** (shipped) One file, docs/faq.json. npm run docs:build copies them into the README, the FAQ page, and llms.txt. Do not hand-edit those copies.
+<!-- faq:end -->

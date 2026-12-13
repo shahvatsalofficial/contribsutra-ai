@@ -26,6 +26,7 @@ An offline, read-only Node.js CLI (`contribsutra`) plus 25 Agent Skills that hel
 | `fixtures/` | Synthetic repositories and issue snapshots | Yes |
 | `schemas/`, `rules/`, `policies/`, `workflows/` | Contracts and policy | Yes |
 | `documents/md/` | Documentation source | Yes |
+| `docs/faq.json` | The only FAQ source. `npm run docs:build` copies it into the README, the site, and `llms.txt` | Yes, then rebuild |
 | `documents/build.mjs`, `documents/site/` | Site builder, diagrams, CSS | Yes |
 | `documents/html/`, `documents/md-rendered/`, `documents/README.md` | Generated site | **No.** Run `npm run docs:build` |
 | `docs/proof/`, `examples/reports/` | Generated proof and samples | **No.** Run `npm run proof`, `demo`, `audit` |

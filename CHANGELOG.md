@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-13
+- **One FAQ source:** `docs/faq.json` holds 35 answers. `npm run docs:build` copies them into the README, the FAQ page, and `llms.txt`. A test fails if a copy drifts or a planned answer pretends to be shipped.
+- **README:** shorter page, three paths (contributor, maintainer, agent user), light and dark lockup, and a terminal image taken from `docs/proof/cli-version.txt`. The lockup bytes match the Drive brand kit.
+- **Documentation site:** phone layout is the default and wider screens add columns. New pages: FAQ (search, one open answer, FAQPage JSON-LD), five-minute tutorials, cheat sheet, and a local report playground. A service worker caches the site after one visit. It does not upload anything.
+- **Audit report:** verdict gauge, severity filters with no script, phone cards, print CSS, and a text box you can copy into a GitHub comment. `audit` also writes SARIF, JUnit, and a CycloneDX file of findings. That CycloneDX file is not a dependency SBOM. `audit --compare OLD.json` lists finding ids that appeared or disappeared. Those extra files are outside the seal.
+- **Docs check:** `.github/workflows/docs-check.yml` runs the FAQ and report tests on pull requests.
+- **Not in this release:** OpenSSF gold, a Scorecard score of 10, Lighthouse or axe scores, screenshot regression, full chapter translations, and a measured 95 performance gate. `docs/i18n/ui.json` is navigation labels only. Chapters stay English. macOS stays the manual workflow. The GitHub social-preview image is in `assets/` for a manual upload. The settings API has not been changed.
+- **Scan:** `git status` waits up to 45 seconds so a busy disk still records whether the tree is dirty.
+
 ## 0.4.1 — 2026-12-12
 - **run-tests:** when Docker is missing, an explicitly approved command runs on this machine and is labelled `verified_local_process` with `network: not_isolated` and `sandbox: none`. That result is not a sandbox pass. Approval of the exact command and refusal of dangerous commands are unchanged. Nothing runs without that approval.
 - **benchmark:** `--corpus FILE` scores a recorded snapshot of public GitHub issues (`packages/unique/data/ranking-corpus.json`, retrieved 2026-12-12, 46 issues, 6 repositories). Outcomes are GitHub `state_reason` values and stale-open status. Closed issues are stored as `state: open` with `rankingView: before_close`. CI fails if Precision@5 or the false-decline rate moves off the recorded baseline (0.9667 and 0.1556). The synthetic 500-issue gate (0.75 / 0.10) still runs on its own. Three credential-shaped strings in copied issue bodies were replaced with `[redacted]` before commit. The measured baseline did not change.

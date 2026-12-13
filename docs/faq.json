@@ -1,0 +1,291 @@
+{
+  "reviewed": "2026-12-13",
+  "items": [
+    {
+      "id": "what-is-it",
+      "category": "Start here",
+      "home": true,
+      "status": "shipped",
+      "question": "What is ContribSutra AI, in one sentence?",
+      "answer": "It is an offline command-line tool and 25 text skill files that help a first-time contributor understand a repository, pick a suitable issue, plan a small change, and prepare an honest review packet.",
+      "learnMore": "01-overview.html"
+    },
+    {
+      "id": "who-for",
+      "category": "Start here",
+      "status": "shipped",
+      "question": "Who is it for?",
+      "answer": "First-time contributors, maintainers who want fewer low-quality pull requests, mentors running a workshop, and people who use an AI coding tool and still want a human to submit the change.",
+      "learnMore": "01-overview.html"
+    },
+    {
+      "id": "is-it-a-bot",
+      "category": "Start here",
+      "home": true,
+      "status": "shipped",
+      "question": "Is it a bot?",
+      "answer": "No. It does not open pull requests, comment, assign issues, or merge anything. You write the change and you decide whether to submit it.",
+      "learnMore": "03-user-guide.html"
+    },
+    {
+      "id": "will-it-submit",
+      "category": "Start here",
+      "status": "shipped",
+      "question": "Will it open pull requests or comment for me?",
+      "answer": "No. The tool stops at planning. Submitting a pull request is a human step, and there is no command that writes to GitHub.",
+      "learnMore": "03-user-guide.html"
+    },
+    {
+      "id": "needs-network",
+      "category": "Start here",
+      "home": true,
+      "status": "shipped",
+      "question": "Does it need internet, an account, or an API key?",
+      "answer": "No, not for scan, issues, plan, pr-check, or audit. Two commands use the network only when you run them: intel update, and read-only github-fetch with a token you supply.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "thirty-seconds",
+      "category": "Start here",
+      "status": "shipped",
+      "question": "How do I try it in 30 seconds?",
+      "answer": "Run npx contribsutra-ai audit --out ./contribsutra-audit and open audit-report.html. That pack is a self-assessment of this tool, with expected and observed checks.",
+      "learnMore": "02-quick-start.html"
+    },
+    {
+      "id": "safe-untrusted",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "Is it safe to run on a repository I do not trust?",
+      "answer": "Scan reads files and does not run that repository's scripts. Treat the files as data. run-tests runs a command only after you approve that exact command, and a run without Docker is not a sandbox.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "never-runs",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "What does it never run?",
+      "answer": "It never runs npm install, make, pip, or a script found in a README or an issue unless you pass that exact command to run-tests and approve it. Dangerous commands are refused.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "reports-stay-local",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "Where do my reports go?",
+      "answer": "They stay in the folder you pass to --out. That folder must be outside the repository you inspect. Nothing is uploaded.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "anything-sent",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "Is anything sent anywhere?",
+      "answer": "Not by the default commands. intel update downloads one sealed bundle when you ask. github-fetch reads GitHub only when you pass a token. There is no telemetry.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "share-report",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "Can I share a report safely?",
+      "answer": "Read it first. Redaction is a heuristic and cannot prove that nothing sensitive remains. A SHA-256 seal detects accidental change. It is not a signature.",
+      "learnMore": "12-assurance-and-evidence.html"
+    },
+    {
+      "id": "offline-site",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "Does the documentation site work offline?",
+      "answer": "After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.",
+      "learnMore": "faq.html"
+    },
+    {
+      "id": "scan-gives",
+      "category": "Reports and evidence",
+      "status": "shipped",
+      "question": "What does scan give me?",
+      "answer": "A map of README, CONTRIBUTING, license, conduct, security policy, templates, manifests, and CI, each with a file path and a SHA-256. Git metadata is not a signature.",
+      "learnMore": "08-technical-reference.html"
+    },
+    {
+      "id": "issues-gives",
+      "category": "Reports and evidence",
+      "status": "shipped",
+      "question": "What does issues give me?",
+      "answer": "A ranked shortlist from an issue snapshot you exported yourself. It declines closed, assigned, locked, security-like, and instruction-like issues and prints the reason.",
+      "learnMore": "06-evidence-model-and-rules.html"
+    },
+    {
+      "id": "plan-gives",
+      "category": "Reports and evidence",
+      "status": "shipped",
+      "question": "What does plan give me?",
+      "answer": "Six small learning steps with hints and acceptance checks. The status is PLANNED_NOT_EXECUTED. The plan does not write your patch.",
+      "learnMore": "03-user-guide.html"
+    },
+    {
+      "id": "pr-check-gives",
+      "category": "Reports and evidence",
+      "status": "shipped",
+      "question": "What does pr-check give me?",
+      "answer": "A review packet that keeps verified, user-reported, inferred, and not-run claims apart, plus a draft description you rewrite yourself. It does not open the pull request.",
+      "learnMore": "03-user-guide.html"
+    },
+    {
+      "id": "audit-gives",
+      "category": "Reports and evidence",
+      "status": "shipped",
+      "question": "What does audit give me?",
+      "answer": "An HTML, Markdown, and JSON self-assessment, plus SHA256SUMS.txt. It also writes SARIF, JUnit, and a CycloneDX file of the audit findings. That CycloneDX file is not a dependency SBOM.",
+      "learnMore": "12-assurance-and-evidence.html"
+    },
+    {
+      "id": "evidence-words",
+      "category": "Reports and evidence",
+      "home": true,
+      "status": "shipped",
+      "question": "What do verified, inferred, not run, and unknown mean?",
+      "answer": "Verified means this tool observed it. Inferred means a heuristic. Not run and unknown mean nobody should treat it as done. A person's claim stays user-reported.",
+      "learnMore": "06-evidence-model-and-rules.html"
+    },
+    {
+      "id": "why-declined",
+      "category": "Issues and PRs",
+      "status": "shipped",
+      "question": "Why was a good first issue declined?",
+      "answer": "A label can be stale. The issue may be closed, assigned, locked, security-related, very large, or full of instruction-like text. The reason is printed next to the decline.",
+      "learnMore": "06-evidence-model-and-rules.html"
+    },
+    {
+      "id": "why-unverified",
+      "category": "Issues and PRs",
+      "home": true,
+      "status": "shipped",
+      "question": "Why does my passing test show as unverified?",
+      "answer": "pr-check did not run it. Attach the output you captured. run-tests runs a command only after you approve that exact command.",
+      "learnMore": "06-evidence-model-and-rules.html"
+    },
+    {
+      "id": "local-process",
+      "category": "Issues and PRs",
+      "status": "limit",
+      "question": "What is a local test run versus a sandbox?",
+      "answer": "With Docker, run-tests uses --network none and --read-only. Without Docker, the same approved command runs on your machine, the network is not blocked, and the result is verified_local_process. That is not a sandbox result.",
+      "learnMore": "14-operations-and-release.html"
+    },
+    {
+      "id": "audit-not-cert",
+      "category": "Issues and PRs",
+      "home": true,
+      "status": "shipped",
+      "question": "Is the audit a certification?",
+      "answer": "No. It is a self-assessment you can rerun. It is not third-party certification, not an approval, and not OpenSSF gold.",
+      "learnMore": "12-assurance-and-evidence.html"
+    },
+    {
+      "id": "node-version",
+      "category": "Skills and IDEs",
+      "status": "shipped",
+      "question": "Which Node version do I need?",
+      "answer": "Node.js 22 or newer. The package has zero runtime dependencies. fast-check is a test-only dependency.",
+      "learnMore": "02-quick-start.html"
+    },
+    {
+      "id": "which-os",
+      "category": "Skills and IDEs",
+      "status": "limit",
+      "question": "Does it work on Windows, macOS, and Linux?",
+      "answer": "Linux and Windows run in automatic CI. macOS runs only when someone starts the manual workflow. A manual run is not a required check. Do not treat an unrun operating system as verified.",
+      "learnMore": "11-test-report.html"
+    },
+    {
+      "id": "which-ide",
+      "category": "Skills and IDEs",
+      "status": "limit",
+      "question": "Does it work in Claude Code, Cursor, Codex, Copilot, and Gemini CLI?",
+      "answer": "install-skills copies files into those folders, and the copy is hash-checked. Whether the IDE activates the skills is not verified. CI talks JSON-RPC to the CLI and does not start those apps.",
+      "learnMore": "08-technical-reference.html"
+    },
+    {
+      "id": "maintainers",
+      "category": "For maintainers",
+      "status": "shipped",
+      "question": "Can maintainers use it on their own repository?",
+      "answer": "Yes. scan and audit show which onboarding files, policies, and workflows a newcomer can see. maintainer triage builds a checklist. Nothing is posted for you.",
+      "learnMore": "04-real-world-scenarios.html"
+    },
+    {
+      "id": "fix-gaps",
+      "category": "For maintainers",
+      "status": "shipped",
+      "question": "How do I fix the gaps it shows?",
+      "answer": "Each finding names a path and a reason. Add the missing file or policy, then rerun the same command and compare the two reports with audit --compare.",
+      "learnMore": "03-user-guide.html"
+    },
+    {
+      "id": "not-tested",
+      "category": "For maintainers",
+      "status": "shipped",
+      "question": "What was not tested?",
+      "answer": "Every audit report lists what was not tested. Native IDE activation, live GitHub as the default, and other people's repositories are not claimed as verified.",
+      "learnMore": "12-assurance-and-evidence.html"
+    },
+    {
+      "id": "not-built",
+      "category": "Roadmap",
+      "status": "planned",
+      "question": "What is planned and not built?",
+      "answer": "Not built: a hosted signed intel feed, EPSS scores in the shipped bundle, live GitHub on by default, Dev Containers, patch analysis, a hosted dashboard, OIDC, and draft pull-request writes.",
+      "learnMore": "15-roadmap-and-faq.html"
+    },
+    {
+      "id": "intel-seed",
+      "category": "Roadmap",
+      "status": "limit",
+      "question": "Is a clean intel result a clean bill of health?",
+      "answer": "No. The bundle that ships with the package is a small seed. A clean result only means that seed did not match. Refresh it with intel update if you choose to use the network.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "openssf-gold",
+      "category": "Roadmap",
+      "status": "limit",
+      "question": "Is this repository OpenSSF gold?",
+      "answer": "No. Gold is not earned. The Best Practices badge is in progress. This project does not show a gold badge or a Scorecard score of 10.",
+      "learnMore": "13-legal-and-governance.html"
+    },
+    {
+      "id": "report-bug",
+      "category": "Help",
+      "status": "shipped",
+      "question": "How do I report a bug?",
+      "answer": "Open a GitHub issue and include the command, the version, and what you expected. Do not paste secrets or a full report you have not read.",
+      "learnMore": "14-operations-and-release.html"
+    },
+    {
+      "id": "report-security",
+      "category": "Help",
+      "status": "shipped",
+      "question": "How do I report a security problem?",
+      "answer": "Follow SECURITY.md and contact the maintainer in private. Do not file a public issue for a vulnerability you have not been asked to disclose.",
+      "learnMore": "10-security-and-privacy.html"
+    },
+    {
+      "id": "contribute",
+      "category": "Help",
+      "status": "shipped",
+      "question": "How do I contribute to this project?",
+      "answer": "Read CONTRIBUTING.md and talk to the maintainer before a large change. Add a FAQ question in docs/faq.json, then run npm run docs:build. Sign off commits with Signed-off-by.",
+      "learnMore": "14-operations-and-release.html"
+    },
+    {
+      "id": "one-faq-file",
+      "category": "Help",
+      "status": "shipped",
+      "question": "Where do FAQ answers come from?",
+      "answer": "One file, docs/faq.json. npm run docs:build copies them into the README, the FAQ page, and llms.txt. Do not hand-edit those copies.",
+      "learnMore": "faq.html"
+    }
+  ]
+}

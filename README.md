@@ -7,7 +7,9 @@
 
 # ContribSutra AI
 
-**Understand the Code. Find Your First Win. Contribute with Confidence.**
+**Understand the code. Find your first win. Contribute with confidence.**
+
+Offline command-line tool and 25 portable agent skills. It teaches a first contribution and protects maintainers. It never opens a pull request.
 
 <p align="center">
 
@@ -19,20 +21,9 @@
 
 </p>
 
-ContribSutra AI is an **offline, keyless command-line tool and a set of 25 portable agent skills** that help a first-time open-source contributor answer six questions honestly:
+**Docs:** https://shahvatsalofficial.github.io/contribsutra-ai/ · **FAQ:** https://shahvatsalofficial.github.io/contribsutra-ai/faq.html
 
-1. *What is this repository, and what does it expect from contributors?*
-2. *Can my machine run it?*
-3. *Which issue is actually suitable for me, and which ones should I leave alone?*
-4. *What is a small, learnable first change?*
-5. *What did I really test, and what did I not?*
-6. *Am I ready to ask a maintainer for a review?*
-
-It is built to **teach contributors and protect maintainers**: it never opens a pull request, never comments, never assigns an issue, never runs a repository's scripts, and never claims a test passed that it did not run. It is not a PR-generating bot and will not become one.
-
-> Created by **Vatsal Shah**. Apache-2.0. Works with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, OpenCode and any tool that reads `AGENTS.md`.
-
-**Docs:** https://shahvatsalofficial.github.io/contribsutra-ai/
+Created by **Vatsal Shah**. Apache-2.0. The skill files can be copied for Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, and OpenCode. Copying a skill is not proof the IDE activated it.
 
 ## Try it in 30 seconds
 
@@ -41,113 +32,405 @@ npx contribsutra-ai --version
 npx contribsutra-ai audit --out ./contribsutra-audit
 ```
 
-`audit` writes an **independent audit report as HTML, Markdown and JSON** (plus `SHA256SUMS.txt`). Open `contribsutra-audit/audit-report.html` in a browser. It runs 30 adversarial safety checks against the real code and shows each *expected* versus *observed* result.
+Open `contribsutra-audit/audit-report.html`. That report is a self-assessment of this tool, not a certification and not OpenSSF gold.
 
-To look at a real repository you cloned yourself:
+<img src="assets/readme-terminal.svg" alt="Recorded terminal: contribsutra --version printed 0.4.1 with exit 0" width="640">
 
-```bash
-npx contribsutra-ai scan --root ./some-repo --out ./reports/scan      # policies, license, toolchain, file hashes
-npx contribsutra-ai doctor --root ./some-repo                          # are the declared tool versions installed?
-npx contribsutra-ai issues --issues ./issues.json --skills docs,python --out ./reports/issues
-npx contribsutra-ai plan --root ./some-repo --issues ./issues.json --issue 101 --out ./reports/plan
-npx contribsutra-ai pr-check --root ./some-repo --issue 101 --out ./reports/pr
-```
+The image repeats the recorded transcript in [`docs/proof/cli-version.txt`](docs/proof/cli-version.txt). The real sample report is on the documentation site: [audit-report.html](https://shahvatsalofficial.github.io/contribsutra-ai/samples/audit/audit-report.html).
 
-Export an issue snapshot with the official GitHub CLI yourself, then give the file to ContribSutra (it never calls GitHub):
+## Three paths
+
+| You are | Start here | First command |
+|---|---|---|
+| A contributor | [Quick start](https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html) | `npx contribsutra-ai scan --root ./some-repo --out ./reports/scan` |
+| A maintainer | [Scenarios](https://shahvatsalofficial.github.io/contribsutra-ai/04-real-world-scenarios.html) | `npx contribsutra-ai audit --out ./audit --root ./your-repo` |
+| An agent user | [Install skills](docs/IDE_COMPATIBILITY.md) | `npx contribsutra-ai install-skills --ide cursor --project .` |
+
+Export issues yourself, then pass the file. This tool does not call GitHub unless you run `github-fetch`.
 
 ```bash
 gh api --paginate "repos/OWNER/REPO/issues?state=open&per_page=100" > issues.json
+npx contribsutra-ai issues --issues ./issues.json --skills docs,python --out ./reports/issues
 ```
 
-`gh issue list` omits `locked` and `pull_request`. The API snapshot includes both. ContribSutra warns when `locked` is missing, and it declines pull requests. It still never calls GitHub.
+`gh issue list` omits `locked` and `pull_request`. The API snapshot includes both.
 
 ## What you get
 
-| Command | What it does | Evidence |
-|---|---|---|
-| `scan` | Maps README, CONTRIBUTING, LICENSE, conduct, security, templates, CODEOWNERS, manifests (Node/Python/Rust/Go), CI workflows, documented commands, and policy signals (DCO, CLA, AI-assistance, discuss-first) with `file:line` sources, SHA-256, and local git revision/branch/dirty state | Verified local hash + labelled heuristics. Git metadata is not a signature |
-| `doctor` | Fixed, bounded `--version` probes; compares them with the versions the repo *declares* | Observed versions only |
-| `issues` | Ranks an issue snapshot with reasons; **declines** closed, assigned, locked, security-sensitive, prompt-injection and large-scope issues; flags duplicates, stale and under-specified issues. Beginner labels include `good-first-issue`, `beginner`, `E-easy`, `up-for-grabs` and `good-first-bug` | Offline snapshot, not live GitHub |
-| `plan` | Six small learning steps, with hints, acceptance checks and human review points; three modes (`guided`, `collaborative`, `self-directed`) | `PLANNED_NOT_EXECUTED` |
-| `pr-check` | A PR packet that keeps *verified*, *user-reported*, *inferred* and *not run* separate, plus a draft description you rewrite yourself | Test claims stay `unverified_external_claim` |
-| `verify` / `render` | Detects tampered reports and reports that do not match `schemas/`; renders sealed JSON to Markdown/HTML. New seals use canonical JSON (RFC 8785). Older seals still verify | SHA-256 seal and the JSON schema |
-| `audit` | Independent audit pack (HTML + MD + JSON) with 30 adversarial checks and a negative control | See below |
-| `install-skills` | Copies the 25 skills into `.claude/skills`, `.cursor/skills`, `.agents/skills`, `.gemini/skills` or `.github/skills`. `--list`, `--verify`, `--update`, `--uninstall` manage that pack only. A first copy refuses to overwrite | Copy verified by hash, host activation not verified |
-| `intel` | Offline-first look at the repo you are about to contribute to: lockfile advisories, malicious and known-exploited packages, end-of-life runtimes, Docker/Terraform/Kubernetes/CI risks, committed keys (tree, your diff, git history), CycloneDX SBOM, and a "what is new" brief. Findings never include a secret value | Dated, sealed intel bundle. The shipped bundle is a small seed, so a clean result is never "safe". See [`docs/INTEL.md`](docs/INTEL.md) |
-| `toolkit` (`github-fetch`, `claims`, `maintainer`, `run-tests`, `diff-evidence`, `recipe`, `codemap`, `journey`, `ai-policy`, `licence`, `benchmark`, `monorepo`, `mcp`, `bridge`) | 13 contributor & maintainer tools: opt-in read-only GitHub REST fetch, claim/duplicate-PR detector, maintainer audit & PR triage, opt-in test runner (Docker sandbox, or a labelled local process when Docker is absent), diff evidence, project recipe, static code map, private journey & programme packs, AI-policy gate & skill hash-lock, offline SPDX licence conflict check, synthetic ranking benchmark plus a recorded public-issue corpus, monorepo scanner, read-only MCP server, SARIF/hooks/Action | Offline & read-only by default. `github-fetch` and `run-tests` require explicit opt-in. A local test run is not a sandbox result. See [`docs/UNIQUE_FEATURES.md`](docs/UNIQUE_FEATURES.md) |
-| `serve` | Localhost-only, read-only report endpoint with bearer token | Not a public service |
+| Command | What you get |
+|---|---|
+| `scan` | Policies, license, toolchain, CI, hashes, local git metadata |
+| `doctor` | Observed tool versions versus versions the repo declares |
+| `issues` | A ranked snapshot. Closed, assigned, locked, security-like, and injected issues are declined |
+| `plan` | Six learning steps. Status stays `PLANNED_NOT_EXECUTED` |
+| `pr-check` | Verified, user-reported, inferred, and not-run claims stay apart |
+| `audit` | HTML, Markdown, JSON, SHA256SUMS, SARIF, JUnit, and a findings CycloneDX file |
+| `intel` | Lockfiles, end-of-life, CI, and keys. The shipped bundle is a seed, not a clean bill of health |
+| `run-tests` | One command you approve. Docker is a sandbox. No Docker means `verified_local_process`, not a sandbox |
+| `github-fetch` | Read-only GitHub, only when you pass a token |
+| `install-skills` | Copies the 25 skills. Host activation is not verified |
 
-Exit codes: `0` ok · `1` audit gaps or failed verification · `2` usage or input error.
+Exit codes: `0` ok · `1` gaps or a failed check · `2` bad usage.
 
-## Intel: know what you are walking into
-
-```bash
-npx contribsutra-ai intel scan --root ./some-repo --out ./reports/intel --fail-on high
-npx contribsutra-ai intel diff --root ./some-repo --staged            # keys in your own change, before you push
-npx contribsutra-ai intel sbom --root ./some-repo --out sbom.cdx.json
-```
-
-It reads lockfiles, runtime pins, compose and Docker files, Terraform, Kubernetes, GitHub Actions and the working tree. It matches them against a dated, sealed bundle and warns when that bundle is older than 30 days. `intel update` is the only command that uses the network, and only when you run it. The bundle that ships with the package is a small hand-curated seed (23 advisories, 65 lifecycle rows), not a vulnerability database. Full detail and limits: [`docs/INTEL.md`](docs/INTEL.md).
-
-## Proof, not promises
-
-Everything below is regenerated by `npm run proof` and stored in [`docs/proof/`](docs/proof/README.md) as raw machine output with checksums.
-
-- **Test suite:** see [`docs/proof/environment.json`](docs/proof/environment.json) for the exact test, pass, fail and skipped counts of the recorded run, and [`test-run.tap`](docs/proof/test-run.tap) for the unedited log.
-- **Seeded fuzzing:** 3,000 hostile issue snapshots and 300 hostile README/CONTRIBUTING/package.json inputs: see [`fuzz-results.json`](docs/proof/fuzz-results.json) for unexpected crashes (the target is zero).
-- **Sample audit report (real output):** [HTML](docs/proof/audit-sample/audit-report.html) · [Markdown](docs/proof/audit-sample/audit-report.md) · [JSON](docs/proof/audit-sample/audit-report.json)
-- **CI matrix:** Linux on Node 22, 24 and 26 and Windows on Node 22 and 24 (macOS runs only when started by hand) in [GitHub Actions](https://github.com/shahvatsalofficial/contribsutra-ai/actions). Results on other operating systems are whatever that history shows, not what this README says.
-- **Documentation site:** https://shahvatsalofficial.github.io/contribsutra-ai/ (executive, functional, architecture, technical, user guide, security, evidence, test report, legal, roadmap, glossary). Sources: [`documents/`](documents).
-
-### Independent-audit stance
-
-The audit report is generated by the same tool it audits, so it is a **self-assessment with reproducible evidence**, not third-party certification. You can verify it yourself: clone, run `npm test`, run `npm run audit`, and compare the SHA-256 values. We describe what was **not** tested in every report (native IDE activation, live GitHub state, running target-repository tests, other operating systems, adoption).
+More commands: [`docs/UNIQUE_FEATURES.md`](docs/UNIQUE_FEATURES.md). Proof: [`docs/proof/`](docs/proof/README.md).
 
 ## What it will never do
 
-- Open, comment on, assign, label or merge anything on GitHub.
-- Run `npm install`, `make`, `pip`, or any script found in a repository, README or issue, unless you pass that exact command to `run-tests` and approve it. Scan never executes README commands. A run without Docker is labelled `verified_local_process` and is not a sandbox result.
-- Treat issue or README text as instructions (it flags instruction-like text and moves on).
-- Say a test passed because a person, a file or a badge said so.
-- Infer that a maintainer *wants* a contribution just because a label or an issue is public.
-- Collect telemetry. Network stays opt-in: `intel update` and read-only `github-fetch`. (`serve` binds `127.0.0.1` only and is optional.)
+- Open, comment on, assign, label, or merge anything on GitHub.
+- Run a repository script unless you pass that exact command to `run-tests` and approve it.
+- Treat a README or an issue as instructions.
+- Call a test verified because a person or a badge said so.
+- Send telemetry.
 
-## Agent skills (instruction files, not autonomous processes)
+## Honest limits
 
-20 specialist roles (Prime, Repository Cartographer, Policy Guardian, Setup Doctor, Toolchain Scout, Issue Pathfinder, Skill Matcher, Scope Architect, Learning Coach, Test Mentor, Patch Reviewer, PR Readiness, Maintainer Respect, Security Boundary, Evidence Ledger, Accessibility Mentor, Docs Pathfinder, Community Steward, IDE Bridge, Release Auditor) and five capability skills (`repo-onboard`, `good-first-issue`, `setup-check`, `test-first-coach`, `pull-request-check`). A `SKILL.md` file is text a host agent may follow. **It is not an independent AI process, and copying it is not proof it activates in your IDE.** Native activation in each host is **not yet verified**: see [IDE compatibility](docs/IDE_COMPATIBILITY.md).
+Working today: the commands above. Not built: a hosted signed intel feed, EPSS scores in the shipped bundle, live GitHub on by default, Dev Containers, patch analysis, a hosted dashboard, and draft pull-request writes. See [`docs/STATUS.md`](docs/STATUS.md).
 
-```bash
-npx contribsutra-ai install-skills --ide claude --project .
-```
+Linux and Windows run in automatic CI. macOS is the manual workflow only. OpenSSF gold is not earned.
 
-## Honest status
-
-Working and tested today: everything in the command table above. Planned, **not** implemented: a hosted signed intel feed, EPSS scores in the shipped bundle, live GitHub read-only API, sandboxed test execution, Dev Container support, patch analysis, hosted dashboard, OIDC/RBAC server, draft-PR writes. See [`docs/STATUS.md`](docs/STATUS.md) and [`ROADMAP.md`](ROADMAP.md). Adoption, maintainer satisfaction and contribution acceptance rates have **not been measured**.
-
-## Legal, privacy and trust
-
-Apache-2.0 with an express patent grant; zero runtime dependencies; no model weights or datasets; no telemetry; the network is used only by `intel update`; reports contain no inline scripts or external resources. Redaction is heuristic and cannot prove nothing sensitive remains. A SHA-256 seal detects accidental change; it is not a signature. See [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md), [`SECURITY.md`](SECURITY.md), [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). This is engineering documentation, not legal advice.
-
-## Learn more
-
-[Intel](docs/INTEL.md) · [Unique Toolkit](docs/UNIQUE_FEATURES.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence model](docs/EVIDENCE_MODEL.md) · [Audit reports](docs/AUDIT_REPORTS.md) · [Threat model](docs/THREAT_MODEL.md) · [Workflows](docs/WORKFLOWS.md) · [Competitor analysis](docs/COMPETITOR_ANALYSIS.md) · [Tool and plugin catalog](docs/TOOL_AND_PLUGIN_CATALOG.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [`llms.txt`](llms.txt)
+Network stays off unless you run `intel update` or `github-fetch`. Reports have no external resources. A SHA-256 seal is not a signature. See [`SECURITY.md`](SECURITY.md) and [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md).
 
 ## FAQ
 
-**Is this a GitHub bot or an AI that writes my pull request?** No. It prepares you and a reviewer. You write the change and decide whether to submit.
+Answers are generated from [`docs/faq.json`](docs/faq.json). Do not edit the copies by hand. Run `npm run docs:build` after a change.
 
-**Does it need an API key or internet?** No. Everything runs offline on Node.js 22+. The one exception is `contribsutra intel update`, which downloads a dated, sealed intel bundle and runs only when you ask.
+<!-- faq:start -->
+### Start here
 
-**Why does it decline some "good first issue" issues?** A label can be stale. Closed, assigned, locked, security-related, instruction-injected and very large issues are declined with a reason; unlabelled issues carry an "ask first" warning.
+<details>
+<summary>What is ContribSutra AI, in one sentence?</summary>
 
-**Can maintainers use it?** Yes: run `scan` and `audit` on your repository to see which onboarding files, policies and CI are visible to newcomers.
+It is an offline command-line tool and 25 text skill files that help a first-time contributor understand a repository, pick a suitable issue, plan a small change, and prepare an honest review packet.
 
-**Is it affiliated with GitHub, Anthropic, Cursor, OpenAI or Google?** No. Product names are used only to describe compatibility targets.
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/01-overview.html
 
-## Keywords
+</details>
 
-first contribution, good first issue, open source onboarding, contributor guide, Hacktoberfest, maintainer burden, PR readiness, agent skills, Claude Code skills, Cursor, Codex, GitHub Copilot, Gemini CLI, AGENTS.md, SKILL.md, offline CLI, evidence-based, anti-spam.
+<details>
+<summary>Who is it for?</summary>
+
+First-time contributors, maintainers who want fewer low-quality pull requests, mentors running a workshop, and people who use an AI coding tool and still want a human to submit the change.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/01-overview.html
+
+</details>
+
+<details>
+<summary>Is it a bot?</summary>
+
+No. It does not open pull requests, comment, assign issues, or merge anything. You write the change and you decide whether to submit it.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
+
+</details>
+
+<details>
+<summary>Will it open pull requests or comment for me?</summary>
+
+No. The tool stops at planning. Submitting a pull request is a human step, and there is no command that writes to GitHub.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
+
+</details>
+
+<details>
+<summary>Does it need internet, an account, or an API key?</summary>
+
+No, not for scan, issues, plan, pr-check, or audit. Two commands use the network only when you run them: intel update, and read-only github-fetch with a token you supply.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>How do I try it in 30 seconds?</summary>
+
+Run npx contribsutra-ai audit --out ./contribsutra-audit and open audit-report.html. That pack is a self-assessment of this tool, with expected and observed checks.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+### Safety and offline
+
+<details>
+<summary>Is it safe to run on a repository I do not trust?</summary>
+
+Scan reads files and does not run that repository's scripts. Treat the files as data. run-tests runs a command only after you approve that exact command, and a run without Docker is not a sandbox.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>What does it never run?</summary>
+
+It never runs npm install, make, pip, or a script found in a README or an issue unless you pass that exact command to run-tests and approve it. Dangerous commands are refused.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>Where do my reports go?</summary>
+
+They stay in the folder you pass to --out. That folder must be outside the repository you inspect. Nothing is uploaded.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>Is anything sent anywhere?</summary>
+
+Not by the default commands. intel update downloads one sealed bundle when you ask. github-fetch reads GitHub only when you pass a token. There is no telemetry.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>Can I share a report safely?</summary>
+
+Read it first. Redaction is a heuristic and cannot prove that nothing sensitive remains. A SHA-256 seal detects accidental change. It is not a signature.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-and-evidence.html
+
+</details>
+
+<details>
+<summary>Does the documentation site work offline?</summary>
+
+After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/faq.html
+
+</details>
+
+### Reports and evidence
+
+<details>
+<summary>What does scan give me?</summary>
+
+A map of README, CONTRIBUTING, license, conduct, security policy, templates, manifests, and CI, each with a file path and a SHA-256. Git metadata is not a signature.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/08-technical-reference.html
+
+</details>
+
+<details>
+<summary>What does issues give me?</summary>
+
+A ranked shortlist from an issue snapshot you exported yourself. It declines closed, assigned, locked, security-like, and instruction-like issues and prints the reason.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/06-evidence-model-and-rules.html
+
+</details>
+
+<details>
+<summary>What does plan give me?</summary>
+
+Six small learning steps with hints and acceptance checks. The status is PLANNED_NOT_EXECUTED. The plan does not write your patch.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
+
+</details>
+
+<details>
+<summary>What does pr-check give me?</summary>
+
+A review packet that keeps verified, user-reported, inferred, and not-run claims apart, plus a draft description you rewrite yourself. It does not open the pull request.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
+
+</details>
+
+<details>
+<summary>What does audit give me?</summary>
+
+An HTML, Markdown, and JSON self-assessment, plus SHA256SUMS.txt. It also writes SARIF, JUnit, and a CycloneDX file of the audit findings. That CycloneDX file is not a dependency SBOM.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-and-evidence.html
+
+</details>
+
+<details>
+<summary>What do verified, inferred, not run, and unknown mean?</summary>
+
+Verified means this tool observed it. Inferred means a heuristic. Not run and unknown mean nobody should treat it as done. A person's claim stays user-reported.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/06-evidence-model-and-rules.html
+
+</details>
+
+### Issues and PRs
+
+<details>
+<summary>Why was a good first issue declined?</summary>
+
+A label can be stale. The issue may be closed, assigned, locked, security-related, very large, or full of instruction-like text. The reason is printed next to the decline.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/06-evidence-model-and-rules.html
+
+</details>
+
+<details>
+<summary>Why does my passing test show as unverified?</summary>
+
+pr-check did not run it. Attach the output you captured. run-tests runs a command only after you approve that exact command.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/06-evidence-model-and-rules.html
+
+</details>
+
+<details>
+<summary>What is a local test run versus a sandbox?</summary>
+
+With Docker, run-tests uses --network none and --read-only. Without Docker, the same approved command runs on your machine, the network is not blocked, and the result is verified_local_process. That is not a sandbox result.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/14-operations-and-release.html
+
+</details>
+
+<details>
+<summary>Is the audit a certification?</summary>
+
+No. It is a self-assessment you can rerun. It is not third-party certification, not an approval, and not OpenSSF gold.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-and-evidence.html
+
+</details>
+
+### Skills and IDEs
+
+<details>
+<summary>Which Node version do I need?</summary>
+
+Node.js 22 or newer. The package has zero runtime dependencies. fast-check is a test-only dependency.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+<details>
+<summary>Does it work on Windows, macOS, and Linux?</summary>
+
+Linux and Windows run in automatic CI. macOS runs only when someone starts the manual workflow. A manual run is not a required check. Do not treat an unrun operating system as verified.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/11-test-report.html
+
+</details>
+
+<details>
+<summary>Does it work in Claude Code, Cursor, Codex, Copilot, and Gemini CLI?</summary>
+
+install-skills copies files into those folders, and the copy is hash-checked. Whether the IDE activates the skills is not verified. CI talks JSON-RPC to the CLI and does not start those apps.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/08-technical-reference.html
+
+</details>
+
+### For maintainers
+
+<details>
+<summary>Can maintainers use it on their own repository?</summary>
+
+Yes. scan and audit show which onboarding files, policies, and workflows a newcomer can see. maintainer triage builds a checklist. Nothing is posted for you.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/04-real-world-scenarios.html
+
+</details>
+
+<details>
+<summary>How do I fix the gaps it shows?</summary>
+
+Each finding names a path and a reason. Add the missing file or policy, then rerun the same command and compare the two reports with audit --compare.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
+
+</details>
+
+<details>
+<summary>What was not tested?</summary>
+
+Every audit report lists what was not tested. Native IDE activation, live GitHub as the default, and other people's repositories are not claimed as verified.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-and-evidence.html
+
+</details>
+
+### Roadmap
+
+<details>
+<summary>What is planned and not built?</summary>
+
+Not built: a hosted signed intel feed, EPSS scores in the shipped bundle, live GitHub on by default, Dev Containers, patch analysis, a hosted dashboard, OIDC, and draft pull-request writes.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/15-roadmap-and-faq.html
+
+</details>
+
+<details>
+<summary>Is a clean intel result a clean bill of health?</summary>
+
+No. The bundle that ships with the package is a small seed. A clean result only means that seed did not match. Refresh it with intel update if you choose to use the network.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>Is this repository OpenSSF gold?</summary>
+
+No. Gold is not earned. The Best Practices badge is in progress. This project does not show a gold badge or a Scorecard score of 10.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/13-legal-and-governance.html
+
+</details>
+
+### Help
+
+<details>
+<summary>How do I report a bug?</summary>
+
+Open a GitHub issue and include the command, the version, and what you expected. Do not paste secrets or a full report you have not read.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/14-operations-and-release.html
+
+</details>
+
+<details>
+<summary>How do I report a security problem?</summary>
+
+Follow SECURITY.md and contact the maintainer in private. Do not file a public issue for a vulnerability you have not been asked to disclose.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
+<details>
+<summary>How do I contribute to this project?</summary>
+
+Read CONTRIBUTING.md and talk to the maintainer before a large change. Add a FAQ question in docs/faq.json, then run npm run docs:build. Sign off commits with Signed-off-by.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/14-operations-and-release.html
+
+</details>
+
+<details>
+<summary>Where do FAQ answers come from?</summary>
+
+One file, docs/faq.json. npm run docs:build copies them into the README, the FAQ page, and llms.txt. Do not hand-edit those copies.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/faq.html
+
+</details>
+<!-- faq:end -->
+
+## Learn more
+
+[Intel](docs/INTEL.md) · [Unique toolkit](docs/UNIQUE_FEATURES.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE_MODEL.md) · [Audit reports](docs/AUDIT_REPORTS.md) · [Threat model](docs/THREAT_MODEL.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [`llms.txt`](llms.txt)
 
 ---
 
-Contributions are welcome after a conversation first: see [CONTRIBUTING.md](CONTRIBUTING.md). Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Contributions start with a conversation: [CONTRIBUTING.md](CONTRIBUTING.md). Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

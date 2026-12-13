@@ -20,6 +20,7 @@ import {DEFAULT_WEIGHTS, loadWeightsConfig, runRankingBenchmark, generateBenchma
 import {scanMonorepo} from './monorepo.mjs';
 import {startMcpServer} from './mcp.mjs';
 import {toSarif, toJobSummary, generateGitHook, generateIdeBridgeConfig} from './bridges.mjs';
+import {VERSION} from '../core/version.mjs';
 
 export const UNIQUE_BOOLEAN = [
   'approved', 'fail-on-threshold', 'verify-skills', 'export-profile', 'include-details',
@@ -35,7 +36,7 @@ export const UNIQUE_OPTIONS = [
   'summary', 'sarif', 'max-files', 'max-packages'
 ];
 
-export const UNIQUE_HELP = `contribsutra <command> — contributor & maintainer toolkit (0.4.1)
+export const UNIQUE_HELP = `contribsutra <command> — contributor & maintainer toolkit (${VERSION})
   github-fetch --repo OWNER/REPO --token TOKEN [--cache-dir DIR] [--out FILE]
   claims --issues FILE --issue N [--as-of ISO] [--stale-days 14]
   maintainer audit --issues FILE  |  maintainer triage --packet FILE [--root DIR]

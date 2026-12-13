@@ -18,10 +18,10 @@ const withoutScripts = text => {
 };
 const pages = async () => (await readdir(html)).filter(f => f.endsWith('.html'));
 
-test('documentation site has 15 pages, home and 404', async () => {
+test('documentation site has 17 chapter pages, home and 404', async () => {
   const p = await pages();
   assert.ok(p.includes('index.html') && p.includes('404.html'));
-  assert.equal(p.filter(f => /^\d\d-/.test(f)).length, 15);
+  assert.equal(p.filter(f => /^\d\d-/.test(f)).length, 17);
 });
 test('light theme is the default and dark is remembered by choice only', async () => {
   const home = await readFile(path.join(html, 'index.html'), 'utf8');
@@ -101,7 +101,11 @@ test('one logo is used by the README, the site and the npm package', async () =>
   assert.match(await readFile(path.join(html, 'brand.html'), 'utf8'), /Brand/);
   assert.ok(await exists(path.join(html, 'brand/brand-kit.html')));
   assert.ok(await exists(path.join(html, 'assets/social-card-1200x630.png')));
-  assert.match(await readFile(path.join(root, 'docs/brand/README.md'), 'utf8'), /graphite/);
+  assert.match(await readFile(path.join(html, 'faq.html'), 'utf8'), /FAQPage/);
+  assert.match(await readFile(path.join(html, 'sw.js'), 'utf8'), /contribsutra-docs-v1/);
+  assert.match(await readFile(path.join(html, 'playground.html'), 'utf8'), /EXAMPLE_ONLY/);
+  assert.match(await readFile(path.join(html, 'index.html'), 'utf8'), /logo-horizontal-light\.svg/);
+  assert.match(await readFile(path.join(html, 'sitemap.xml'), 'utf8'), /faq\.html/);
 });
 test('maintainer skills stay outside the 25-skill product pack', async () => {
   assert.equal((await readdir(path.join(root, 'skills'))).length, 25);
