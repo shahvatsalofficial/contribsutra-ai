@@ -1,4 +1,4 @@
-# Implementation status — ContribSutra AI 0.4.1
+# Implementation status — ContribSutra AI 0.5.0
 
 | Capability | Source | Test | Status |
 |---|---|---|---|
@@ -8,7 +8,8 @@
 | Learning plan (3 modes, lifecycle) | `packages/core/plan.mjs` | `tests/features.test.mjs` | Implemented, tested |
 | PR readiness packet | `packages/core/plan.mjs` | `tests/features.test.mjs` | Implemented, tested |
 | Report verify / render | `packages/core/verify.mjs`, `packages/reporting` | CLI tests | Implemented, tested |
-| Audit pack (HTML + MD + JSON) | `packages/core/audit.mjs` | `tests/features.test.mjs` | Implemented, tested |
+| Audit pack (HTML + MD + JSON, SARIF, JUnit, findings CycloneDX, `--compare`) | `packages/core/audit.mjs`, `packages/reporting/` | `tests/features.test.mjs`, `tests/report-v2.test.mjs` | Implemented, tested. HTML has no script. The findings CycloneDX file is not a dependency SBOM. Compare output is not inside the seal |
+| FAQ, README, and docs site | `docs/faq.json`, `documents/build.mjs` | `tests/faq.test.mjs`, `tests/docs.test.mjs` | Implemented, tested. One source feeds the README, the FAQ page, and `llms.txt`. Phone layout is the default. A service worker caches the site after one visit. Lighthouse, axe, and screenshot jobs are not in CI |
 | Unique toolkit (GitHub read-only fetch, claims, maintainer mode, opt-in test runner, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licence check, ranking benchmark, monorepo, read-only MCP & SARIF/Action bridges) | `packages/unique/` | `tests/unique-*.test.mjs` | Implemented, tested. Offline/read-only default. `github-fetch` and `run-tests` opt-in. Without Docker, `run-tests` is `verified_local_process` (not a sandbox). Benchmark has a synthetic gate and a recorded public corpus. CI speaks MCP stdio to the CLI; IDE hosts are not started |
 | Intel: dependencies, stack, services, IaC, CI, secrets, diff, history, brief, SBOM | `packages/intel/` | `tests/intel-*.test.mjs` | Implemented, tested. Shipped bundle is a seed (23 advisories); no hosted feed |
 | Skill installer (6 hosts) | `packages/core/install.mjs` | `tests/core.test.mjs` | Copy implemented and tested; **host activation not verified** |

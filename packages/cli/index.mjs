@@ -15,6 +15,8 @@ import {assertSchema} from '../core/schema.mjs';
 import {loadPolicy} from '../core/policy.mjs';
 import {enforceOutputOutside, existingRoot, parsedJSON, sha256, checkSeal, reportSeal, signReport} from '../core/util.mjs';
 import {asFileFormats, renderMarkdown, renderHtml} from '../reporting/index.mjs';
+import {compareReports, renderCompareMarkdown} from '../reporting/compare.mjs';
+import {findingsToSarif, findingsToJunit, findingsToCycloneDx} from '../reporting/formats.mjs';
 import {installSkills, listSkillNames, verifySkills, updateSkills, uninstallSkills} from '../core/install.mjs';
 import {runAudit} from '../core/audit.mjs';
 import {startServer} from '../server/index.mjs';
@@ -37,7 +39,7 @@ const ALLOWED = {
   'pr-check': ['root', 'issue', 'evidence', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
   verify: ['report', 'root', 'public-key', 'json', 'quiet', 'help', 'version'],
   render: ['report', 'format', 'out', 'force', 'quiet', 'help', 'version'],
-  audit: ['out', 'root', 'issues', 'json', 'quiet', 'force', 'help', 'version'],
+  audit: ['out', 'root', 'issues', 'compare', 'json', 'quiet', 'force', 'help', 'version'],
   'install-skills': ['ide', 'project', 'list', 'verify', 'update', 'uninstall', 'json', 'quiet', 'help', 'version'],
   serve: ['report', 'port', 'json', 'quiet', 'help', 'version'],
   intel: INTEL_OPTIONS,
@@ -134,8 +136,8 @@ const COMMAND_HELP = {
   plan: 'plan --root DIR --issues FILE --issue N [--mode guided|collaborative|self-directed] [--out FILE]',
   'pr-check': 'pr-check --root DIR --issue N [--evidence FILE] [--out FILE]\nDraft a review packet. Test claims stay unverified.',
   verify: 'verify --report FILE [--root DIR] [--public-key FILE]\nCheck the seal. --public-key checks the Ed25519 signature against a key you already trust. Exit 1 when the seal, signature, or source hashes fail.',
-  render: 'render --report FILE --format md|html --out FILE\nRefuse a report whose seal does not verify.',
-  audit: 'audit --out DIR [--root DIR] [--issues FILE]\nWrite JSON, Markdown, HTML and SHA256SUMS.txt.',
+  render: 'render --report FILE --format md|html|sarif|junit|cyclonedx --out FILE\nRefuse a report whose seal does not verify. cyclonedx here lists findings. It is not a dependency SBOM.',
+  audit: 'audit --out DIR [--root DIR] [--issues FILE] [--compare FILE]\nWrite JSON, Markdown, HTML, SARIF, JUnit, a findings CycloneDX file, and SHA256SUMS.txt. --compare writes what changed. It does not change the seal.',
   'install-skills': 'install-skills --ide claude|cursor|codex|gemini|copilot|opencode --project DIR\n--list prints the pack. --verify compares hashes. --update overwrites pack directories. --uninstall removes only those directories.',
   intel: INTEL_HELP,
   serve: 'serve --report FILE [--port N]\nLocalhost only. Requires CONTRIBSUTRA_SERVER_TOKEN. The token is not printed.',
@@ -198,10 +200,17 @@ export async function main(argv = process.argv.slice(2)) {
       assertSchema(input);
       if (!checkSeal(input)) throw new Error('Report integrity check failed; refusing to render');
       const format = opts.format || 'md';
-      if (!['md', 'html'].includes(format)) throw new Error('--format must be md or html');
+      const formats = {
+        md: () => renderMarkdown(input),
+        html: () => renderHtml(input),
+        sarif: () => JSON.stringify(findingsToSarif(input), null, 2) + '\n',
+        junit: () => findingsToJunit(input),
+        cyclonedx: () => JSON.stringify(findingsToCycloneDx(input), null, 2) + '\n'
+      };
+      if (!Object.hasOwn(formats, format)) throw new Error('--format must be md, html, sarif, junit or cyclonedx');
       const target = path.resolve(needed(opts, 'out'));
       await mkdir(path.dirname(target), {recursive: true});
-      await writeFile(target, format === 'md' ? renderMarkdown(input) : renderHtml(input), {flag: opts.force ? 'w' : 'wx'});
+      await writeFile(target, formats[format](), {flag: opts.force ? 'w' : 'wx'});
       if (!opts.quiet) out(`Wrote ${target}\n`);
       return;
     }
@@ -221,7 +230,18 @@ export async function main(argv = process.argv.slice(2)) {
       await put('audit-report.md', renderMarkdown(final));
       await put('audit-report.html', renderHtml(final));
       await writeFile(path.join(dir, 'SHA256SUMS.txt'), sums.join('\n') + '\n');
-      const result = {verdict: final.verdict, assurance: `${final.assurance.passed} passed, ${final.assurance.failed} failed, ${final.assurance.skipped} skipped`, outputDirectory: dir, files: [...Object.keys(artifacts), 'audit-report.json', 'audit-report.md', 'audit-report.html', 'SHA256SUMS.txt']};
+      const extras = [
+        ['audit-findings.sarif.json', JSON.stringify(findingsToSarif(final), null, 2) + '\n'],
+        ['audit-findings.junit.xml', findingsToJunit(final)],
+        ['audit-findings.cdx.json', JSON.stringify(findingsToCycloneDx(final), null, 2) + '\n']
+      ];
+      if (opts.compare) {
+        const older = parsedJSON(await readFile(opts.compare, 'utf8'), 'Compare report');
+        const diff = compareReports(older, final);
+        extras.push(['audit-compare.json', JSON.stringify(diff, null, 2) + '\n'], ['audit-compare.md', renderCompareMarkdown(diff)]);
+      }
+      for (const [name, text] of extras) await writeFile(path.join(dir, name), text);
+      const result = {verdict: final.verdict, assurance: `${final.assurance.passed} passed, ${final.assurance.failed} failed, ${final.assurance.skipped} skipped`, outputDirectory: dir, files: [...Object.keys(artifacts), 'audit-report.json', 'audit-report.md', 'audit-report.html', 'SHA256SUMS.txt', ...extras.map(([name]) => name)]};
       if (!opts.quiet) out(JSON.stringify(result, null, 2) + '\n');
       if (final.verdict === 'ASSURANCE_FAILED') process.exitCode = 1;
       return;

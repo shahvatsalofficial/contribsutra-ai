@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="168" viewBox="0 0 640 168" role="img" aria-labelledby="title">
+  <title id="title">Recorded output of contribsutra --version from docs/proof/cli-version.txt</title>
+  <rect width="640" height="168" rx="12" fill="#0B0F14"/>
+  <text x="24" y="48" fill="#C6F55A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">$ contribsutra --version</text>
+  <text x="24" y="80" fill="#9FB0C0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">(exit 0)</text>
+  <text x="24" y="112" fill="#E9EEF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">0.4.1</text>
+  <text x="24" y="148" fill="#9FB0C0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Recorded transcript: docs/proof/cli-version.txt</text>
+</svg>

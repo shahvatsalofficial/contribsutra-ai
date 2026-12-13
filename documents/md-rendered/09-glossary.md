@@ -29,3 +29,7 @@
 | Trust boundary | The line between what the tool controls and untrusted content |
 | Untrusted data | Everything read from a repository or issue |
 | Verdict | `READY_FOR_HUMAN_REVIEW`, `GAPS_FOUND` or `ASSURANCE_FAILED`. Never "approved" |
+| `verified_local_process` | A test command you approved, run on this machine because Docker was absent. Not a sandbox result |
+| Sandbox result | A `run-tests` result from Docker with `--network none` and `--read-only`. A local process is not this |
+| FAQ source | `docs/faq.json`. The README, the site, and `llms.txt` are copies. Edit the source |
+| Service worker | A browser cache for the documentation site after one visit. It is not the CLI and it sends nothing |

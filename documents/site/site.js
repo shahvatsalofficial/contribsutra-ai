@@ -141,3 +141,47 @@ document.addEventListener('keydown', (event) => {
     q?.focus();
   }
 });
+
+const faqQuery = document.getElementById('faq-q');
+if (faqQuery) {
+  const rows = [...document.querySelectorAll('#faq-list details')];
+  faqQuery.addEventListener('input', () => {
+    const words = faqQuery.value.toLowerCase().split(/\s+/).filter(Boolean);
+    rows.forEach((row) => {
+      const hay = `${row.getAttribute('data-faq-q') || ''} ${row.getAttribute('data-faq-a') || ''}`.toLowerCase();
+      row.hidden = words.length > 0 && words.some((word) => !hay.includes(word));
+    });
+  });
+  rows.forEach((row) => row.addEventListener('toggle', () => {
+    if (!row.open) return;
+    rows.forEach((other) => { if (other !== row) other.open = false; });
+  }));
+}
+
+const play = document.getElementById('play');
+const playOut = document.getElementById('play-out');
+document.getElementById('play-load')?.addEventListener('click', () => {
+  if (play) play.value = document.getElementById('play-sample')?.textContent?.trim() || '';
+});
+document.getElementById('play-run')?.addEventListener('click', () => {
+  if (!playOut) return;
+  playOut.replaceChildren();
+  let data;
+  try { data = JSON.parse(play?.value || ''); }
+  catch { const p = document.createElement('p'); p.textContent = 'That text is not JSON.'; playOut.append(p); return; }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    const p = document.createElement('p'); p.textContent = 'The JSON must be an object.'; playOut.append(p); return;
+  }
+  const findings = Array.isArray(data.findings) ? data.findings.length : 0;
+  const lines = [
+    `Kind: ${typeof data.kind === 'string' ? data.kind : 'not set'}`,
+    `Verdict: ${typeof data.verdict === 'string' ? data.verdict : 'not set'}`,
+    `Findings: ${findings}`,
+    'This summary is local. It is not a certification.'
+  ];
+  lines.forEach((line) => { const p = document.createElement('p'); p.textContent = line; playOut.append(p); });
+});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

@@ -79,7 +79,7 @@ function gitFacts(root) {
     return found ? {present: true, scanRootIsToplevel: false, revision: null, branch: null, dirty: null, remote: null} : {present: false};
   }
   const remote = gitLine(root, ['remote', 'get-url', 'origin']);
-  const porcelain = spawnSync('git', ['-C', root, 'status', '--porcelain'], {encoding: 'utf8', timeout: 20000, windowsHide: true});
+  const porcelain = spawnSync('git', ['-C', root, 'status', '--porcelain'], {encoding: 'utf8', timeout: 45000, windowsHide: true});
   return {
     present: true,
     scanRootIsToplevel: true,

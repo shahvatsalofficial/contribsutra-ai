@@ -15,6 +15,10 @@ Program source is JavaScript in `.mjs` files, using ECMAScript modules and a two
 
 `node scripts/style-check.mjs` fails when a source file omits either line. The quality workflow runs that check.
 
+## FAQ
+
+Add a question in `docs/faq.json` (`id`, `category`, `question`, `answer`, `learnMore`, `status`). Status is `shipped`, `limit`, or `planned`. A planned answer must say that it is not built. Then run `npm run docs:build`. That rewrites the README block, `llms.txt`, and the FAQ page from the same file. Do not hand-edit those copies.
+
 ## Review
 
 `GOVERNANCE.md` states what a review checks and who may merge.

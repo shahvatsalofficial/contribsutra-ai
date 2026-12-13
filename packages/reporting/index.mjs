@@ -120,24 +120,57 @@ export function renderMarkdown(r) {
   return out.join('\n');
 }
 
-const CSS = `:root{--bg:#F6F8FA;--card:#fff;--ink:#11161D;--mute:#3B4A5E;--line:#D5DDE6;--brand:#3F6212;--ok:#13795b;--warn:#a15c00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#0B0F14;--card:#141B24;--ink:#E9EEF3;--mute:#9FB0C0;--line:#26323F;--brand:#C6F55A;--ok:#4cd6a3;--warn:#f0b254;--bad:#ff8a80}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}.brandbar{display:flex;align-items:center;margin:0 0 .6rem}.brandbar svg{width:40px;height:40px;display:block}.logo-mono{display:none}h1{font-size:1.6rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--mute);font-weight:600}tr:last-child td{border-bottom:0}.verdict{border-left:6px solid var(--warn);font-size:1.05rem}.verdict.bad{border-color:var(--bad)}.verdict.good{border-color:var(--ok)}.verdict b{font-size:1.3rem}.pill{display:inline-block;padding:.02rem .55rem;border-radius:99px;font-size:.78rem;border:1px solid currentColor;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.note{color:var(--mute);font-style:italic}pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px;white-space:pre-wrap}footer{color:var(--mute);font-size:.85rem;margin-top:2rem}a{color:var(--brand)}@media print{body{background:#fff;color:#000}.logo-color{display:none}.logo-mono{display:block;color:#111}}`;
+const CSS = `:root{--bg:#F6F8FA;--card:#fff;--ink:#11161D;--mute:#3B4A5E;--line:#D5DDE6;--brand:#3F6212;--ok:#13795b;--warn:#a15c00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#0B0F14;--card:#141B24;--ink:#E9EEF3;--mute:#9FB0C0;--line:#26323F;--brand:#C6F55A;--ok:#4cd6a3;--warn:#f0b254;--bad:#ff8a80}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}.brandbar{display:flex;align-items:center;margin:0 0 .6rem}.brandbar svg{width:40px;height:40px;display:block}.logo-mono{display:none}h1{font-size:1.6rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--mute);font-weight:600}tr:last-child td{border-bottom:0}.verdict{border-left:6px solid var(--warn);font-size:1.05rem}.verdict.bad{border-color:var(--bad)}.verdict.good{border-color:var(--ok)}.verdict b{font-size:1.3rem}.pill{display:inline-block;padding:.02rem .55rem;border-radius:99px;font-size:.78rem;border:1px solid currentColor;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.note{color:var(--mute);font-style:italic}pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px;white-space:pre-wrap}footer{color:var(--mute);font-size:.85rem;margin-top:2rem}a{color:var(--brand)}.sticky{position:sticky;top:0;z-index:2}.gauge{display:flex;align-items:center;gap:1rem;margin:.6rem 0}.gauge svg{width:4.5rem;height:4.5rem}.filters{display:flex;flex-wrap:wrap;gap:.35rem .7rem;margin:.4rem 0;padding:.4rem 0;position:sticky;top:0;background:var(--bg)}.filters label{font-size:.85rem}details.sec{margin:.4rem 0}details.sec summary{cursor:pointer}details.sec summary h2{display:inline;border:0;margin:0}.gh-copy{width:100%;min-height:6rem;font:13px/1.45 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.7rem}@media(max-width:640px){.scroll{overflow:visible;border:0;background:transparent}.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:auto}.scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.scroll tr{border:1px solid var(--line);border-radius:12px;margin:.75rem 0;padding:.35rem .75rem;background:var(--card)}.scroll td{border:0;padding:.35rem 0}.scroll td::before{content:attr(data-h);display:block;font-size:.72rem;color:var(--mute);font-weight:650}}body:has(#f-critical:not(:checked)) tr.sev-critical,body:has(#f-high:not(:checked)) tr.sev-high,body:has(#f-important:not(:checked)) tr.sev-important,body:has(#f-fail:not(:checked)) tr.sev-fail,body:has(#f-medium:not(:checked)) tr.sev-medium,body:has(#f-low:not(:checked)) tr.sev-low,body:has(#f-other:not(:checked)) tr.sev-other{display:none}@media print{.filters,.gh-copy{display:none!important}details.sec summary{display:block}body{background:#fff;color:#000}.logo-color{display:none}.logo-mono{display:block;color:#111}.scroll{overflow:visible}}`;
 const OK = new Set(['pass', 'MATCH', 'satisfied', 'yes', 'READY_FOR_HUMAN_REVIEW', 'info']);
 const BAD = new Set(['fail', 'MISMATCH', 'not_satisfied', 'important', 'tool_missing', 'ASSURANCE_FAILED', 'STALE_OR_MISSING', 'critical', 'high', 'eol']);
 const WARN = new Set(['review', 'advisory', 'skipped', 'no', 'GAP', 'NOT_RUN', 'REVIEW', 'cannot_determine', 'GAPS_FOUND', 'HUMAN_REVIEW_REQUIRED', 'not_run', 'unverified_external_claim', 'medium', 'low', 'eol-soon']);
 const pill = v => { const s = String(v); const c = OK.has(s) ? 'ok' : BAD.has(s) ? 'bad' : WARN.has(s) ? 'warn' : null; return c ? `<span class="pill ${c}">${esc(s)}</span>` : esc(s); };
+const SEV_RANK = ['critical', 'high', 'important', 'fail', 'medium', 'low'];
+const rowSev = row => {
+  let best = 'other';
+  for (const cell of row) {
+    const name = String(cell);
+    const rank = SEV_RANK.indexOf(name);
+    if (rank >= 0 && (best === 'other' || rank < SEV_RANK.indexOf(best))) best = name;
+  }
+  return best;
+};
+const gauge = (passed, total) => {
+  const pct = total > 0 ? Math.max(0, Math.min(100, Math.round(100 * passed / total))) : 0;
+  const turn = (pct / 100 * 100.53).toFixed(2);
+  return `<div class="gauge" role="img" aria-label="${esc(String(passed))} of ${esc(String(total))} checks passed"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="18" cy="18" r="16" fill="none" stroke="var(--ok)" stroke-width="3" stroke-dasharray="${turn} 100.53" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><b>${pct}%</b></div>`;
+};
+const commentBox = r => {
+  const lines = [`## ${title(r)}`, '', `Verdict: ${r.verdict ?? r.reviewGate ?? 'n/a'}`];
+  if (r.assurance) lines.push(`Checks: ${r.assurance.passed} passed, ${r.assurance.failed} failed, ${r.assurance.skipped} skipped of ${r.assurance.total}`);
+  lines.push('', 'Self-assessment, not a certification. Select this text and copy it.');
+  return `<h2>Copy as a GitHub comment</h2><textarea class="gh-copy" readonly>${esc(lines.join('\n'))}</textarea>`;
+};
+const one = x => {
+  if (x.t === 'meta') return `<section class="card"><dl>${x.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>`;
+  if (x.t === 'verdict') { const cls = OK.has(x.v) ? 'good' : BAD.has(x.v) ? 'bad' : ''; return `<section class="card verdict sticky ${cls}" role="status"><b>Verdict: ${esc(x.v)}</b><br>${esc(x.note)}</section>`; }
+  if (x.t === 'h') return `<details class="sec" open><summary><h2>${esc(x.x)}</h2></summary><div>`;
+  if (x.t === 'p') return `<p>${esc(x.x)}</p>`;
+  if (x.t === 'table') return `<div class="scroll"><table><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(row => `<tr class="sev-${rowSev(row)}">${row.map((c, i) => `<td data-h="${esc(x.head[i] || '')}">${pill(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (x.t === 'list') return `<ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  if (x.t === 'checks') return `<ul style="list-style:none;padding-left:0">${x.items.map(i => `<li>☐ ${esc(i)}</li>`).join('')}</ul>`;
+  if (x.t === 'note') return `<p class="note">${esc(x.x)}</p>`;
+  return `<pre>${esc(x.x)}</pre>`;
+};
 
 export function renderHtml(r) {
-  const body = blocks(r).map(x => {
-    if (x.t === 'meta') return `<section class="card"><dl>${x.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>`;
-    if (x.t === 'verdict') { const cls = OK.has(x.v) ? 'good' : BAD.has(x.v) ? 'bad' : ''; return `<section class="card verdict ${cls}" role="status"><b>Verdict: ${esc(x.v)}</b><br>${esc(x.note)}</section>`; }
-    if (x.t === 'h') return `<h2>${esc(x.x)}</h2>`;
-    if (x.t === 'p') return `<p>${esc(x.x)}</p>`;
-    if (x.t === 'table') return `<div class="scroll"><table><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(row => `<tr>${row.map(c => `<td>${pill(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    if (x.t === 'list') return `<ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
-    if (x.t === 'checks') return `<ul style="list-style:none;padding-left:0">${x.items.map(i => `<li>☐ ${esc(i)}</li>`).join('')}</ul>`;
-    if (x.t === 'note') return `<p class="note">${esc(x.x)}</p>`;
-    return `<pre>${esc(x.x)}</pre>`;
-  }).join('\n');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><header class="brandbar"><span class="logo-color">${MARK}</span><span class="logo-mono">${MONO}</span></header><h1>${esc(title(r))}</h1>\n${body}\n<footer>ContribSutra AI ${esc(VERSION)} · Understand the code. Find your first win. Contribute with confidence. · created by Vatsal Shah · Apache-2.0</footer></main></body></html>`;
+  const parts = [];
+  let open = false;
+  const close = () => { if (open) { parts.push('</div></details>'); open = false; } };
+  for (const block of blocks(r)) {
+    if (block.t === 'h') { close(); parts.push(one(block)); open = true; continue; }
+    parts.push(one(block));
+  }
+  close();
+  const passed = r.assurance?.passed;
+  const total = r.assurance?.total;
+  const meter = Number.isInteger(passed) && Number.isInteger(total) ? gauge(passed, total) : '';
+  const filters = `<fieldset class="filters"><legend>Show rows</legend>${[...SEV_RANK, 'other'].map(name => `<label><input id="f-${name}" type="checkbox" checked> ${esc(name)}</label>`).join('')}</fieldset>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><header class="brandbar"><span class="logo-color">${MARK}</span><span class="logo-mono">${MONO}</span></header><h1>${esc(title(r))}</h1>${meter}${filters}\n${parts.join('\n')}\n${commentBox(r)}\n<footer>ContribSutra AI ${esc(VERSION)} · Understand the code. Find your first win. Contribute with confidence. · created by Vatsal Shah · Apache-2.0 · no external resources</footer></main></body></html>`;
 }
 export function asFileFormats(report) { return {json: JSON.stringify(report, null, 2) + '\n', md: renderMarkdown(report), html: renderHtml(report)}; }

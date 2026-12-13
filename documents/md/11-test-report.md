@@ -8,7 +8,8 @@ Figures below are filled in from the recorded run in `test-results/` (raw TAP lo
 
 | Field | Value |
 |---|---|
-| Tool version | {{VERSION}} |
+| Package | {{VERSION}} |
+| Recorded proof | {{PROOF_VERSION}} at {{RECORDED}} |
 | Node.js | {{NODE}} |
 | Platform | {{PLATFORM}} |
 | Recorded | {{RECORDED}} |
