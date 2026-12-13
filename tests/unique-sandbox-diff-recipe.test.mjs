@@ -104,19 +104,47 @@ describe('sandbox.mjs', () => {
     assert.equal(mismatched.passed, null);
   });
 
-  it('returns honest not_run fallback when Docker is unavailable', () => {
-    const noDockerRunner = () => ({status: 1, stdout: '', stderr: 'docker: command not found', error: new Error('ENOENT')});
+  it('runs the approved command locally when Docker is unavailable and says the network was not blocked', () => {
+    const runner = (bin, args, opts) => {
+      if (bin === 'docker') return {status: 1, stdout: '', stderr: 'docker: command not found', error: Object.assign(new Error('ENOENT'), {code: 'ENOENT'})};
+      return spawnSync(bin, args, {encoding: 'utf8', maxBuffer: 1024 * 1024, ...opts});
+    };
+    const command = 'node -e "process.exit(0)"';
     const res = runSandboxedTests({
       root: process.cwd(),
-      command: 'npm test',
+      command,
       approved: true,
-      approvedCommand: 'npm test',
-      runner: noDockerRunner
+      approvedCommand: command,
+      runner
     });
-    assert.equal(res.status, 'not_run');
-    assert.equal(res.evidenceChannel, 'not_run');
-    assert.equal(res.passed, null);
-    assert.match(res.reason, /No Docker sandbox available/i);
+    assert.equal(res.status, 'verified_pass');
+    assert.equal(res.evidenceChannel, 'verified_local_process');
+    assert.equal(res.passed, true);
+    assert.equal(res.environment.network, 'not_isolated');
+    assert.equal(res.environment.sandbox, 'none');
+    assert.match(res.reason, /not a sandbox/i);
+    assert.equal(typeof res.outputSha256, 'string');
+  });
+
+  it('labels a local failure and a timeout as not a sandbox result', () => {
+    const runner = (bin, args) => {
+      if (bin === 'docker') return {status: 1, stdout: '', stderr: '', error: Object.assign(new Error('ENOENT'), {code: 'ENOENT'})};
+      if (bin === 'git') return {status: 0, stdout: 'abc\n', stderr: ''};
+      if (String(args.at(-1)) === 'fail-me') return {status: 2, stdout: '', stderr: 'nope'};
+      return {status: null, stdout: '', stderr: '', error: Object.assign(new Error('timed out'), {code: 'ETIMEDOUT'}), signal: 'SIGTERM'};
+    };
+    const fail = runSandboxedTests({root: process.cwd(), command: 'fail-me', approved: true, approvedCommand: 'fail-me', runner});
+    assert.equal(fail.status, 'verified_fail');
+    assert.equal(fail.evidenceChannel, 'verified_local_process');
+    assert.equal(fail.passed, false);
+    assert.equal(fail.exitCode, 2);
+    assert.equal(fail.environment.sandbox, 'none');
+    const timeout = runSandboxedTests({root: process.cwd(), command: 'hang', approved: true, approvedCommand: 'hang', runner});
+    assert.equal(timeout.status, 'verified_fail');
+    assert.equal(timeout.timedOut, true);
+    assert.equal(timeout.passed, false);
+    assert.equal(timeout.environment.network, 'not_isolated');
+    assert.match(timeout.reason, /not a sandbox/i);
   });
 
   it('runs passing and failing fixture repos via mock runner with SHA-256 hash and isolation flags', () => {

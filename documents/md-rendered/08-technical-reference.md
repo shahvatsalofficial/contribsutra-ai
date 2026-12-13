@@ -32,7 +32,7 @@ Binaries: `contribsutra` and `contribsutra-ai` (identical).
 | `intel brief` | `--root DIR` `--previous REPORT` | `--watch` `--interval S` `--max-runs N` | `contribsutra.intel` |
 | `intel sbom` | `--root DIR` `--out FILE` | | CycloneDX 1.5 JSON |
 | `intel bundle-info` | none | `--bundle FILE` `--public-key FILE` | JSON on stdout |
-| `intel update` | `--from FILE or https URL` `--out FILE` | `--public-key FILE` | sealed bundle (the only network call) |
+| `intel update` | `--from FILE or https URL` `--out FILE` | `--public-key FILE` | sealed bundle (opt-in network; `github-fetch` is the other) |
 | `intel build` / `sign-bundle` / `disclose` | see `intel --help` | | bundle, signed bundle, private report draft |
 | `github-fetch` / `claims` / `maintainer` / `run-tests` / `diff-evidence` / `recipe` / `codemap` / `journey` / `ai-policy` / `licence` / `benchmark` / `monorepo` / `mcp` / `bridge` | see `contribsutra <cmd> --help` | opt-in network/sandbox only where noted | JSON / SARIF / Markdown (see `docs/UNIQUE_FEATURES.md`) |
 | `serve` | `--report FILE` | `--port N` | local HTTP endpoint |

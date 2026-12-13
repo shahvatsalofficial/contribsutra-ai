@@ -44,7 +44,7 @@ The audit and the proof are produced by the same repository they assess. That is
 | Testimonials and logos | None exist; none are invented |
 | Acceptance rate of contributions made with the tool | Not measured |
 | Native activation in Claude Code, Cursor, Codex, Gemini CLI, Copilot | Not yet verified; copying files is verified |
-| Live GitHub behavior | The tool does not call GitHub. The only network path is `intel update` for an intel bundle |
+| Live GitHub behavior | Off by default. `github-fetch` is opt-in, read-only, and needs a token you pass. `intel update` is the other opt-in network path |
 | Results on macOS and Linux from this recording | See CI |
 
 ## Known limitations

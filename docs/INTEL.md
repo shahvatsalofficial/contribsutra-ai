@@ -12,7 +12,7 @@ contribsutra intel history --root ./repo --max-commits 500           # keys in g
 contribsutra intel brief --root ./repo --previous ./reports/intel/intel.json   # what is new since last time
 contribsutra intel sbom --root ./repo --out sbom.cdx.json            # CycloneDX 1.5
 contribsutra intel bundle-info                                       # date, sources, seal, signature
-contribsutra intel update --from https://example.org/bundle.json --out bundle.json   # the only network command
+contribsutra intel update --from https://example.org/bundle.json --out bundle.json   # opt-in network; github-fetch is the other
 contribsutra intel disclose --report intel.json --finding <fingerprint> --out draft.md
 ```
 
@@ -45,7 +45,7 @@ Advisory, known-exploited and lifecycle data come from a dated, sealed bundle (`
 - The bundle shipped with the package has coverage `seed`: 23 hand-curated advisories and 65 lifecycle rows. It is not exhaustive and was not verified against OSV. A clean result from a seed bundle is never shown as "safe".
 - `intel build` merges OSV, CISA KEV and endoflife.date files you downloaded yourself. `intel sign-bundle` signs the result with your key. There is no hosted, signed feed run by this project yet.
 - EPSS scores are not in the seed bundle.
-- `intel update` accepts a local file or an https URL (loopback http is allowed for tests). It refuses redirects, credentials in the URL and bodies over 32 MiB, and it checks the seal before saving. It is the only network call in the product, and it only runs when you run it.
+- `intel update` accepts a local file or an https URL (loopback http is allowed for tests). It refuses redirects, credentials in the URL and bodies over 32 MiB, and it checks the seal before saving. It runs only when you run it. The other opt-in network command is read-only `github-fetch`. Offline stays the default.
 
 ## Reports
 

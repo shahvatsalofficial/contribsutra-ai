@@ -324,11 +324,37 @@ export function generateBenchmarkDataset(seed = 42, repos = 50, issuesPerRepo = 
   return dataset;
 }
 
+const OUTCOMES = new Set(['merged_fast', 'merged_slow', 'abandoned', 'rejected']);
+
+export function loadRankingCorpus(filePath) {
+  if (typeof filePath !== 'string' || !filePath.trim() || filePath.length > MAX_PATH_LEN) {
+    throw new Error('corpus path must be a non-empty string');
+  }
+  if (!existsSync(filePath) || !statSync(filePath).isFile()) throw new Error('corpus file not found');
+  if (statSync(filePath).size > 2 * 1024 * 1024) throw new Error('corpus file is over 2 MiB');
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(filePath, 'utf8'));
+  } catch {
+    throw new Error('corpus file is not valid JSON');
+  }
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.issues) || parsed.issues.length < 1) {
+    throw new Error('corpus must be an object with a non-empty issues array');
+  }
+  for (const item of parsed.issues) {
+    if (!item || typeof item.repo !== 'string' || typeof item.title !== 'string' || !OUTCOMES.has(item.outcome)) {
+      throw new Error('each corpus issue needs a repo, a title, and an outcome of merged_fast, merged_slow, abandoned, or rejected');
+    }
+  }
+  return parsed;
+}
+
 export function runRankingBenchmark({
   dataset,
   weights = DEFAULT_WEIGHTS,
   minPrecisionAt5 = 0.75,
-  maxFalseDeclineRate = 0.10
+  maxFalseDeclineRate = 0.10,
+  limitsNote
 } = {}) {
   if (!Array.isArray(dataset) || dataset.length === 0) {
     throw new Error('dataset must be a non-empty array of labelled issues');
@@ -382,6 +408,6 @@ export function runRankingBenchmark({
     falseDeclineRate,
     thresholds: {minPrecisionAt5, maxFalseDeclineRate},
     passed,
-    limits: 'Synthetic offline corpus only; real-world acceptance and maintainer response still vary by project culture, timing, and patch quality.'
+    limits: limitsNote || 'Synthetic offline corpus only; real-world acceptance and maintainer response still vary by project culture, timing, and patch quality.'
   };
 }

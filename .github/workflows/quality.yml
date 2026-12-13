@@ -75,6 +75,10 @@ jobs:
         run: node packages/cli/index.mjs intel sbom --root . --out "$RUNNER_TEMP/intel/sbom.cdx.json"
       - name: Verify issue-ranking benchmark precision gate
         run: node packages/cli/index.mjs benchmark --fail-on-threshold --quiet
+      - name: Verify the recorded public-issue ranking corpus does not regress
+        run: node packages/cli/index.mjs benchmark --corpus packages/unique/data/ranking-corpus.json --fail-on-threshold --quiet
+      - name: Speak MCP to the real CLI
+        run: node scripts/mcp-protocol-check.mjs
       - name: Upload the intel reports and SBOM
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

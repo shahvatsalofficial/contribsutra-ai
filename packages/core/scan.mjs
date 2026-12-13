@@ -56,7 +56,7 @@ function detectLicense(text) {
 async function manifest(root, name) { return within(root, name, 256 * 1024, {truncate: true}); }
 
 function gitLine(root, args) {
-  const result = spawnSync('git', ['-C', root, ...args], {encoding: 'utf8', timeout: 5000, windowsHide: true});
+  const result = spawnSync('git', ['-C', root, ...args], {encoding: 'utf8', timeout: 20000, windowsHide: true});
   if (result.error || result.status !== 0) return null;
   return result.stdout.trim();
 }
@@ -79,7 +79,7 @@ function gitFacts(root) {
     return found ? {present: true, scanRootIsToplevel: false, revision: null, branch: null, dirty: null, remote: null} : {present: false};
   }
   const remote = gitLine(root, ['remote', 'get-url', 'origin']);
-  const porcelain = spawnSync('git', ['-C', root, 'status', '--porcelain'], {encoding: 'utf8', timeout: 5000, windowsHide: true});
+  const porcelain = spawnSync('git', ['-C', root, 'status', '--porcelain'], {encoding: 'utf8', timeout: 20000, windowsHide: true});
   return {
     present: true,
     scanRootIsToplevel: true,

@@ -1,6 +1,6 @@
 # Quick start
 
-> Five minutes from nothing to a sealed audit report. You need Node.js 22 or newer. No account, API key or network access is required after install. Only `intel update` uses the network, and only when you run it.
+> Five minutes from nothing to a sealed audit report. You need Node.js 22 or newer. No account, API key or network access is required after install. Network stays off unless you run `intel update` or read-only `github-fetch`.
 
 {{flow:quickstart}}
 
@@ -10,7 +10,7 @@
 npx contribsutra-ai --version
 ```
 
-It prints the version (`0.4.0`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies.
+It prints the version (`0.4.1`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies.
 
 ## 2. See the proof first
 

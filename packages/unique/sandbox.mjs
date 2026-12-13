@@ -79,6 +79,40 @@ function defaultRunner(bin, args, options) {
   });
 }
 
+function runLocalProcess({exec, root, command, timeoutMs}) {
+  const shell = process.platform === 'win32' ? (process.env.ComSpec || 'cmd.exe') : 'sh';
+  const args = process.platform === 'win32' ? ['/d', '/s', '/c', command] : ['-c', command];
+  const gitCheck = exec('git', ['rev-parse', 'HEAD'], {cwd: root, timeout: 5000});
+  const commit = gitCheck && !gitCheck.error && gitCheck.status === 0 ? (gitCheck.stdout || '').trim() : null;
+  const runResult = exec(shell, args, {cwd: root, timeout: timeoutMs, windowsHide: true});
+  const timedOut = Boolean(runResult?.error && (runResult.error.code === 'ETIMEDOUT' || runResult.signal === 'SIGTERM'));
+  const exitCode = typeof runResult?.status === 'number' ? runResult.status : 1;
+  const out = capOutput(runResult?.stdout);
+  const err = capOutput(runResult?.stderr);
+  const outputSha256 = createHash('sha256').update(`${out.text}\n---STDERR---\n${err.text}`).digest('hex');
+  const passed = exitCode === 0 && !timedOut && !runResult?.error;
+  return {
+    status: passed ? 'verified_pass' : 'verified_fail',
+    evidenceChannel: 'verified_local_process',
+    reason: 'Docker was not available. The approved command ran on this machine. The network was not blocked. This is not a sandbox result.',
+    passed,
+    exitCode,
+    timedOut,
+    command,
+    commit,
+    outputSha256,
+    stdout: out.text,
+    stderr: err.text,
+    truncated: out.truncated || err.truncated,
+    environment: {
+      sandbox: 'none',
+      network: 'not_isolated',
+      readOnly: false,
+      runner: 'local-process'
+    }
+  };
+}
+
 function capOutput(text) {
   const str = typeof text === 'string' ? text : '';
   if (str.length <= MAX_OUTPUT_CHARS) {
@@ -147,13 +181,7 @@ export function runSandboxedTests({
 
   const dockerCheck = exec('docker', ['--version'], {timeout: 5000});
   if (!dockerCheck || dockerCheck.error || dockerCheck.status !== 0) {
-    return {
-      status: 'not_run',
-      evidenceChannel: 'not_run',
-      reason: 'No Docker sandbox available; tests were not run',
-      command,
-      passed: null
-    };
+    return runLocalProcess({exec, root, command, timeoutMs});
   }
 
   const dockerVersion = (dockerCheck.stdout || '').trim();
