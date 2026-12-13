@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Roadmap page:** phases 1, 1.5, and 1.8 name the versions they shipped in (0.2.0, 0.3.0, 0.4.0). Those cells no longer follow the current package version. Phase 1.9 records the 0.5.0 docs and report work.
+
 ## 0.5.0 — 2026-12-13
 - **One FAQ source:** `docs/faq.json` holds 35 answers. `npm run docs:build` copies them into the README, the FAQ page, and `llms.txt`. A test fails if a copy drifts or a planned answer pretends to be shipped.
 - **README:** shorter page, three paths (contributor, maintainer, agent user), light and dark lockup, and a terminal image taken from `docs/proof/cli-version.txt`. The lockup bytes match the Drive brand kit.

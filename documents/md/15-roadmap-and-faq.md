@@ -7,9 +7,10 @@
 | Phase | Scope | State |
 |---|---|---|
 | 0 | Truthful baseline: inspect, test, fix regressions | Done |
-| 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in {{VERSION}} |
-| 1.5 | Intel: lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief | Done in {{VERSION}} (seed bundle, no hosted feed) |
-| 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in {{VERSION}} |
+| 1 | Robust no-key core: scan with line sources, doctor with requirement comparison, adversarial issue handling, audit pack | Done in 0.2.0 |
+| 1.5 | Intel: lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief | Done in 0.3.0 (seed bundle, no hosted feed) |
+| 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in 0.4.0 |
+| 1.9 | One FAQ source, phone-first docs, audit report gauge, compare, SARIF, JUnit, and findings CycloneDX | Done in 0.5.0 |
 | 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
 | 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
