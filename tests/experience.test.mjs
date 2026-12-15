@@ -12,7 +12,7 @@ import {scanRepository} from '../packages/core/scan.mjs';
 import {main} from '../packages/cli/index.mjs';
 import {explainRule, explainText, ruleIds} from '../packages/experience/catalogue.mjs';
 import {completionScript} from '../packages/experience/completions.mjs';
-import {configDirectory, assertOutsideRepo, presetConfig, validateConfig, activeIgnores, writeConfig, readConfig, privacyText, purgeConfig, buildBugReport, shareSafe} from '../packages/experience/config.mjs';
+import {configDirectory, assertOutsideRepo, presetConfig, validateConfig, activeIgnores, loadIgnoreIds, writeConfig, readConfig, privacyText, purgeConfig, buildBugReport, shareSafe} from '../packages/experience/config.mjs';
 import {phrase, direction, reportShell} from '../packages/experience/messages.mjs';
 import {registryVersion} from '../packages/experience/online.mjs';
 import {recordedNow, lineEndingHashes, reproHash} from '../packages/experience/repro.mjs';
@@ -39,6 +39,10 @@ test('summary uses words, plain text, and a fix hint', () => {
   assert.match(humanSummary({verdict: 'ASSURANCE_FAILED'}, {plain: true}), /Assurance failed/);
   assert.match(humanSummary({verdict: 'READY_FOR_HUMAN_REVIEW'}, {plain: true}), /Ready for a human review/);
   assert.match(humanSummary({findings: [{id: 'SCAN_PARTIAL'}]}, {plain: true}), /Partial result/);
+  const hidden = humanSummary({findings: [{id: 'MISSING_README', path: 'README.md'}, {id: 'MISSING_LICENSE'}]}, {plain: true, ignoreIds: ['MISSING_README']});
+  assert.doesNotMatch(hidden, /MISSING_README/);
+  assert.match(hidden, /MISSING_LICENSE/);
+  assert.match(hidden, /sealed report/);
   assert.match(formatCliError('Missing --root'), /Add the missing flag/);
   assert.match(formatCliError('Unknown option --nope'), /Remove that flag/);
   assert.match(formatCliError('Target repository not found: demo'), /Check the path/);
@@ -93,6 +97,8 @@ test('config stays outside the repo and validates a team preset', async () => {
   assert.equal(loaded.profile, 'team');
   assert.equal(activeIgnores(loaded, Date.parse('2026-01-01T00:00:00Z')).length, 1);
   assert.equal(activeIgnores({...loaded, ignore: [{reason: 'maintainer keeps it elsewhere', expires: '2000-01-01T00:00:00Z'}]}).length, 0);
+  assert.deepEqual(await loadIgnoreIds({CONTRIBSUTRA_CONFIG_DIR: dir}, Date.parse('2026-01-01T00:00:00Z')), ['MISSING_README']);
+  assert.deepEqual(await loadIgnoreIds({CONTRIBSUTRA_CONFIG_DIR: path.join(dir, 'missing-dir')}), []);
   assert.match(file, /config.json/);
   await writeFile(path.join(dir, 'config.json'), '{');
   await assert.rejects(readConfig(dir), /not JSON/);

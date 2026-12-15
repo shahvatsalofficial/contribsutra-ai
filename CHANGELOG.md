@@ -5,7 +5,7 @@
 ## 0.6.0 — 2026-12-15
 - **Human summary:** `scan`, `doctor`, `plan`, and `pr-check` print a short result with a word, up to five finding ids, and the next command. `--json` prints the machine report. `--plain` and `NO_COLOR` remove colour. Colour is never the only signal.
 - **Explain:** `contribsutra explain ID` prints why, how to fix, and how a summary can hide the id. The glossary table is generated from the same list.
-- **Config:** `config init|show|validate` writes outside the inspected repository. A team preset lists required files. Ignore entries need a reason and an expiry. The sealed report still contains ignored ids.
+- **Config:** `config init|show|validate` writes outside the inspected repository. A team preset lists required files. Ignore entries need a reason and an expiry. An unexpired ignore id is left out of the human summary. The sealed report still contains it.
 - **Privacy:** `privacy` lists files the tool can write and states that this process sends no telemetry. `purge` previews, then deletes the config directory only with `--yes`. `share-safe` drops host fields. `bug-report` previews a redacted diagnostic and uploads nothing.
 - **Library:** `import {scanRepository} from 'contribsutra-ai'` plus a hand-written `packages/index.d.ts`. Breaking changes still need a major version.
 - **Repro:** `SOURCE_DATE_EPOCH` and `--as-of` set the audit clock. `repro` hashes kind, time, verdict, and finding ids, and also prints raw and line-ending-normalised hashes. The full seal still includes the host, so it differs across operating systems.

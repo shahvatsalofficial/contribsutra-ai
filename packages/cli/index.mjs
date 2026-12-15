@@ -27,6 +27,7 @@ import {VERSION} from '../core/version.mjs';
 import {experienceCommand, EXPERIENCE_COMMANDS} from '../experience/cli.mjs';
 import {humanSummary, formatCliError, progressLine, colorOff, wizardText} from '../experience/summary.mjs';
 import {recordedNow} from '../experience/repro.mjs';
+import {loadIgnoreIds} from '../experience/config.mjs';
 import {registryVersion} from '../experience/online.mjs';
 
 const SELF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -351,7 +352,7 @@ export async function main(argv = process.argv.slice(2)) {
       out(HELP + '\n'); process.exitCode = 2; return;
   }
   if (opts.sign) report = signReport(report, await readFile(opts.sign, 'utf8'));
-  const plainOpts = {plain: opts.plain, noColor: opts['no-color'], locale: opts.locale || 'en'};
+  const plainOpts = {plain: opts.plain, noColor: opts['no-color'], locale: opts.locale || 'en', ignoreIds: await loadIgnoreIds()};
   if (opts.out) {
     const written = await persist(opts.out, report, !!opts.force);
     if (!opts.quiet) out(humanSummary(report, {...plainOpts, written}));

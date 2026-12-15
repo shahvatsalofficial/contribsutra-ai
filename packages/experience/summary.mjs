@@ -25,11 +25,14 @@ export function verdictWord(report, locale) {
   return report?.kind || 'report';
 }
 
-export function humanSummary(report, {locale = 'en', written = [], ...opts} = {}) {
+export function humanSummary(report, {locale = 'en', written = [], ignoreIds = [], ...opts} = {}) {
+  const hidden = new Set(ignoreIds);
+  const visible = (report?.findings || []).filter(item => !hidden.has(item.id));
   const lines = [paint(verdictWord(report, locale), opts)];
-  for (const finding of (report?.findings || []).slice(0, 5)) {
+  for (const finding of visible.slice(0, 5)) {
     lines.push(`- ${finding.id}${finding.path ? ' ' + finding.path : ''}`);
   }
+  if (hidden.size) lines.push('Ignored ids stay in the sealed report.');
   if (written.length) lines.push(`Wrote ${written[0]}`);
   lines.push(`${phrase(locale, 'next')}: contribsutra explain ID`);
   return lines.join('\n') + '\n';

@@ -59,6 +59,16 @@ export function activeIgnores(config, now = Date.now()) {
   return validateConfig(config).ignore.filter(entry => Date.parse(entry.expires) > now);
 }
 
+export async function loadIgnoreIds(env = process.env, now = Date.now()) {
+  try {
+    const config = await readConfig(configDirectory(env));
+    return activeIgnores(config, now).map(entry => entry.id).filter(id => typeof id === 'string' && /^[A-Za-z0-9_]{1,64}$/.test(id));
+  } catch (error) {
+    if (String(error.message).startsWith('Config not found')) return [];
+    throw error;
+  }
+}
+
 export async function writeConfig(dir, value) {
   validateConfig(value);
   await mkdir(dir, {recursive: true});
