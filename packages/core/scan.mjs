@@ -90,17 +90,56 @@ function gitFacts(root) {
   };
 }
 
-export async function scanRepository(dir) {
+function docLimit(options) {
+  const max = options.maxFiles;
+  if (max == null) return DOCS.length;
+  if (!Number.isInteger(max) || max < 0 || max > DOCS.length) throw new Error('--max-files is out of range');
+  return max;
+}
+function workerCount(options, count) {
+  const requested = options.concurrency == null ? 1 : options.concurrency;
+  if (!Number.isInteger(requested) || requested < 1 || requested > 8) throw new Error('--concurrency must be from 1 to 8');
+  return Math.min(requested, Math.max(1, count));
+}
+async function readDocs(root, docs, options) {
+  const slots = new Array(docs.length);
+  let next = 0;
+  let stopped = false;
+  const started = Date.now();
+  const budget = options.timeBudgetMs;
+  const worker = async () => {
+    while (!stopped) {
+      if (budget != null && Date.now() - started >= budget) { stopped = true; return; }
+      const i = next++;
+      if (i >= docs.length) return;
+      const row = docs[i];
+      let entry = null;
+      for (const rel of row[1]) {
+        entry = await within(root, rel, 256 * 1024, {truncate: true});
+        if (entry) break;
+      }
+      slots[i] = {row, entry};
+    }
+  };
+  await Promise.all(Array.from({length: workerCount(options, docs.length)}, () => worker()));
+  return {slots, stopped};
+}
+
+export async function scanRepository(dir, options = {}) {
   const root = await existingRoot(dir);
   const artifacts = [], findings = [], signals = [], injections = [], documentedCommands = [], runtimeRequirements = [], ecosystems = [];
   let declaredScripts = [], runtime = {}, license = {detected: 'none', method: 'heuristic text match'};
   const texts = new Map();
+  const docs = DOCS.slice(0, docLimit(options));
+  const {slots, stopped} = await readDocs(root, docs, options);
+  if (stopped) findings.push({id: 'SCAN_PARTIAL', status: 'partial', severity: 'review', path: '.', explanation: 'The time budget was reached before every default path was read. This result is partial.'});
 
-  for (const [key, options, why, sev] of DOCS) {
-    let entry = null;
-    for (const rel of options) { entry = await within(root, rel, 256 * 1024, {truncate: true}); if (entry) break; }
+  for (const slot of slots) {
+    if (!slot) continue;
+    const [key, optionsRel, why, sev] = slot.row;
+    const entry = slot.entry;
     if (!entry) {
-      findings.push({id: `MISSING_${key.toUpperCase().replaceAll('-', '_')}`, status: 'missing', severity: sev, path: options[0], explanation: `${why} not located at a supported default path (${options.slice(0, 3).join(', ')}); it may be provided elsewhere`});
+      findings.push({id: `MISSING_${key.toUpperCase().replaceAll('-', '_')}`, status: 'missing', severity: sev, path: optionsRel[0], explanation: `${why} not located at a supported default path (${optionsRel.slice(0, 3).join(', ')}); it may be provided elsewhere`});
       continue;
     }
     artifacts.push({id: key, path: entry.relative, sha256: entry.hash, bytes: entry.size, source: `${entry.relative}:1`, observed: true});

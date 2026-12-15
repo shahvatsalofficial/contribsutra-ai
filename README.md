@@ -151,6 +151,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.
 
 </details>
 
+<details>
+<summary>Why is the terminal no longer raw JSON?</summary>
+
+A scan, doctor, plan, or pr-check prints a short summary with a word for the result, up to five finding ids, and the next command. Pass --json for the machine report. Pass --plain or set NO_COLOR when colour must not appear. The word is always present, so colour is not the only signal.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
 ### Safety and offline
 
 <details>
@@ -260,6 +269,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-an
 Verified means this tool observed it. Inferred means a heuristic. Not run and unknown mean nobody should treat it as done. A person's claim stays user-reported.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/06-evidence-model-and-rules.html
+
+</details>
+
+<details>
+<summary>How do I look up a finding id?</summary>
+
+Run contribsutra explain ID. The same text is on the glossary page. An ignore entry in the config file can hide an id from the human summary after a reason and an expiry. The sealed report still lists it.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/09-glossary.html
 
 </details>
 
@@ -385,6 +403,24 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and
 No. Gold is not earned. The Best Practices badge is in progress. This project does not show a gold badge or a Scorecard score of 10.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/13-legal-and-governance.html
+
+</details>
+
+<details>
+<summary>Has this tool been run on 20 well-known repositories?</summary>
+
+No. The published sample is this repository's own demo fixture, including what the audit got wrong on that fixture. Twenty external repositories were not scanned. There is no third-party security review.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-and-evidence.html
+
+</details>
+
+<details>
+<summary>Can I run it from a USB stick with no Node installed?</summary>
+
+Not built. The repository has a distroless Dockerfile recipe, a man page, and an air-gap checksum script. Signed single-file binaries for Windows, macOS, and Linux are not published, and a clean machine without Node was not tested.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/14-operations-and-release.html
 
 </details>
 

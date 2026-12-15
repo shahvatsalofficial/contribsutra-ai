@@ -2,6 +2,7 @@
 name: contribsutra-patch-reviewer
 description: Review a user-provided diff for scope, source evidence, policy and maintainability.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

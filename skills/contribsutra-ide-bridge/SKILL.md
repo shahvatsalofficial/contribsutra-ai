@@ -2,6 +2,7 @@
 name: contribsutra-ide-bridge
 description: Manage portable Agent Skills, project-local installation and verified host-specific differences.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

@@ -2,6 +2,7 @@
 name: contribsutra-good-first-issue
 description: Rank explicit issue snapshots for first-time suitability with maintainer-invitation warnings.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
 ---

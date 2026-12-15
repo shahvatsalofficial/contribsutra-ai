@@ -2,6 +2,7 @@
 name: contribsutra-test-first-coach
 description: Teach small acceptance tests before patches; require real execution evidence for pass status.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
 ---

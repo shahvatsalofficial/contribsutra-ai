@@ -286,6 +286,38 @@
       "question": "Where do FAQ answers come from?",
       "answer": "One file, docs/faq.json. npm run docs:build copies them into the README, the FAQ page, and llms.txt. Do not hand-edit those copies.",
       "learnMore": "faq.html"
+    },
+    {
+      "id": "human-summary",
+      "category": "Start here",
+      "status": "shipped",
+      "question": "Why is the terminal no longer raw JSON?",
+      "answer": "A scan, doctor, plan, or pr-check prints a short summary with a word for the result, up to five finding ids, and the next command. Pass --json for the machine report. Pass --plain or set NO_COLOR when colour must not appear. The word is always present, so colour is not the only signal.",
+      "learnMore": "02-quick-start.html"
+    },
+    {
+      "id": "explain-id",
+      "category": "Reports and evidence",
+      "status": "shipped",
+      "question": "How do I look up a finding id?",
+      "answer": "Run contribsutra explain ID. The same text is on the glossary page. An ignore entry in the config file can hide an id from the human summary after a reason and an expiry. The sealed report still lists it.",
+      "learnMore": "09-glossary.html"
+    },
+    {
+      "id": "proof-gallery",
+      "category": "Roadmap",
+      "status": "limit",
+      "question": "Has this tool been run on 20 well-known repositories?",
+      "answer": "No. The published sample is this repository's own demo fixture, including what the audit got wrong on that fixture. Twenty external repositories were not scanned. There is no third-party security review.",
+      "learnMore": "12-assurance-and-evidence.html"
+    },
+    {
+      "id": "single-file-binary",
+      "category": "Roadmap",
+      "status": "planned",
+      "question": "Can I run it from a USB stick with no Node installed?",
+      "answer": "Not built. The repository has a distroless Dockerfile recipe, a man page, and an air-gap checksum script. Signed single-file binaries for Windows, macOS, and Linux are not published, and a clean machine without Node was not tested.",
+      "learnMore": "14-operations-and-release.html"
     }
   ]
 }

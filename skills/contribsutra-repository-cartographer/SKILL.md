@@ -2,6 +2,7 @@
 name: contribsutra-repository-cartographer
 description: Discover purpose, layout, entrypoints, owner instructions and supported development conventions.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

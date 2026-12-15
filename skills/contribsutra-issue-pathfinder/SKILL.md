@@ -2,6 +2,7 @@
 name: contribsutra-issue-pathfinder
 description: Import explicit issue snapshots, rank approachable issues with labels, and highlight unknown maintainer intent.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

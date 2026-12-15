@@ -2,6 +2,7 @@
 name: contribsutra-learning-coach
 description: Teach concepts incrementally and preserve contributor autonomy; avoid blindly generating code.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

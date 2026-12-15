@@ -2,6 +2,7 @@
 name: contribsutra-release-auditor
 description: Independently audit starter capabilities, CI, security and honest maturity claims.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

@@ -10,10 +10,10 @@ import {loadFaq, renderReadme, renderLlms, spliceMarked, renderFaqJsonLd, FAQ_ST
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('one FAQ file has 35 reviewed answers and feeds every copy', async () => {
+test('one FAQ file has 39 reviewed answers and feeds every copy', async () => {
   const faq = loadFaq(root);
-  assert.equal(faq.items.length, 35);
-  assert.equal(new Set(faq.items.map(item => item.id)).size, 35);
+  assert.equal(faq.items.length, 39);
+  assert.equal(new Set(faq.items.map(item => item.id)).size, 39);
   const readme = await readFile(path.join(root, 'README.md'), 'utf8');
   const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
   assert.equal(spliceMarked(readme, renderReadme(faq)), readme);
@@ -31,7 +31,7 @@ test('one FAQ file has 35 reviewed answers and feeds every copy', async () => {
   assert.match(await readFile(path.join(root, 'assets/readme-terminal.svg'), 'utf8'), new RegExp(versionLine.replace(/\./g, '\\.')));
   const ld = JSON.parse(renderFaqJsonLd(faq).replace(/\\u003c/g, '<'));
   assert.equal(ld['@type'], 'FAQPage');
-  assert.equal(ld.mainEntity.length, 35);
+  assert.equal(ld.mainEntity.length, 39);
   assert.ok(readme.includes(FAQ_START) && readme.includes(FAQ_END));
 });
 

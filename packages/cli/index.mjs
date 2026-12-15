@@ -24,22 +24,41 @@ import {intelCommand, INTEL_OPTIONS, INTEL_BOOLEAN, INTEL_HELP} from '../intel/c
 import {runIntel} from '../intel/index.mjs';
 import {uniqueCommand, UNIQUE_OPTIONS, UNIQUE_BOOLEAN, UNIQUE_HELP} from '../unique/cli.mjs';
 import {VERSION} from '../core/version.mjs';
+import {experienceCommand, EXPERIENCE_COMMANDS} from '../experience/cli.mjs';
+import {humanSummary, formatCliError, progressLine, colorOff, wizardText} from '../experience/summary.mjs';
+import {recordedNow} from '../experience/repro.mjs';
+import {registryVersion} from '../experience/online.mjs';
 
 const SELF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const UNIQUE_CMDS = new Set([
   'github-fetch', 'claims', 'maintainer', 'run-tests', 'diff-evidence', 'recipe',
   'codemap', 'journey', 'ai-policy', 'licence', 'benchmark', 'monorepo', 'mcp', 'bridge'
 ]);
-const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall', ...INTEL_BOOLEAN, ...UNIQUE_BOOLEAN]);
+const BOOLEAN = new Set(['json', 'quiet', 'force', 'help', 'version', 'list', 'verify', 'update', 'uninstall', 'plain', 'no-color', 'online', 'yes', 'check', ...INTEL_BOOLEAN, ...UNIQUE_BOOLEAN]);
+const HUMAN = ['plain', 'no-color', 'locale'];
 const ALLOWED = {
-  doctor: ['root', 'json', 'quiet', 'sign', 'help', 'version'],
-  scan: ['root', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
-  issues: ['issues', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
-  plan: ['root', 'issues', 'issue', 'mode', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
-  'pr-check': ['root', 'issue', 'evidence', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version'],
-  verify: ['report', 'root', 'public-key', 'json', 'quiet', 'help', 'version'],
-  render: ['report', 'format', 'out', 'force', 'quiet', 'help', 'version'],
-  audit: ['out', 'root', 'issues', 'compare', 'json', 'quiet', 'force', 'help', 'version'],
+  doctor: ['root', 'json', 'quiet', 'sign', 'help', 'version', ...HUMAN],
+  scan: ['root', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', 'concurrency', 'max-files', 'time-budget', ...HUMAN],
+  issues: ['issues', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', ...HUMAN],
+  plan: ['root', 'issues', 'issue', 'mode', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', ...HUMAN],
+  'pr-check': ['root', 'issue', 'evidence', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', ...HUMAN],
+  verify: ['report', 'root', 'public-key', 'json', 'quiet', 'help', 'version', ...HUMAN],
+  render: ['report', 'format', 'out', 'force', 'quiet', 'help', 'version', ...HUMAN],
+  audit: ['out', 'root', 'issues', 'compare', 'as-of', 'json', 'quiet', 'force', 'help', 'version', ...HUMAN],
+  version: ['version', 'help', 'json', 'quiet', 'check', 'online', 'plain', 'no-color'],
+  explain: [...HUMAN, 'json', 'quiet', 'help', 'version'],
+  next: [...HUMAN, 'json', 'quiet', 'help', 'version'],
+  status: [...HUMAN, 'json', 'quiet', 'help', 'version'],
+  config: ['root', 'preset', ...HUMAN, 'json', 'quiet', 'help', 'version'],
+  privacy: [...HUMAN, 'json', 'quiet', 'help', 'version'],
+  purge: ['yes', ...HUMAN, 'json', 'quiet', 'help', 'version'],
+  'bug-report': ['command', 'error', 'exit', 'canary', 'yes', 'out', 'force', ...HUMAN, 'json', 'quiet', 'help', 'version'],
+  'share-safe': ['report', 'canary', ...HUMAN, 'json', 'quiet', 'help', 'version'],
+  'verify-install': ['online', ...HUMAN, 'json', 'quiet', 'help', 'version'],
+  docs: [...HUMAN, 'json', 'quiet', 'help', 'version'],
+  completions: [...HUMAN, 'json', 'quiet', 'help', 'version'],
+  repro: ['report', 'text', 'as-of', ...HUMAN, 'json', 'quiet', 'help', 'version'],
+  skills: [...HUMAN, 'json', 'quiet', 'help', 'version'],
   'install-skills': ['ide', 'project', 'list', 'verify', 'update', 'uninstall', 'json', 'quiet', 'help', 'version'],
   serve: ['report', 'port', 'json', 'quiet', 'help', 'version'],
   intel: INTEL_OPTIONS,
@@ -123,7 +142,10 @@ Commands
   github-fetch | claims | maintainer | run-tests | diff-evidence | recipe | codemap | journey | ai-policy | licence | benchmark | monorepo | mcp | bridge
                                               contributor & maintainer toolkit (run: contribsutra <cmd> --help)
   demo                                        regenerate examples/reports from the bundled fixture
-  version
+  explain ID                                  why a finding id exists, how to fix it, how a summary can hide it
+  next | status | config init|show|validate | privacy | purge | bug-report | share-safe --report FILE
+  verify-install [--online] | docs | completions bash|zsh|fish|powershell | repro --report FILE | skills
+  version [--check] [--online]                --check asks the registry only with --online
 
 Flags: --json (print JSON even with --out) · --quiet · --force (overwrite outputs) · --sign KEY (Ed25519 PEM, optional) · -h/--help · -v/--version
 --out writes FILE.json + FILE.md + FILE.html. Output must be outside the inspected repository.
@@ -152,10 +174,19 @@ export async function main(argv = process.argv.slice(2)) {
   if (cmd) rejectUnknown(cmd, opts);
   const out = s => process.stdout.write(s);
   if (!cmd && opts.version || cmd === 'version') {
-    const noColor = typeof process.env.NO_COLOR === 'string' && process.env.NO_COLOR.length > 0;
+    const noColor = colorOff({plain: opts.plain, noColor: opts['no-color']});
+    if (opts.check && !opts.online) return out(`${VERSION}\nNetwork update check was not run.\n`);
+    if (opts.check && opts.online) {
+      const latest = await registryVersion();
+      return out(`Installed ${VERSION}. Registry latest ${latest}.\n`);
+    }
     return out(versionText({tty: Boolean(process.stdout.isTTY), noColor, version: VERSION}));
   }
-  if (!cmd || cmd === 'help') { out(HELP + '\n'); return; }
+  if (!cmd || cmd === 'help') {
+    if (!cmd && process.stdout.isTTY) out(wizardText(VERSION));
+    else out(HELP + '\n');
+    return;
+  }
   if (opts.help) { out((COMMAND_HELP[cmd] || HELP) + '\n'); return; }
   let report;
 
@@ -167,7 +198,13 @@ export async function main(argv = process.argv.slice(2)) {
     case 'scan': {
       const root = await existingRoot(needed(opts, 'root'));
       if (opts.out) enforceOutputOutside(root, opts.out);
-      report = await scanRepository(root); break;
+      const note = progressLine('Reading default paths', {tty: Boolean(process.stderr.isTTY), plain: opts.plain, noColor: opts['no-color']});
+      if (note) process.stderr.write(note);
+      report = await scanRepository(root, {
+        concurrency: opts.concurrency ? num(opts.concurrency, 'concurrency') : 1,
+        maxFiles: opts['max-files'] ? num(opts['max-files'], 'max-files') : undefined,
+        timeBudgetMs: opts['time-budget'] ? num(opts['time-budget'], 'time-budget') : undefined
+      }); break;
     }
     case 'issues': {
       const snap = await loadIssueSnapshot(needed(opts, 'issues'));
@@ -218,7 +255,7 @@ export async function main(argv = process.argv.slice(2)) {
       const dir = path.resolve(needed(opts, 'out'));
       const root = opts.root ? await existingRoot(opts.root) : undefined;
       if (root) enforceOutputOutside(root, dir);
-      const {summary, artifacts} = await runAudit({root, issuesFile: opts.issues});
+      const {summary, artifacts} = await runAudit({root, issuesFile: opts.issues, now: recordedNow(opts['as-of'])});
       await mkdir(dir, {recursive: true});
       const sums = [];
       const put = async (name, text) => { await writeFile(path.join(dir, name), text); sums.push(`${sha256(Buffer.from(text))}  ${name}`); };
@@ -280,6 +317,23 @@ export async function main(argv = process.argv.slice(2)) {
       if (code) process.exitCode = code;
       return;
     }
+    case 'explain':
+    case 'next':
+    case 'status':
+    case 'config':
+    case 'privacy':
+    case 'purge':
+    case 'bug-report':
+    case 'share-safe':
+    case 'verify-install':
+    case 'docs':
+    case 'completions':
+    case 'repro':
+    case 'skills': {
+      if (!EXPERIENCE_COMMANDS.includes(cmd)) break;
+      await experienceCommand(cmd, opts, pos, {out, root: SELF});
+      return;
+    }
     case 'demo': {
       const root = path.join(SELF, 'fixtures/demo-repo');
       const dest = path.join(SELF, 'examples/reports');
@@ -297,15 +351,17 @@ export async function main(argv = process.argv.slice(2)) {
       out(HELP + '\n'); process.exitCode = 2; return;
   }
   if (opts.sign) report = signReport(report, await readFile(opts.sign, 'utf8'));
+  const plainOpts = {plain: opts.plain, noColor: opts['no-color'], locale: opts.locale || 'en'};
   if (opts.out) {
     const written = await persist(opts.out, report, !!opts.force);
-    if (!opts.quiet) out(`Report written: ${written[0]} (+ .md, .html)\n`);
+    if (!opts.quiet) out(humanSummary(report, {...plainOpts, written}));
     if (opts.json) out(JSON.stringify(report, null, 2) + '\n');
-  } else out(JSON.stringify(report, null, 2) + '\n');
+  } else if (opts.json) out(JSON.stringify(report, null, 2) + '\n');
+  else out(humanSummary(report, plainOpts));
 }
 
 // argv[1] can be a symlink created by npm (node_modules/.bin/contribsutra); compare real paths.
 function isMain() {
   try { return !!process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; }
 }
-if (isMain()) main().catch(e => { process.stderr.write('ContribSutra: ' + e.message + '\n'); process.exitCode = 2; });
+if (isMain()) main().catch(e => { process.stderr.write(formatCliError(e.message)); process.exitCode = 2; });

@@ -1,6 +1,6 @@
 # Quick start
 
-> Five minutes from nothing to a sealed audit report. You need Node.js 22 or newer. No account, API key or network access is required after install. Network stays off unless you run `intel update` or read-only `github-fetch`.
+> Five minutes from nothing to a sealed audit report. You need Node.js 22 or newer. No account or API key is required. Network stays off unless you run `intel update`, read-only `github-fetch`, or pass `--online` to `version --check` or `verify-install`.
 
 {{flow:quickstart}}
 
@@ -10,7 +10,7 @@
 npx contribsutra-ai --version
 ```
 
-It prints the version (`0.5.0`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies.
+It prints the version (`0.6.0`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies. `contribsutra scan --root DIR` prints a short summary. Add `--json` for the machine report and `--plain` when you do not want colour.
 
 ## 2. See the proof first
 

@@ -22,4 +22,4 @@ jobs:
       - name: Install the test dependency
         run: npm ci
       - name: FAQ source and report v2
-        run: node --test tests/faq.test.mjs tests/report-v2.test.mjs
+        run: node --test tests/faq.test.mjs tests/report-v2.test.mjs tests/experience.test.mjs
