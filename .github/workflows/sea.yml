@@ -24,6 +24,8 @@ jobs:
           node-version: '24'
       - name: Install build tools
         run: npm ci
+      - name: Install the executable bundler without adding a dependency
+        run: npm install --no-save esbuild postject
       - name: Build the single-file binary
         run: node scripts/sea.mjs --out sea-out
       - name: Attest the binary

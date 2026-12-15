@@ -15,7 +15,7 @@
 - **Gallery:** `docs/proof-gallery.json` is one shallow-clone scan of 20 public repositories. Source is not vendored. Issues, plans, and audits were not run on them.
 - **Scale:** 10000 one-byte files took 113631 ms on the Windows machine used for this change. The checked gate is 1000 files in under 45 seconds and under 200 MB of heap. A 3 second result is not claimed.
 - **Repro:** `docs/repro-golden.txt` is the demo-fixture repro hash. Ubuntu CI compares it. macOS was not run. The full seal still includes the host.
-- **Report shell:** English and Spanish shells, plus an Arabic `dir`. axe reported no violations on one sample report. Color contrast was not fully checked. A screen reader was not used. Finding sentences stay English.
+- **Report shell:** English and Spanish shells, plus an Arabic `dir`. axe reported no violations on one sample report on the maintainer machine. Color contrast was not fully checked. CI skips that test because `fast-check` stays the only devDependency. A screen reader was not used. Finding sentences stay English.
 - **Windows executable:** `node scripts/sea.mjs --out DIR` builds an executable that printed `0.6.0` and scanned the demo fixture. A `payload` folder must sit beside it. It is not Authenticode signed. Linux is the manual `sea.yml` workflow. A machine with Node uninstalled was not tested.
 - **Not in this release:** OpenSSF gold, a Scorecard score of 10, a third-party security review, a paid bug bounty, an Authenticode signature, a USB test on a machine with no Node, a screen reader pass, a measured 3 second scan of 10000 files, and full chapter translations. macOS stays a manual workflow. The recorded proof file is still the 0.4.1 run.
 
