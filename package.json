@@ -88,6 +88,10 @@
     "provenance": true
   },
   "devDependencies": {
-    "fast-check": "4.11.0"
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "fast-check": "4.11.0",
+    "jsdom": "^31.3.0",
+    "postject": "^1.0.0-alpha.6"
   }
 }

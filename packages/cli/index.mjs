@@ -363,6 +363,10 @@ export async function main(argv = process.argv.slice(2)) {
 
 // argv[1] can be a symlink created by npm (node_modules/.bin/contribsutra); compare real paths.
 function isMain() {
-  try { return !!process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; }
+  try {
+    const exe = process.execPath.replaceAll('\\', '/').toLowerCase();
+    if (exe.endsWith('/contribsutra.exe') || exe.endsWith('/contribsutra')) return true;
+    return !!process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch { return false; }
 }
 if (isMain()) main().catch(e => { process.stderr.write(formatCliError(e.message)); process.exitCode = 2; });

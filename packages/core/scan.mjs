@@ -61,7 +61,8 @@ function gitLine(root, args) {
   return result.stdout.trim();
 }
 function hasGitMarker(dir) {
-  return existsSync(path.join(dir, '.git'));
+  try { return existsSync(path.join(dir, '.git')); }
+  catch { return false; }
 }
 // Local metadata only. A subdirectory scan does not pretend to be the repository root.
 // Parent detection does not run git, so two scans of the same folder stay identical.
@@ -123,6 +124,31 @@ async function readDocs(root, docs, options) {
   };
   await Promise.all(Array.from({length: workerCount(options, docs.length)}, () => worker()));
   return {slots, stopped};
+}
+
+export async function readPathBudget(root, relativePaths, options = {}) {
+  const base = await existingRoot(root);
+  if (!Array.isArray(relativePaths)) throw new Error('--max-files input must be a list');
+  const max = options.maxFiles == null ? relativePaths.length : options.maxFiles;
+  if (!Number.isInteger(max) || max < 0 || max > relativePaths.length) throw new Error('--max-files is out of range');
+  const list = relativePaths.slice(0, max);
+  const started = Date.now();
+  const budget = options.timeBudgetMs;
+  let next = 0;
+  let read = 0;
+  let stopped = false;
+  const worker = async () => {
+    while (!stopped) {
+      if (budget != null && Date.now() - started >= budget) { stopped = true; return; }
+      const i = next++;
+      if (i >= list.length) return;
+      const entry = await within(base, list[i], 256 * 1024, {truncate: true});
+      if (entry) read += 1;
+    }
+  };
+  await Promise.all(Array.from({length: workerCount(options, list.length)}, () => worker()));
+  const heap = process.memoryUsage().heapUsed;
+  return {read, stopped, ms: Date.now() - started, heapBytes: heap};
 }
 
 export async function scanRepository(dir, options = {}) {

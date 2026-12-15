@@ -1,0 +1,309 @@
+{
+  "toolVersion": "0.6.0",
+  "note": "Shallow public clones. Source was not copied into this repository. A MISSING_* id means the file was not at a supported default path. It is not proof the project lacks that file. Issues, plans, and audits were not run.",
+  "repos": [
+    {
+      "slug": "octocat/Hello-World",
+      "commit": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+      "ms": 5051,
+      "findingCount": 10,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_LICENSE",
+        "MISSING_PR_TEMPLATE",
+        "MISSING_SECURITY",
+        "NO_PACKAGE_MANIFEST"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "sindresorhus/is",
+      "commit": "e9c026c611c1160eaad50da00be4e676b626018f",
+      "ms": 4062,
+      "findingCount": 5,
+      "ids": [
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "expressjs/express",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "ms": 5398,
+      "findingCount": 8,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE",
+        "MISSING_SECURITY"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "tj/commander.js",
+      "commit": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+      "ms": 3203,
+      "findingCount": 5,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_ISSUE_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "chalk/chalk",
+      "commit": "72110019e147683f60e13fa0ff5c14a0c27cd9fe",
+      "ms": 5105,
+      "findingCount": 6,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "debug-js/debug",
+      "commit": "666dbc50680933bde9e7fde3a6c3241102e8f60b",
+      "ms": 5136,
+      "findingCount": 8,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE",
+        "MISSING_SECURITY"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "mochajs/mocha",
+      "commit": "7ba3304e7cacc9e34ee28e820fc3c9184c630d4f",
+      "ms": 2869,
+      "findingCount": 2,
+      "ids": [
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "fastify/fastify",
+      "commit": "b7b06cf4ff8d1c0d150078640053c7329edfb521",
+      "ms": 2515,
+      "findingCount": 5,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "axios/axios",
+      "commit": "d0b4227ce75fd93ff069aecda4b45361db4371cb",
+      "ms": 3404,
+      "findingCount": 3,
+      "ids": [
+        "MISSING_CLAUDE",
+        "UNTRUSTED_INSTRUCTION_PATTERN"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "jquery/jquery",
+      "commit": "1bb74a971d615351d3b9af62ef8a0f0e4b1a6286",
+      "ms": 3370,
+      "findingCount": 3,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "eslint/eslint",
+      "commit": "c3ca150eb0599a4ed17e421c2573ecf47e2474c0",
+      "ms": 3619,
+      "findingCount": 3,
+      "ids": [
+        "MISSING_CLAUDE",
+        "MISSING_CONDUCT",
+        "MISSING_SECURITY"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "prettier/prettier",
+      "commit": "3cab595e3c80cfa42552f65f930f8f4aaa2b7972",
+      "ms": 3733,
+      "findingCount": 4,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "npm/node-semver",
+      "commit": "b37b033b585ad5e575afeccadb426ea41bc6cea4",
+      "ms": 11662,
+      "findingCount": 3,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_PR_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "minimistjs/minimist",
+      "commit": "ecfdaea23e7931c0d529c52b743c711c3278a8ce",
+      "ms": 3062,
+      "findingCount": 8,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE",
+        "MISSING_SECURITY"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "qunitjs/qunit",
+      "commit": "994f57f9bdb08b30dd7fbfdadc7d56f69fbdc05f",
+      "ms": 2752,
+      "findingCount": 4,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_PR_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "hapijs/hapi",
+      "commit": "849671300603c6899882cd12143a84555f5250e7",
+      "ms": 2956,
+      "findingCount": 8,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE",
+        "MISSING_SECURITY"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "koajs/koa",
+      "commit": "f01ca56999f09c0a1e1dd2b9be089f39a54a8e33",
+      "ms": 2001,
+      "findingCount": 7,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONTRIBUTING",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE",
+        "MISSING_SECURITY"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "socketio/socket.io",
+      "commit": "be68fad6bd041cf0d7d1a10062e8eb421bacf147",
+      "ms": 2422,
+      "findingCount": 4,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "lodash/lodash",
+      "commit": "2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8",
+      "ms": 2607,
+      "findingCount": 6,
+      "ids": [
+        "MISSING_AGENTS",
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS",
+        "MISSING_CONDUCT",
+        "MISSING_ISSUE_TEMPLATE",
+        "MISSING_PR_TEMPLATE"
+      ],
+      "partial": false,
+      "error": null
+    },
+    {
+      "slug": "mrdoob/three.js",
+      "commit": "039934f902a4f805f9a81176b08bb0e7cf4e537f",
+      "ms": 2932,
+      "findingCount": 2,
+      "ids": [
+        "MISSING_CLAUDE",
+        "MISSING_CODEOWNERS"
+      ],
+      "partial": false,
+      "error": null
+    }
+  ]
+}

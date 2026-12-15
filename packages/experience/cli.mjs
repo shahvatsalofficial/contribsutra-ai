@@ -7,7 +7,8 @@ import {VERSION} from '../core/version.mjs';
 import {explainText} from './catalogue.mjs';
 import {completionScript} from './completions.mjs';
 import {configDirectory, presetConfig, writeConfig, readConfig, privacyText, purgeConfig, buildBugReport, shareSafe, assertOutsideRepo} from './config.mjs';
-import {registryVersion} from './online.mjs';
+import {registryVersion, registryRelease} from './online.mjs';
+import {packageSbom} from './sbom.mjs';
 import {recordedNow, lineEndingHashes, reproHash} from './repro.mjs';
 import {skillCards, skillTable} from './skills.mjs';
 import {wizardText} from './summary.mjs';
@@ -85,7 +86,9 @@ export async function experienceCommand(cmd, opts, pos, {out, root, env = proces
       return;
     }
     const latest = await registryVersion(pkg.name);
-    out(`Installed ${pkg.version}. Registry latest ${latest}.\n`);
+    const release = await registryRelease(pkg.name, pkg.version);
+    const provenance = !release.published ? 'not published' : release.provenance ? 'present' : 'absent';
+    out(`Installed ${pkg.version}. Registry latest ${latest}. Provenance ${provenance}. Integrity ${release.integrity || 'none'}. Components ${packageSbom(pkg).components.length}.\n`);
     return;
   }
   if (cmd === 'docs') {

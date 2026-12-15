@@ -65,6 +65,7 @@ export async function loadIgnoreIds(env = process.env, now = Date.now()) {
     return activeIgnores(config, now).map(entry => entry.id).filter(id => typeof id === 'string' && /^[A-Za-z0-9_]{1,64}$/.test(id));
   } catch (error) {
     if (String(error.message).startsWith('Config not found')) return [];
+    if (error.code === 'ERR_ACCESS_DENIED' || error.code === 'EPERM' || error.code === 'ENOENT') return [];
     throw error;
   }
 }

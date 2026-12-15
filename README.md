@@ -409,7 +409,7 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/13-legal-and-go
 <details>
 <summary>Has this tool been run on 20 well-known repositories?</summary>
 
-No. The published sample is this repository's own demo fixture, including what the audit got wrong on that fixture. Twenty external repositories were not scanned. There is no third-party security review.
+Yes. docs/proof-gallery.json lists one shallow-clone scan of 20 public repositories, with the commit, the time, and the finding ids. The source was not copied into this repository. A MISSING_* id means the file was not at a supported default path. Issues, plans, and audits were not run on those repositories. There is no third-party security review.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-and-evidence.html
 
@@ -418,7 +418,7 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-an
 <details>
 <summary>Can I run it from a USB stick with no Node installed?</summary>
 
-Not built. The repository has a distroless Dockerfile recipe, a man page, and an air-gap checksum script. Signed single-file binaries for Windows, macOS, and Linux are not published, and a clean machine without Node was not tested.
+A Windows executable built with Node's single-executable tool printed 0.6.0 and scanned the demo fixture. Logos, schemas, and skills sit in a payload folder beside that executable, so it is not one file and it is not Authenticode signed. Linux is a manual workflow. macOS was not built. A machine with Node uninstalled was not tested.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/14-operations-and-release.html
 
