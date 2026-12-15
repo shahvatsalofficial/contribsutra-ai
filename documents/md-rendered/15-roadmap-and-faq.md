@@ -206,7 +206,7 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/06-evidence-mod
 <details>
 <summary>How do I look up a finding id?</summary>
 
-Run contribsutra explain ID. The same text is on the glossary page. An ignore entry in the config file can hide an id from the human summary after a reason and an expiry. The sealed report still lists it.
+Run contribsutra explain ID. Dedicated rules are also on the glossary page. Any other well-formed id gets a short answer that says this catalogue has no dedicated sentence yet. An ignore entry in the config file can hide an id from the human summary after a reason and an expiry. The sealed report still lists it.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/09-glossary.html
 

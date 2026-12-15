@@ -62,9 +62,9 @@ test('messages cover the six locales and fall back', () => {
 test('explain resolves known ids, missing files, and rejects junk', () => {
   assert.equal(explainRule('UNTRUSTED_INSTRUCTION_PATTERN').tier, 'inferred');
   assert.match(explainText('MISSING_README'), /sealed report still lists it/);
-  assert.equal(explainRule('NOT_A_REAL_RULE'), null);
+  assert.match(explainRule('TESTS_REQUIRED_MENTIONED').why, /no dedicated sentence/);
+  assert.match(explainText('readme'), /no dedicated sentence/);
   assert.throws(() => explainRule('bad id'), /wrong shape/);
-  assert.throws(() => explainText('NOT_A_REAL_RULE'), /Unknown rule id/);
   assert.ok(ruleIds().includes('SCAN_PARTIAL'));
 });
 
@@ -167,7 +167,8 @@ test('CLI experience commands stay offline', async () => {
   const env = {...process.env, CONTRIBSUTRA_CONFIG_DIR: dir};
   const local = (...args) => spawnSync(process.execPath, [cli, ...args], {encoding: 'utf8', cwd: root, env});
   assert.match(local('explain', 'MISSING_LICENSE').stdout, /Page:/);
-  assert.equal(local('explain', 'nope').status, 2);
+  assert.match(local('explain', 'readme').stdout, /no dedicated sentence/);
+  assert.equal(local('explain', 'bad id').status, 2);
   assert.match(local('next').stdout, /scan --root/);
   assert.match(local('status').stdout, /Offline by default/);
   assert.match(local('config', 'init', '--preset', 'team').stdout, /Wrote/);

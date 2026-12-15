@@ -14,12 +14,12 @@ const RULES = [
 const byId = new Map(RULES.map(([id, severity, tier, why, fix, silence]) => [id, {id, severity, tier, why, fix, silence, page: `${SITE}#rule-${id}`}]));
 
 export function explainRule(id) {
-  if (typeof id !== 'string' || !/^[A-Z0-9_]{1,80}$/.test(id)) throw new Error('Rule id has the wrong shape');
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_]{1,80}$/.test(id)) throw new Error('Rule id has the wrong shape');
   if (byId.has(id)) return byId.get(id);
   if (id.startsWith('MISSING_')) {
     return {id, severity: 'review', tier: 'verified', why: 'A supported default path does not contain this file. It may live somewhere else.', fix: 'Add the file only if the maintainers expect it at that path.', silence: 'A config ignore entry can hide it in the human summary. The sealed report still lists it.', page: `${SITE}#rule-${id}`};
   }
-  return null;
+  return {id, severity: 'info', tier: 'inferred', why: 'This id is in the report. This catalogue has no dedicated sentence for it yet.', fix: 'Open the cited path and read it yourself. Do not treat this sentence as a pass.', silence: 'A config ignore entry can hide it in the human summary. The sealed report still lists it.', page: SITE};
 }
 
 export function explainText(id) {
