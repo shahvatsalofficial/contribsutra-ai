@@ -34,7 +34,7 @@ ContribSutra never opens PRs, comments, assigns issues or runs a repository's sc
 <!-- faq:start -->
 ## FAQ
 
-Reviewed 2026-12-13. Source: docs/faq.json. Do not edit this copy by hand.
+Reviewed 2026-12-16. Source: docs/faq.json. Do not edit this copy by hand.
 
 - **What is ContribSutra AI, in one sentence?** (shipped) It is an offline command-line tool and 25 text skill files that help a first-time contributor understand a repository, pick a suitable issue, plan a small change, and prepare an honest review packet.
 - **Who is it for?** (shipped) First-time contributors, maintainers who want fewer low-quality pull requests, mentors running a workshop, and people who use an AI coding tool and still want a human to submit the change.
@@ -50,6 +50,7 @@ Reviewed 2026-12-13. Source: docs/faq.json. Do not edit this copy by hand.
 - **Does the documentation site work offline?** (shipped) After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.
 - **What does scan give me?** (shipped) A map of README, CONTRIBUTING, license, conduct, security policy, templates, manifests, and CI, each with a file path and a SHA-256. Git metadata is not a signature.
 - **What does issues give me?** (shipped) A ranked shortlist from an issue snapshot you exported yourself. It declines closed, assigned, locked, security-like, and instruction-like issues and prints the reason.
+- **How do I find a first project without a network call?** (shipped) Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.
 - **What does plan give me?** (shipped) Six small learning steps with hints and acceptance checks. The status is PLANNED_NOT_EXECUTED. The plan does not write your patch.
 - **What does pr-check give me?** (shipped) A review packet that keeps verified, user-reported, inferred, and not-run claims apart, plus a draft description you rewrite yourself. It does not open the pull request.
 - **What does audit give me?** (shipped) An HTML, Markdown, and JSON self-assessment, plus SHA256SUMS.txt. It also writes SARIF, JUnit, and a CycloneDX file of the audit findings. That CycloneDX file is not a dependency SBOM.

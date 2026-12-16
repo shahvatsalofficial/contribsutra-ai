@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.6.1 — 2026-12-16
+- **Projects:** `contribsutra projects` ranks a saved Up-For-Grabs list and prints how old that list is. The score uses last push, SPDX license, and an open-issue band of 1 to 100. Label names are stored and are not scored. `--online` fetches again. The saved file holds the projects the fetch returned (six on 2026-12-16) from even gaps in the first 1000 directory names. Two files were skipped because the site was not a GitHub repository URL. goodfirstissue.dev and CodeTriage had no JSON document, so they are absent. The manual workflow `.github/workflows/projects.yml` rebuilds a snapshot and uploads it. It is not a required check and it does not push. shahvatsal.com was not updated.
+
 ## 0.6.0 — 2026-12-15
 - **Human summary:** `scan`, `doctor`, `plan`, and `pr-check` print a short result with a word, up to five finding ids, and the next command. `--json` prints the machine report. `--plain` and `NO_COLOR` remove colour. Colour is never the only signal.
 - **Explain:** `contribsutra explain ID` prints why, how to fix, and how a summary can hide the id. Dedicated rules are generated into the glossary. Any other well-formed id gets a short answer that says the catalogue has no dedicated sentence yet.

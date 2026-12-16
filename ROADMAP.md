@@ -3,6 +3,7 @@
 - **Done in 0.2.0:** deterministic offline scan with line-level sources, setup doctor with requirement comparison, adversarially tested issue shortlist, learning modes, PR evidence channels, audit pack (HTML + MD + JSON), proof pipeline.
 - **Done in 0.3.0:** `intel` (lockfile advisories, end-of-life, IaC and CI risks, exposed keys, SBOM, brief). Hosted signed feed and EPSS are not done.
 - **Done in 0.4.0:** opt-in read-only GitHub REST adapter, claim detector, maintainer audit & PR triage, Docker-sandboxed test runner, diff evidence, project recipe, static code map, contribution journey & programme packs, AI-policy gate & skill hash-lock, offline SPDX licence check, 500-issue ranking benchmark, monorepo workspaces, read-only MCP server & SARIF/Action/hook bridges.
+- **Done in 0.6.1:** `contribsutra projects` reads a saved Up-For-Grabs list, prints its age, and ranks by last push, license, and open-issue band. Not the full directory. goodfirstissue.dev and CodeTriage are not in the file.
 - **Done in 0.6.0:** human summary, explain, config outside the repo, share-safe reports, repro hash. Twenty external repositories, a third-party review, and signed single-file binaries are not done.
 - **Done in 0.5.0:** one FAQ source, phone-first docs, audit report gauge and compare, SARIF/JUnit/findings CycloneDX.
 - **Done in 0.4.1:** recorded public-issue ranking corpus with a measured baseline, MCP stdio check against the real CLI (IDE hosts not started), and an honest local-process result when `run-tests` has no Docker.

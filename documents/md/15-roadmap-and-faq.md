@@ -12,6 +12,7 @@
 | 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in 0.4.0 |
 | 1.9 | One FAQ source, phone-first docs, audit report gauge, compare, SARIF, JUnit, and findings CycloneDX | Done in 0.5.0 |
 | 1.10 | Human summary, explain, config outside the repo, share-safe reports, repro hash | Done in 0.6.0 |
+| 1.11 | Offline Up-For-Grabs project list with age and a health rank | Done in 0.6.1 |
 | 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
 | 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |

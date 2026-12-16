@@ -1,0 +1,118 @@
+{
+  "kind": "contribsutra.project-snapshot",
+  "retrievedAt": "2026-12-16T14:13:23.706Z",
+  "limit": "Up to eight Up-For-Grabs project files, taken at even gaps from the file list GitHub returned. A file whose site is not a GitHub repository URL is skipped. The contents API stops at 1000 names, so this is not the full directory. goodfirstissue.dev and CodeTriage had no JSON document on the day this snapshot was built, so they are not included. Label names are stored and are not added to the score.",
+  "sources": [
+    {
+      "name": "up-for-grabs",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net"
+    }
+  ],
+  "absent": [
+    "goodfirstissue.dev",
+    "codetriage.com"
+  ],
+  "directoryCount": 1000,
+  "projects": [
+    {
+      "name": "josharsh/100LinesOfCode",
+      "url": "https://github.com/josharsh/100LinesOfCode",
+      "archived": false,
+      "pushedAt": "2026-12-16T00:15:26Z",
+      "license": "GPL-3.0",
+      "openIssues": 25,
+      "stars": 864,
+      "sources": [
+        "up-for-grabs"
+      ],
+      "labels": [
+        "good first issue"
+      ]
+    },
+    {
+      "name": "AIKitLLC/cloudflare-admin-template",
+      "url": "https://github.com/AIKitLLC/cloudflare-admin-template",
+      "archived": false,
+      "pushedAt": "2026-12-15T20:20:56Z",
+      "license": "MIT",
+      "openIssues": 16,
+      "stars": 0,
+      "sources": [
+        "up-for-grabs"
+      ],
+      "labels": [
+        "good first issue"
+      ]
+    },
+    {
+      "name": "darkmatter18/dockerfile-archive",
+      "url": "https://github.com/darkmatter18/dockerfile-archive",
+      "archived": false,
+      "pushedAt": "2026-12-11T12:49:26Z",
+      "license": "GPL-3.0",
+      "openIssues": 13,
+      "stars": 13,
+      "sources": [
+        "up-for-grabs"
+      ],
+      "labels": [
+        "up for grabs"
+      ]
+    },
+    {
+      "name": "bundlab/finance-coach",
+      "url": "https://github.com/bundlab/finance-coach",
+      "archived": false,
+      "pushedAt": "2026-10-21T12:11:06Z",
+      "license": "MIT",
+      "openIssues": 2,
+      "stars": 1,
+      "sources": [
+        "up-for-grabs"
+      ],
+      "labels": [
+        "good first issue"
+      ]
+    },
+    {
+      "name": "phenax/h",
+      "url": "https://github.com/phenax/h",
+      "archived": false,
+      "pushedAt": "2020-08-22T13:59:31Z",
+      "license": "Apache-2.0",
+      "openIssues": 2,
+      "stars": 17,
+      "sources": [
+        "up-for-grabs"
+      ],
+      "labels": [
+        "help wanted"
+      ]
+    },
+    {
+      "name": "SasanLabs/owasp-zap-fileupload-addon",
+      "url": "https://github.com/SasanLabs/owasp-zap-fileupload-addon",
+      "archived": false,
+      "pushedAt": "2024-08-01T23:08:27Z",
+      "license": "Apache-2.0",
+      "openIssues": 5,
+      "stars": 24,
+      "sources": [
+        "up-for-grabs"
+      ],
+      "labels": [
+        "good first issue"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "file": "axelrod.yml",
+      "reason": "site is not a GitHub repository URL"
+    },
+    {
+      "file": "kana-dojo.yml",
+      "reason": "site is not a GitHub repository URL"
+    }
+  ]
+}

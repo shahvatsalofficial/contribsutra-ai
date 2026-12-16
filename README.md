@@ -62,6 +62,7 @@ npx contribsutra-ai issues --issues ./issues.json --skills docs,python --out ./r
 | `scan` | Policies, license, toolchain, CI, hashes, local git metadata |
 | `doctor` | Observed tool versions versus versions the repo declares |
 | `issues` | A ranked snapshot. Closed, assigned, locked, security-like, and injected issues are declined |
+| `projects` | A saved Up-For-Grabs list, its age, and a health rank. `--online` fetches again |
 | `plan` | Six learning steps. Status stays `PLANNED_NOT_EXECUTED` |
 | `pr-check` | Verified, user-reported, inferred, and not-run claims stay apart |
 | `audit` | HTML, Markdown, JSON, SHA256SUMS, SARIF, JUnit, and a findings CycloneDX file |
@@ -71,6 +72,14 @@ npx contribsutra-ai issues --issues ./issues.json --skills docs,python --out ./r
 | `install-skills` | Copies the 25 skills. Host activation is not verified |
 
 Exit codes: `0` ok · `1` gaps or a failed check · `2` bad usage.
+
+## Find a first project
+
+```bash
+contribsutra projects
+```
+
+The first line says how old the saved list is. The score uses the last push, a license, and the open-issue band. It does not score label names. `contribsutra projects --online` fetches again.
 
 More commands: [`docs/UNIQUE_FEATURES.md`](docs/UNIQUE_FEATURES.md). Proof: [`docs/proof/`](docs/proof/README.md).
 
@@ -282,6 +291,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/09-glossary.htm
 </details>
 
 ### Issues and PRs
+
+<details>
+<summary>How do I find a first project without a network call?</summary>
+
+Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
 
 <details>
 <summary>Why was a good first issue declined?</summary>
