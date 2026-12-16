@@ -161,6 +161,7 @@ test('the workflow and the example stay opt-in and do not use pull_request_targe
   }
   const workflow = await readFile(path.join(root, '.github/workflows/sticky.yml'), 'utf8');
   assert.match(workflow, /^permissions:\n  contents: read\n/m);
+  assert.match(workflow, /issues: write/);
   assert.match(workflow, /pull-requests: write/);
   assert.match(workflow, /fork != true/);
   assert.match(workflow, /timeout-minutes: 15/);

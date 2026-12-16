@@ -28,6 +28,7 @@ const decision = shouldPostSticky({
 let note = '';
 if (!decision.post) {
   note = `Sticky comment was not posted (${decision.reason}). This job summary is the fallback.\n`;
+  console.log(note.trim());
 } else {
   const body = renderStickyComment(report, {reportUrl: process.env.CS_REPORT_URL || ''});
   const result = await upsertStickyComment({
@@ -39,7 +40,10 @@ if (!decision.post) {
     body
   });
   if (result.posted) console.log(`Sticky comment ${result.updated ? 'updated' : 'created'}.`);
-  else note = `Sticky comment was not posted (${result.reason}). This job summary is the fallback.\n`;
+  else {
+    note = `Sticky comment was not posted (${result.reason}). This job summary is the fallback.\n`;
+    console.log(note.trim());
+  }
 }
 
 const summaryPath = process.env.GITHUB_STEP_SUMMARY;

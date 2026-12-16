@@ -49,4 +49,5 @@ runs:
         CS_PR_NUMBER: ${{ github.event.pull_request.number }}
         CS_REPOSITORY: ${{ github.repository }}
         CS_API_URL: ${{ github.api_url }}
+        GITHUB_TOKEN: ${{ github.token }}
       run: node "$CS_ACTION_PATH/../../../scripts/action-audit.mjs"
