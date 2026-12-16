@@ -2,6 +2,7 @@
 name: contribsutra-setup-doctor
 description: Assess current environment and prerequisites with bounded non-destructive checks; never run arbitrary repository scripts.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

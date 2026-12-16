@@ -2,6 +2,7 @@
 name: contribsutra-pull-request-check
 description: Create human-reviewable PR readiness report and prevent unsolicited submission.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
 ---

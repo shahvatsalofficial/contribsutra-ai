@@ -2,6 +2,7 @@
 name: contribsutra-repo-onboard
 description: Onboard contributor into an unfamiliar repository with source-linked guide and setup checklist.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
 ---

@@ -2,6 +2,7 @@
 name: contribsutra-docs-pathfinder
 description: Guide documentation-first contributions and identify places to improve contributor instructions.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

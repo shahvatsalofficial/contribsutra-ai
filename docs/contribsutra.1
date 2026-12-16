@@ -1,0 +1,21 @@
+.TH CONTRIBSUTRA 1 "ContribSutra AI" "User commands"
+.SH NAME
+contribsutra \- offline contributor onboarding CLI
+.SH SYNOPSIS
+.B contribsutra
+.I command
+[\fIoptions\fR]
+.SH DESCRIPTION
+Prints a short summary by default. Pass \fB\-\-json\fR for the machine report and \fB\-\-plain\fR for a log or a screen reader. Network stays off unless you run intel update, github-fetch, or pass \fB\-\-online\fR.
+.SH COMMANDS
+.TP
+.B scan \-\-root DIR
+Read supported default paths and print finding ids.
+.TP
+.B explain ID
+Print why a finding exists and how to fix it.
+.TP
+.B version \-\-check
+Print the installed version. Add \fB\-\-online\fR to ask the npm registry.
+.SH SEE ALSO
+docs/HOW_TO_VERIFY.md, docs/KNOWN_ISSUES.md

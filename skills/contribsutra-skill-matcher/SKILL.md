@@ -2,6 +2,7 @@
 name: contribsutra-skill-matcher
 description: Compare developer-stated interests to issue metadata without unsupported ability judgments.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

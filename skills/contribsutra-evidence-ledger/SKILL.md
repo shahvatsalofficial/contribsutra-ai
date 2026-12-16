@@ -2,6 +2,7 @@
 name: contribsutra-evidence-ledger
 description: Maintain hashes, source locations, test observations and correct verification labels.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

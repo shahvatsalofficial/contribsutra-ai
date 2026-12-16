@@ -2,6 +2,7 @@
 name: contribsutra-maintainer-respect
 description: Block unsolicited mass contributions, duplicates, policy circumvention and review burdens.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

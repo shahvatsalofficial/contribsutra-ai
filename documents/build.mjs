@@ -11,6 +11,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DIAGRAMS, FLOWS} from './site/diagrams.mjs';
 import {loadFaq, renderHomeDetails, renderFaqPage, renderFaqEmbed, renderFaqJsonLd, syncFaqCopies, renderReadme} from './faq.mjs';
+import {renderRulesHtml, explainText} from '../packages/experience/catalogue.mjs';
 import {rankIssues} from '../packages/core/issues.mjs';
 import {runAudit} from '../packages/core/audit.mjs';
 
@@ -166,6 +167,7 @@ const ctx = {
     if (name === 'chart') { const c = CHARTS[arg]; if (!c) throw new Error('Unknown chart ' + arg); return c(); }
     if (name === 'checks') return checksTable();
     if (name === 'faq') return renderFaqEmbed(faq);
+    if (name === 'rules') return renderRulesHtml();
     if (name === 'flow') { const f = FLOWS[arg]; if (!f) throw new Error('Unknown flow ' + arg); return `<ol class="flow${f.row ? ' row' : ''}" style="--n:${f.steps.length}">${f.steps.map(([t, d, c]) => `<li class="${c || ''}"><b>${inline(t)}</b>${d ? `<span>${inline(d)}</span>` : ''}</li>`).join('')}</ol>`; }
     throw new Error('Unknown directive ' + name);
   },
@@ -275,7 +277,7 @@ const home = `${head({title: 'ContribSutra AI · Your first open-source contribu
 <section class="sec"><div class="wrap"><p class="kicker">Proof, with limits</p><h2>Measured, not promised</h2><p class="sub">Every number is regenerated from a real run on a stated machine. The audit is shown refusing an empty repository as well as passing a good one: an audit that never fails proves nothing.</p>${CHARTS.issues()}${CHARTS.verdicts()}${CHARTS.assurance()}${CHARTS.tests()}<p class="cta" style="margin-top:1.2rem"><a class="btn" href="12-assurance-and-evidence.html">Method and raw results ${ic('arrow', 18)}</a><a class="btn ghost" href="samples/audit/audit-report.html">Open the real sample report</a></p></div></section>
 <section class="sec alt"><div class="wrap"><p class="kicker">Who uses it</p><h2>Built for people entering open source, and the people who welcome them</h2><div class="who"><div><b>First-time contributors</b><span>Know what to do next, and what not to do.</span></div><div><b>Maintainers</b><span>See what newcomers see; receive better PRs.</span></div><div><b>Mentors and educators</b><span>Run workshops without grading people.</span></div><div><b>Community leads</b><span>Audit repositories before an event.</span></div></div></div></section>
 <section class="sec"><div class="wrap"><p class="kicker">Documentation</p><h2>Everything, in order</h2><div class="dgrid">${GROUPS.map(([g, slugs]) => `<div class="dgroup"><h3>${g}</h3><p>${slugs.length} pages</p><ul>${slugs.map(s => `<li><a href="${s}.html">${esc(pages.find(x => x.slug === s).title)}</a></li>`).join('')}</ul></div>`).join('')}</div></div></section>
-<section class="sec alt"><div class="wrap narrow"><p class="kicker center">FAQ</p><h2 class="center">Quick answers</h2>${renderHomeDetails(faq)}<p class="cta center"><a class="btn" href="faq.html">All 35 questions</a></p></div></section>
+<section class="sec alt"><div class="wrap narrow"><p class="kicker center">FAQ</p><h2 class="center">Quick answers</h2>${renderHomeDetails(faq)}<p class="cta center"><a class="btn" href="faq.html">All ${faq.items.length} questions</a></p></div></section>
 <section class="cta-band"><div class="wrap"><h2>Contribute with confidence</h2><p>Free, offline and open source.</p><div class="install on-dark"><span class="prompt" aria-hidden="true">$</span><code>${INSTALL}</code><button class="copy-inline" type="button" aria-label="Copy install command">${ic('copy', 16)}<span>Copy</span></button></div><div class="cta center"><a class="btn light" href="${GH}" rel="noopener">View on GitHub</a><a class="btn outline" href="03-user-guide.html">Read the guide</a></div></div></section></main><div class="sticky-copy"><code>${INSTALL}</code><button class="copy-inline" type="button" aria-label="Copy install command">${ic('copy', 16)}<span>Copy</span></button></div>${footer()}${tail(index)}`;
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 const faqCanon = `${SITE}/faq.html`;
@@ -290,6 +292,6 @@ fs.copyFileSync(path.join(PROJECT, 'llms.txt'), path.join(OUT, 'llms.txt'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.mkdirSync(path.join(HERE, 'md-rendered'), {recursive: true});
 for (const f of fs.readdirSync(path.join(HERE, 'md-rendered'))) fs.rmSync(path.join(HERE, 'md-rendered', f), {force: true});
-for (const p of pages) fs.writeFileSync(path.join(HERE, 'md-rendered', p.slug + '.md'), p.raw.replace(/\{\{faq\}\}/g, renderReadme(faq)));
+for (const p of pages) fs.writeFileSync(path.join(HERE, 'md-rendered', p.slug + '.md'), p.raw.replace(/\{\{faq\}\}/g, renderReadme(faq)).replace(/\{\{rules\}\}/g, explainText('UNTRUSTED_INSTRUCTION_PATTERN').trim()));
 fs.writeFileSync(path.join(HERE, 'README.md'), `# ContribSutra AI — documents\n\nDocumentation website and Markdown set for **ContribSutra AI ${V}**.\n\n- Website source: \`md/\` (Markdown) built by \`build.mjs\` into \`html/\` (light default, dark toggle, responsive)\n- Rendered Markdown with real numbers: \`md-rendered/\`\n- Proof copied beside the pages: \`html/test-results/\`, \`html/samples/\`\n- Rebuild: \`npm run proof && npm run docs:build\`\n\nLive: ${SITE}/ · Repository: ${GH}\n`);
 console.log(`built ${pages.length} pages + home + 404`);

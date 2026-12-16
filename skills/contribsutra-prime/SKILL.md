@@ -2,6 +2,7 @@
 name: contribsutra-prime
 description: Coordinate safe contributor onboarding, select justified specialists, keep human review and evidence boundaries.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

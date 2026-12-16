@@ -2,6 +2,7 @@
 name: contribsutra-community-steward
 description: Encourage good issue discussions, respectful communication and contributor acknowledgment.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

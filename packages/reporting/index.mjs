@@ -4,6 +4,7 @@
 import {readFileSync} from 'node:fs';
 import {markdownSafe, escapeHtml as esc, checkSeal} from '../core/util.mjs';
 import {VERSION} from '../core/version.mjs';
+import {LOCALES, direction, phrase} from '../experience/messages.mjs';
 
 function brandMark(file, prefix) {
   return readFileSync(new URL(`../../assets/${file}`, import.meta.url), 'utf8')
@@ -144,7 +145,7 @@ const commentBox = r => {
   const lines = [`## ${title(r)}`, '', `Verdict: ${r.verdict ?? r.reviewGate ?? 'n/a'}`];
   if (r.assurance) lines.push(`Checks: ${r.assurance.passed} passed, ${r.assurance.failed} failed, ${r.assurance.skipped} skipped of ${r.assurance.total}`);
   lines.push('', 'Self-assessment, not a certification. Select this text and copy it.');
-  return `<h2>Copy as a GitHub comment</h2><textarea class="gh-copy" readonly>${esc(lines.join('\n'))}</textarea>`;
+  return `<h2 id="gh-copy-label">Copy as a GitHub comment</h2><textarea class="gh-copy" readonly aria-labelledby="gh-copy-label">${esc(lines.join('\n'))}</textarea>`;
 };
 const one = x => {
   if (x.t === 'meta') return `<section class="card"><dl>${x.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>`;
@@ -158,7 +159,8 @@ const one = x => {
   return `<pre>${esc(x.x)}</pre>`;
 };
 
-export function renderHtml(r) {
+export function renderHtml(r, options = {}) {
+  const locale = LOCALES.includes(options.locale) ? options.locale : 'en';
   const parts = [];
   let open = false;
   const close = () => { if (open) { parts.push('</div></details>'); open = false; } };
@@ -171,6 +173,6 @@ export function renderHtml(r) {
   const total = r.assurance?.total;
   const meter = Number.isInteger(passed) && Number.isInteger(total) ? gauge(passed, total) : '';
   const filters = `<fieldset class="filters"><legend>Show rows</legend>${[...SEV_RANK, 'other'].map(name => `<label><input id="f-${name}" type="checkbox" checked> ${esc(name)}</label>`).join('')}</fieldset>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><header class="brandbar"><span class="logo-color">${MARK}</span><span class="logo-mono">${MONO}</span></header><h1>${esc(title(r))}</h1>${meter}${filters}\n${parts.join('\n')}\n${commentBox(r)}\n<footer>ContribSutra AI ${esc(VERSION)} · Understand the code. Find your first win. Contribute with confidence. · created by Vatsal Shah · Apache-2.0 · no external resources</footer></main></body></html>`;
+  return `<!doctype html><html lang="${locale}" dir="${direction(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><header class="brandbar"><span class="logo-color">${MARK}</span><span class="logo-mono">${MONO}</span></header><h1>${esc(title(r))}</h1><p>${esc(phrase(locale, 'next'))}: contribsutra explain ID</p>${meter}${filters}\n${parts.join('\n')}\n${commentBox(r)}\n<footer>ContribSutra AI ${esc(VERSION)} · Understand the code. Find your first win. Contribute with confidence. · created by Vatsal Shah · Apache-2.0 · no external resources</footer></main></body></html>`;
 }
 export function asFileFormats(report) { return {json: JSON.stringify(report, null, 2) + '\n', md: renderMarkdown(report), html: renderHtml(report)}; }

@@ -2,6 +2,7 @@
 name: contribsutra-accessibility-mentor
 description: Help make contributed docs and frontend changes accessible through reviewable checks.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

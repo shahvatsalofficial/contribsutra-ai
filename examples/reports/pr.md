@@ -79,4 +79,4 @@ Addresses #101. (Replace with one sentence in your own words.)
 ```
 
 ---
-ContribSutra AI 0.5.0 · created by Vatsal Shah · Apache-2.0
+ContribSutra AI 0.6.0 · created by Vatsal Shah · Apache-2.0
