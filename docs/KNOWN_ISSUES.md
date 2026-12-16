@@ -1,9 +1,10 @@
 # Known issues and limits
 
-These limits are current for 0.6.0. They are not a security review.
+These limits are current for 0.6.1. They are not a security review.
 
 - OpenSSF gold is not earned. The Best Practices badge is in progress. Scorecard is not 10.
-- The default commands do not open a network connection. `intel update`, `github-fetch`, and `--online` do, and only when you run them.
+- The default commands do not open a network connection. `intel update`, `github-fetch`, and `--online` (including `projects --online`) do, and only when you run them. `projects` without `--online` reads the saved file only.
+- The saved project list is not the full Up-For-Grabs directory. The GitHub contents API returned 1000 names. Six of the eight sampled files had a GitHub repository URL on 2026-12-16. goodfirstissue.dev and CodeTriage had no JSON document, so they are absent. Stars are shown and are not part of the score.
 - A sealed report includes the host (Node, operating system, paths). `contribsutra repro` prints a smaller hash that leaves those fields out. Two machines still will not share the full seal.
 - Windows and Linux CI both run the tests. macOS is a manual workflow and is not a required check.
 - The 25 skills declare read-only tools. No IDE host was started, so activation is not verified.

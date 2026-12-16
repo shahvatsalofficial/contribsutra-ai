@@ -29,6 +29,7 @@ import {humanSummary, formatCliError, progressLine, colorOff, wizardText} from '
 import {recordedNow} from '../experience/repro.mjs';
 import {loadIgnoreIds} from '../experience/config.mjs';
 import {registryVersion} from '../experience/online.mjs';
+import {projectsCommand} from '../grabs/cli.mjs';
 
 const SELF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const UNIQUE_CMDS = new Set([
@@ -41,6 +42,7 @@ const ALLOWED = {
   doctor: ['root', 'json', 'quiet', 'sign', 'help', 'version', ...HUMAN],
   scan: ['root', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', 'concurrency', 'max-files', 'time-budget', ...HUMAN],
   issues: ['issues', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', ...HUMAN],
+  projects: ['as-of', 'online', 'json', 'quiet', 'help', 'version', ...HUMAN],
   plan: ['root', 'issues', 'issue', 'mode', 'skills', 'as-of', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', ...HUMAN],
   'pr-check': ['root', 'issue', 'evidence', 'out', 'json', 'quiet', 'force', 'sign', 'help', 'version', ...HUMAN],
   verify: ['report', 'root', 'public-key', 'json', 'quiet', 'help', 'version', ...HUMAN],
@@ -124,6 +126,7 @@ Commands
   scan --root DIR [--out FILE] [--sign KEY]   map a local repository: policies, license, toolchain, source hashes
   issues --issues FILE [--skills a,b] [--as-of ISO] [--out FILE]
                                               rank a local issue snapshot with reasons and warnings
+  projects [--as-of ISO] [--online]           rank the saved project list and print its age. --online fetches again
   plan --root DIR --issues FILE --issue N [--mode guided|collaborative|self-directed] [--out FILE]
   pr-check --root DIR --issue N [--evidence FILE] [--out FILE]
                                               draft a PR packet; test claims stay unverified
@@ -156,6 +159,7 @@ const COMMAND_HELP = {
   doctor: 'doctor [--root DIR]\nCompare installed tools with a repository engines field when --root is set. Read-only.',
   scan: 'scan --root DIR [--out FILE] [--sign KEY.pem]\nMap a local repository. --sign adds an Ed25519 signature over the seal hash. The private key is not stored. Unknown flags exit 2.',
   issues: 'issues --issues FILE [--skills a,b] [--as-of ISO] [--out FILE]\nRank an offline snapshot. --as-of defaults to now and is printed on the report.',
+  projects: 'projects [--as-of ISO] [--online]\nRank the saved Up-For-Grabs list. The first line is the snapshot age. --online fetches again. Label names are not scored.',
   plan: 'plan --root DIR --issues FILE --issue N [--mode guided|collaborative|self-directed] [--out FILE]',
   'pr-check': 'pr-check --root DIR --issue N [--evidence FILE] [--out FILE]\nDraft a review packet. Test claims stay unverified.',
   verify: 'verify --report FILE [--root DIR] [--public-key FILE]\nCheck the seal. --public-key checks the Ed25519 signature against a key you already trust. Exit 1 when the seal, signature, or source hashes fail.',
@@ -206,6 +210,10 @@ export async function main(argv = process.argv.slice(2)) {
         maxFiles: opts['max-files'] ? num(opts['max-files'], 'max-files') : undefined,
         timeBudgetMs: opts['time-budget'] ? num(opts['time-budget'], 'time-budget') : undefined
       }); break;
+    }
+    case 'projects': {
+      await projectsCommand(opts, {root: SELF, out});
+      return;
     }
     case 'issues': {
       const snap = await loadIssueSnapshot(needed(opts, 'issues'));

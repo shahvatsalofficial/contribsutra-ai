@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-13",
+  "reviewed": "2026-12-16",
   "items": [
     {
       "id": "what-is-it",
@@ -115,6 +115,14 @@
       "question": "What does issues give me?",
       "answer": "A ranked shortlist from an issue snapshot you exported yourself. It declines closed, assigned, locked, security-like, and instruction-like issues and prints the reason.",
       "learnMore": "06-evidence-model-and-rules.html"
+    },
+    {
+      "id": "project-list",
+      "category": "Issues and PRs",
+      "status": "shipped",
+      "question": "How do I find a first project without a network call?",
+      "answer": "Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.",
+      "learnMore": "02-quick-start.html"
     },
     {
       "id": "plan-gives",

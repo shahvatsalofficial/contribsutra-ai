@@ -12,6 +12,7 @@
 | 1.8 | Unique contributor & maintainer toolkit (13 features: read-only GitHub fetch, claims, maintainer mode, sandboxed tests, diff evidence, recipe, code map, journey, AI-policy gate, SPDX licences, ranking benchmark, monorepo, read-only MCP/SARIF/Action) | Done in 0.4.0 |
 | 1.9 | One FAQ source, phone-first docs, audit report gauge, compare, SARIF, JUnit, and findings CycloneDX | Done in 0.5.0 |
 | 1.10 | Human summary, explain, config outside the repo, share-safe reports, repro hash | Done in 0.6.0 |
+| 1.11 | Offline Up-For-Grabs project list with age and a health rank | Done in 0.6.1 |
 | 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
 | 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
@@ -213,6 +214,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/09-glossary.htm
 </details>
 
 ### Issues and PRs
+
+<details>
+<summary>How do I find a first project without a network call?</summary>
+
+Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
 
 <details>
 <summary>Why was a good first issue declined?</summary>

@@ -14,8 +14,8 @@
     "secrets",
     "credentials"
   ],
-  "externalUpdates": "only_when_you_run_intel_update_or_github_fetch",
+  "externalUpdates": "only_when_you_run_intel_update_or_github_fetch_or_projects_online",
   "allowedProcessFiles": ["packages/core/doctor.mjs", "packages/core/scan.mjs", "packages/intel/diff.mjs", "packages/unique/sandbox.mjs", "packages/unique/diff-evidence.mjs"],
-  "allowedFetchFiles": ["packages/core/audit.mjs", "packages/intel/bundle.mjs", "packages/unique/github.mjs", "packages/experience/online.mjs"],
+  "allowedFetchFiles": ["packages/core/audit.mjs", "packages/intel/bundle.mjs", "packages/unique/github.mjs", "packages/experience/online.mjs", "packages/grabs/fetch.mjs"],
   "allowedListenFiles": ["packages/server/index.mjs"]
 }
