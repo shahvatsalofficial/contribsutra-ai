@@ -1,7 +1,7 @@
 {
   "name": "contribsutra-ai",
-  "version": "0.6.1",
-  "description": "ContribSutra AI: offline, evidence-backed open-source contributor onboarding and pre-contribution intel CLI (dependency risk, end-of-life, cloud and CI checks, exposed keys) plus 25 portable Agent Skills (Claude Code, Cursor, Codex, Copilot, Gemini CLI). Teaches contributors; protects maintainers from PR spam. No API keys. Offline by default; the network is used only when you run intel update, github-fetch, projects --online, or pass --online to version --check or verify-install.",
+  "version": "0.6.2",
+  "description": "ContribSutra AI: offline, evidence-backed open-source contributor onboarding and pre-contribution intel CLI (dependency risk, end-of-life, cloud and CI checks, exposed keys) plus 25 portable Agent Skills (Claude Code, Cursor, Codex, Copilot, Gemini CLI). Teaches contributors; protects maintainers from PR spam. No API keys. Offline by default; the network is used only when you run intel update, github-fetch, projects --online, or pass --online to version --check or verify-install. The audit Action posts one comment only when comment is true.",
   "author": {
     "name": "Vatsal Shah",
     "url": "https://github.com/shahvatsalofficial"

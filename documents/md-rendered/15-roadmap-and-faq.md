@@ -13,6 +13,7 @@
 | 1.9 | One FAQ source, phone-first docs, audit report gauge, compare, SARIF, JUnit, and findings CycloneDX | Done in 0.5.0 |
 | 1.10 | Human summary, explain, config outside the repo, share-safe reports, repro hash | Done in 0.6.0 |
 | 1.11 | Offline Up-For-Grabs project list with age and a health rank | Done in 0.6.1 |
+| 1.12 | One sticky pull request comment from the audit Action, edited in place, with a job-summary fallback | Done in 0.6.2 |
 | 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
 | 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
@@ -50,7 +51,7 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/01-overview.htm
 <details>
 <summary>Is it a bot?</summary>
 
-No. It does not open pull requests, comment, assign issues, or merge anything. You write the change and you decide whether to submit it.
+No. The command line does not open pull requests, comment, assign issues, or merge. A GitHub Action can update one pull request comment when the workflow sets comment to true. That action stays off until then.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
 
@@ -59,7 +60,7 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.h
 <details>
 <summary>Will it open pull requests or comment for me?</summary>
 
-No. The tool stops at planning. Submitting a pull request is a human step, and there is no command that writes to GitHub.
+No. There is no command that writes to GitHub. Submitting a pull request is a human step. The optional audit Action updates one comment only when the workflow sets comment to true. A fork pull request gets the job summary instead, because that token cannot write.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.html
 
@@ -68,7 +69,7 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/03-user-guide.h
 <details>
 <summary>Does it need internet, an account, or an API key?</summary>
 
-No, not for scan, issues, plan, pr-check, or audit. Two commands use the network only when you run them: intel update, and read-only github-fetch with a token you supply.
+No, not for scan, issues, plan, pr-check, or audit. The command line uses the network only when you run intel update, github-fetch, projects --online, or pass --online to version --check or verify-install. The audit Action calls GitHub only when the workflow sets comment to true.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
 
@@ -219,6 +220,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/09-glossary.htm
 <summary>How do I find a first project without a network call?</summary>
 
 Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+<details>
+<summary>How do I show the scan on a pull request without a new comment every push?</summary>
+
+Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
 

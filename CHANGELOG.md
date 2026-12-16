@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.6.2 — 2026-12-16
+- **Sticky comment:** `.github/actions/audit` writes one pull request comment and edits that same comment on the next run when the workflow sets `comment` to true. The input defaults to false. A fork pull request, or any token that cannot write, keeps the job summary and does not fail the job. The comment is size-capped, drops token-shaped text, and links to the Actions run. `.github/workflows/sticky.yml` runs that path in this repository and is not a required check. `examples/sticky-comment.yml` is the copy-paste workflow. The command line still never posts. The update looks through the first 200 issue comments. shahvatsal.com was not updated.
+
 ## 0.6.1 — 2026-12-16
 - **Projects:** `contribsutra projects` ranks a saved Up-For-Grabs list and prints how old that list is. The score uses last push, SPDX license, and an open-issue band of 1 to 100. Label names are stored and are not scored. `--online` fetches again. The saved file holds the projects the fetch returned (six on 2026-12-16) from even gaps in the first 1000 directory names. Two files were skipped because the site was not a GitHub repository URL. goodfirstissue.dev and CodeTriage had no JSON document, so they are absent. The manual workflow `.github/workflows/projects.yml` rebuilds a snapshot and uploads it. It is not a required check and it does not push. shahvatsal.com was not updated.
 

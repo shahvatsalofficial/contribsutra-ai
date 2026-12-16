@@ -24,7 +24,7 @@
       "home": true,
       "status": "shipped",
       "question": "Is it a bot?",
-      "answer": "No. It does not open pull requests, comment, assign issues, or merge anything. You write the change and you decide whether to submit it.",
+      "answer": "No. The command line does not open pull requests, comment, assign issues, or merge. A GitHub Action can update one pull request comment when the workflow sets comment to true. That action stays off until then.",
       "learnMore": "03-user-guide.html"
     },
     {
@@ -32,7 +32,7 @@
       "category": "Start here",
       "status": "shipped",
       "question": "Will it open pull requests or comment for me?",
-      "answer": "No. The tool stops at planning. Submitting a pull request is a human step, and there is no command that writes to GitHub.",
+      "answer": "No. There is no command that writes to GitHub. Submitting a pull request is a human step. The optional audit Action updates one comment only when the workflow sets comment to true. A fork pull request gets the job summary instead, because that token cannot write.",
       "learnMore": "03-user-guide.html"
     },
     {
@@ -41,7 +41,7 @@
       "home": true,
       "status": "shipped",
       "question": "Does it need internet, an account, or an API key?",
-      "answer": "No, not for scan, issues, plan, pr-check, or audit. Two commands use the network only when you run them: intel update, and read-only github-fetch with a token you supply.",
+      "answer": "No, not for scan, issues, plan, pr-check, or audit. The command line uses the network only when you run intel update, github-fetch, projects --online, or pass --online to version --check or verify-install. The audit Action calls GitHub only when the workflow sets comment to true.",
       "learnMore": "10-security-and-privacy.html"
     },
     {
@@ -122,6 +122,14 @@
       "status": "shipped",
       "question": "How do I find a first project without a network call?",
       "answer": "Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.",
+      "learnMore": "02-quick-start.html"
+    },
+    {
+      "id": "sticky-pr",
+      "category": "Issues and PRs",
+      "status": "shipped",
+      "question": "How do I show the scan on a pull request without a new comment every push?",
+      "answer": "Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.",
       "learnMore": "02-quick-start.html"
     },
     {
