@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-16",
+  "reviewed": "2026-12-17",
   "items": [
     {
       "id": "what-is-it",
@@ -130,6 +130,14 @@
       "status": "shipped",
       "question": "How do I show the scan on a pull request without a new comment every push?",
       "answer": "Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.",
+      "learnMore": "02-quick-start.html"
+    },
+    {
+      "id": "welcome-lint",
+      "category": "Issues and PRs",
+      "status": "shipped",
+      "question": "How do I check that a project is ready for a new contributor?",
+      "answer": "Run contribsutra maintainer lint --root DIR. It reads CONTRIBUTING, the code of conduct, and issue templates, and each gap is one sentence. contribsutra maintainer templates --out DIR writes starter forms and a label list on your machine. It does not create labels on GitHub and it does not invent contributor names.",
       "learnMore": "02-quick-start.html"
     },
     {

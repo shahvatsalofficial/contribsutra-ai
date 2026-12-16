@@ -14,6 +14,7 @@
 | 1.10 | Human summary, explain, config outside the repo, share-safe reports, repro hash | Done in 0.6.0 |
 | 1.11 | Offline Up-For-Grabs project list with age and a health rank | Done in 0.6.1 |
 | 1.12 | One sticky pull request comment from the audit Action, edited in place, with a job-summary fallback | Done in 0.6.2 |
+| 1.13 | Welcome-file lint and local starter templates. No invented names and no GitHub label writes | Done in 0.6.3 |
 | 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
 | 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
@@ -229,6 +230,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.
 <summary>How do I show the scan on a pull request without a new comment every push?</summary>
 
 Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+<details>
+<summary>How do I check that a project is ready for a new contributor?</summary>
+
+Run contribsutra maintainer lint --root DIR. It reads CONTRIBUTING, the code of conduct, and issue templates, and each gap is one sentence. contribsutra maintainer templates --out DIR writes starter forms and a label list on your machine. It does not create labels on GitHub and it does not invent contributor names.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
 

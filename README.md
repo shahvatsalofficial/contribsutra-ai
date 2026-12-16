@@ -70,6 +70,7 @@ npx contribsutra-ai issues --issues ./issues.json --skills docs,python --out ./r
 | `run-tests` | One command you approve. Docker is a sandbox. No Docker means `verified_local_process`, not a sandbox |
 | `github-fetch` | Read-only GitHub, only when you pass a token |
 | `install-skills` | Copies the 25 skills. Host activation is not verified |
+| `maintainer lint` | Checks CONTRIBUTING, the code of conduct, and issue templates. `templates` writes starter files and does not add names |
 
 Exit codes: `0` ok · `1` gaps or a failed check · `2` bad usage.
 
@@ -86,6 +87,15 @@ More commands: [`docs/UNIQUE_FEATURES.md`](docs/UNIQUE_FEATURES.md). Proof: [`do
 ## Show the scan on a pull request
 
 Copy [`examples/sticky-comment.yml`](examples/sticky-comment.yml). The workflow posts one comment and edits that same comment on the next run. The action input `comment` defaults to false. A fork pull request gets the job summary, because that token cannot write. Set the repository variable `CONTRIBSUTRA_STICKY` to `false` to opt out. The command line never posts.
+
+## Check the welcome files
+
+```bash
+contribsutra maintainer lint --root .
+contribsutra maintainer templates --out ./welcome-pack
+```
+
+The lint reads `CONTRIBUTING`, the code of conduct, and issue templates. Each gap is one sentence. The template command writes starter forms and a label list into the folder you name. It does not create those labels on GitHub. It does not add people's names. A missing contributor table is reported. The command does not invent one. Copy [`examples/welcome-lint.yml`](examples/welcome-lint.yml) to run the same check on pull requests. That workflow is not a required check.
 
 ## What it will never do
 
@@ -309,6 +319,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.
 <summary>How do I show the scan on a pull request without a new comment every push?</summary>
 
 Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+<details>
+<summary>How do I check that a project is ready for a new contributor?</summary>
+
+Run contribsutra maintainer lint --root DIR. It reads CONTRIBUTING, the code of conduct, and issue templates, and each gap is one sentence. contribsutra maintainer templates --out DIR writes starter forms and a label list on your machine. It does not create labels on GitHub and it does not invent contributor names.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
 

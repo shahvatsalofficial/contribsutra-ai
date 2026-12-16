@@ -20,6 +20,7 @@ import {DEFAULT_WEIGHTS, loadWeightsConfig, runRankingBenchmark, generateBenchma
 import {scanMonorepo} from './monorepo.mjs';
 import {startMcpServer} from './mcp.mjs';
 import {toSarif, toJobSummary, generateGitHook, generateIdeBridgeConfig} from './bridges.mjs';
+import {lintWelcome, renderWelcome, writeWelcomeTemplates} from './welcome.mjs';
 import {VERSION} from '../core/version.mjs';
 
 export const UNIQUE_BOOLEAN = [
@@ -40,6 +41,7 @@ export const UNIQUE_HELP = `contribsutra <command> — contributor & maintainer 
   github-fetch --repo OWNER/REPO --token TOKEN [--cache-dir DIR] [--out FILE]
   claims --issues FILE --issue N [--as-of ISO] [--stale-days 14]
   maintainer audit --issues FILE  |  maintainer triage --packet FILE [--root DIR]
+  maintainer lint --root DIR [--json]  |  maintainer templates --out DIR [--force]
   run-tests --root DIR --command CMD [--approved --approved-command CMD]
   diff-evidence --root DIR [--base HEAD | --range A..B]
   recipe --root DIR
@@ -109,7 +111,23 @@ export async function uniqueCommand(cmd, sub, opts, io) {
       const diffEvidence = opts.root ? analyzeDiffEvidence({root: await existingRoot(opts.root)}) : undefined;
       return emit(triagePrPacket(packet, {diffEvidence}), opts, io);
     }
-    throw new Error('maintainer requires subcommand: audit or triage');
+    if (sub === 'lint') {
+      const result = await lintWelcome(await existingRoot(need(opts, 'root')));
+      if (opts.json) await emit(result, opts, io);
+      else {
+        const text = renderWelcome(result);
+        if (opts.out) await writeOut(opts.out, text);
+        if (!opts.quiet) io.out(text);
+      }
+      return result.ok ? 0 : 1;
+    }
+    if (sub === 'templates') {
+      const written = await writeWelcomeTemplates(need(opts, 'out'), {force: Boolean(opts.force)});
+      if (opts.json) return emit(written, {...opts, out: undefined}, io);
+      if (!opts.quiet) io.out(`Wrote ${written.wrote.length} files. Skipped ${written.skipped.length} that already existed.\n${written.note}\n`);
+      return 0;
+    }
+    throw new Error('maintainer requires subcommand: audit, triage, lint, or templates');
   }
 
   if (cmd === 'run-tests') {
