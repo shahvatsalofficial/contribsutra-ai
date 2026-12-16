@@ -51,6 +51,15 @@ npx contribsutra-ai plan --root ./the-repo --issues issues.json --issue 101 --ou
 npx contribsutra-ai pr-check --root ./the-repo --issue 101 --evidence evidence.json --out ./reports/pr
 ```
 
+## Check the welcome files
+
+```bash
+npx contribsutra-ai maintainer lint --root ./the-repo
+npx contribsutra-ai maintainer templates --out ./welcome-pack
+```
+
+The lint reads CONTRIBUTING, the code of conduct, and issue templates. Each gap is one sentence. The template command writes starter forms and a label list on your machine. It does not create labels on GitHub and it does not invent contributor names.
+
 ## Output formats
 
 | File | Best for |

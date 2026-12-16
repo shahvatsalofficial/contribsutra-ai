@@ -1,4 +1,4 @@
-# Implementation status — ContribSutra AI 0.6.2
+# Implementation status — ContribSutra AI 0.6.3
 
 | Capability | Source | Test | Status |
 |---|---|---|---|
@@ -17,6 +17,7 @@
 | Library import, human summary, explain, config, privacy, repro hash | `packages/index.mjs`, `packages/experience/` | `tests/experience.test.mjs` | Implemented, tested. `scanRepository` is the supported import. Config lives outside the inspected repo. IDE skill hosts are not verified |
 | Project list | `packages/grabs/` | `tests/projects.test.mjs` | Implemented, tested. `projects` reads a saved Up-For-Grabs list and prints its age. `--online` fetches again. Not the full directory. goodfirstissue.dev and CodeTriage are not in the file |
 | Sticky pull request comment | `packages/unique/sticky.mjs`, `.github/actions/audit` | `tests/sticky.test.mjs` | Implemented, tested. The command line does not post. The Action updates one comment only when `comment` is true. A read-only token falls back to the job summary. The first 200 issue comments are searched |
+| Welcome-file lint | `packages/unique/welcome.mjs` | `tests/welcome.test.mjs` | Implemented, tested. `maintainer lint` explains each missing welcome file. `maintainer templates` writes local starter files. No names are invented. No GitHub labels are created |
 
 **Instruction-only:** 20 specialist agents, 25 portable skills, 8 workflow specifications, 10 rules. They are text for a host agent; they are not independent AI processes.
 

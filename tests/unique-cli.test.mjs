@@ -98,7 +98,7 @@ test('uniqueCommand handles help, benchmark, recipe, codemap, licence, monorepo,
     await writeFile(packetFile, JSON.stringify({issueNumber: 10, evidence: {verified: [], userReported: ['npm test']}}));
     io = makeIo();
     assert.equal(await uniqueCommand('maintainer', 'triage', {packet: packetFile}, io), 0);
-    await assert.rejects(() => uniqueCommand('maintainer', 'nope', {}, makeIo()), /audit or triage/);
+    await assert.rejects(() => uniqueCommand('maintainer', 'nope', {}, makeIo()), /lint, or templates/);
 
     // journey programmes + record + summary + export
     io = makeIo();

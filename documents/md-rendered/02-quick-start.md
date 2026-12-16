@@ -10,7 +10,7 @@
 npx contribsutra-ai --version
 ```
 
-It prints the version (`0.6.2`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies. `contribsutra scan --root DIR` prints a short summary. Add `--json` for the machine report and `--plain` when you do not want colour.
+It prints the version (`0.6.3`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies. `contribsutra scan --root DIR` prints a short summary. Add `--json` for the machine report and `--plain` when you do not want colour.
 
 ## 2. See the proof first
 
@@ -50,6 +50,15 @@ Read the reasons and cautions next to each issue. An issue marked `eligible: no`
 npx contribsutra-ai plan --root ./the-repo --issues issues.json --issue 101 --out ./reports/plan
 npx contribsutra-ai pr-check --root ./the-repo --issue 101 --evidence evidence.json --out ./reports/pr
 ```
+
+## Check the welcome files
+
+```bash
+npx contribsutra-ai maintainer lint --root ./the-repo
+npx contribsutra-ai maintainer templates --out ./welcome-pack
+```
+
+The lint reads CONTRIBUTING, the code of conduct, and issue templates. Each gap is one sentence. The template command writes starter forms and a label list on your machine. It does not create labels on GitHub and it does not invent contributor names.
 
 ## Output formats
 
