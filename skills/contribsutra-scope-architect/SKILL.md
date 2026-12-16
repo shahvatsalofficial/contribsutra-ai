@@ -2,6 +2,7 @@
 name: contribsutra-scope-architect
 description: Reduce a contribution into a small, reviewable work package and acceptance checks.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

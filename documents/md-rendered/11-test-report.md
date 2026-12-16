@@ -8,7 +8,7 @@ Figures below are filled in from the recorded run in `test-results/` (raw TAP lo
 
 | Field | Value |
 |---|---|
-| Package | 0.5.0 |
+| Package | 0.6.0 |
 | Recorded proof | 0.4.1 at 2026-12-12T19:59:56.721Z |
 | Node.js | v24.15.0 |
 | Platform | win32/x64 |

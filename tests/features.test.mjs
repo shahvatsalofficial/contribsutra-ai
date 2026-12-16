@@ -257,14 +257,17 @@ test('CLI audit writes JSON, Markdown, HTML and checksums', async () => {
   assert.match(await readFile(path.join(d, 'audit-report.html'), 'utf8'), /Independent Audit Report/);
 });
 test('CLI doctor --root compares the repo requirement', () => {
-  const r = run('doctor', '--root', repo); assert.equal(r.status, 0);
+  const r = run('doctor', '--root', repo, '--json'); assert.equal(r.status, 0);
   assert.equal(JSON.parse(r.stdout).requirementChecks[0].tool, 'node');
+  const summary = run('doctor', '--root', repo, '--plain');
+  assert.match(summary.stdout, /Next step/);
+  assert.doesNotMatch(summary.stdout, /\u001b/);
 });
 test('CLI plan and pr-check accept options and validate numbers', () => {
-  const p = run('plan', '--root', repo, '--issues', issuesFile, '--issue', '101', '--mode', 'self-directed');
+  const p = run('plan', '--root', repo, '--issues', issuesFile, '--issue', '101', '--mode', 'self-directed', '--json');
   assert.equal(p.status, 0); assert.equal(JSON.parse(p.stdout).mode, 'self-directed');
   assert.equal(run('plan', '--root', repo, '--issues', issuesFile, '--issue', 'abc').status, 2);
-  const pr = run('pr-check', '--root', repo, '--issue', '101', '--evidence', path.join(root, 'fixtures/pr-evidence.json'));
+  const pr = run('pr-check', '--root', repo, '--issue', '101', '--evidence', path.join(root, 'fixtures/pr-evidence.json'), '--json');
   assert.equal(JSON.parse(pr.stdout).tests[0].verification, 'unverified_external_claim');
 });
 test('CLI works when launched through a symlink (npm bin shim)', async t => {

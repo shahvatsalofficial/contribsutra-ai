@@ -2,6 +2,7 @@
 name: contribsutra-test-mentor
 description: Design reproducible verification plans and distinguish run evidence from instructions.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

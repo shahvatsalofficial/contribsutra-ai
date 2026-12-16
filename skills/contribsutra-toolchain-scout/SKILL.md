@@ -2,6 +2,7 @@
 name: contribsutra-toolchain-scout
 description: Identify language ecosystems, CI entry points, package scripts and platform constraints.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI

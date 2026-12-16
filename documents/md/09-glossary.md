@@ -18,6 +18,12 @@
 | Fixture | A small synthetic repository or issue file used by tests |
 | Good first issue | A label some maintainers use for beginner-friendly work. A label is not consent |
 | Heuristic | A rule of thumb that can be wrong. Reported as inferred |
+| Repro hash | A hash of kind, time, verdict, and finding ids. It leaves out the operating system, Node version, and local paths. The sealed report still contains those host fields, so the full seal differs across machines |
+| Share-safe | A copy of a report with host details and the seal removed. It is for reading, not for verify |
+
+Finding ids are generated from the same list the `explain` command prints.
+
+{{rules}}
 | Instruction injection | Text that tries to give commands to an AI agent reading it |
 | Lifecycle | The ordered states from `discovered` to `submitted_by_human`. The tool stops at `planning` |
 | Negative control | A test input that must be flagged, proving the checks can fail |

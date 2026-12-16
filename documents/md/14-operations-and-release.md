@@ -8,11 +8,11 @@ ContribSutra is a command-line tool, not a service. There is nothing to deploy, 
 
 | Question | Answer |
 |---|---|
-| Logs | Errors go to stderr as one line prefixed `ContribSutra:`. No telemetry. |
+| Logs | Errors go to stderr, starting with `ContribSutra:`, plus a reason and a fix hint. No telemetry. |
 | Diagnostics | `contribsutra doctor` and the audit's environment section |
 | Rollback | `npm install contribsutra-ai@<previous version>`; reports are plain files |
 | Data retention | None. Reports are files you create and delete |
-| Upgrades | Reports carry `schemaVersion`; new fields are additive |
+| Upgrades | Reports carry `schemaVersion`; new fields are additive. `version --check` prints the installed version and does not call the network unless you also pass `--online` |
 
 {{svg:ci}}
 

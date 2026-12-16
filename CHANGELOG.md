@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-15
+- **Human summary:** `scan`, `doctor`, `plan`, and `pr-check` print a short result with a word, up to five finding ids, and the next command. `--json` prints the machine report. `--plain` and `NO_COLOR` remove colour. Colour is never the only signal.
+- **Explain:** `contribsutra explain ID` prints why, how to fix, and how a summary can hide the id. Dedicated rules are generated into the glossary. Any other well-formed id gets a short answer that says the catalogue has no dedicated sentence yet.
+- **Config:** `config init|show|validate` writes outside the inspected repository. A team preset lists required files. Ignore entries need a reason and an expiry. An unexpired ignore id is left out of the human summary. The sealed report still contains it.
+- **Privacy:** `privacy` lists files the tool can write and states that this process sends no telemetry. `purge` previews, then deletes the config directory only with `--yes`. `share-safe` drops host fields. `bug-report` previews a redacted diagnostic and uploads nothing.
+- **Library:** `import {scanRepository} from 'contribsutra-ai'` plus a hand-written `packages/index.d.ts`. Breaking changes still need a major version.
+- **Repro:** `SOURCE_DATE_EPOCH` and `--as-of` set the audit clock. `repro` hashes kind, time, verdict, and finding ids, and also prints raw and line-ending-normalised hashes. The full seal still includes the host, so it differs across operating systems.
+- **Skills:** each of the 25 skills declares `allowed-tools: Read`. Trigger checks are keyword overlap, not a model. Host activation stays not verified. Overlapping skills were not merged.
+- **Scan bounds:** `--concurrency` (1–8), `--max-files`, and `--time-budget` read the same default paths. A reached budget adds `SCAN_PARTIAL`.
+- **Offline proof:** `verify-install --online` reads the registry document for the installed version and reports whether a provenance attestation URL is present. It does not download the tarball. `docs/package.cdx.json` is a CycloneDX file with no runtime dependencies. Node's `--permission` mode denies file reads and child processes in a test. Node 24.15 has no `--allow-net`; a TCP connection was still allowed, so the fetch allowlist remains the network control.
+- **Gallery:** `docs/proof-gallery.json` is one shallow-clone scan of 20 public repositories. Source is not vendored. Issues, plans, and audits were not run on them.
+- **Scale:** 10000 one-byte files took 113631 ms on the Windows machine used for this change. The checked gate is 1000 files in under 45 seconds and under 200 MB of heap. A 3 second result is not claimed.
+- **Repro:** `docs/repro-golden.txt` is the demo-fixture repro hash. Ubuntu CI compares it. macOS was not run. The full seal still includes the host.
+- **Report shell:** English and Spanish shells, plus an Arabic `dir`. axe reported no violations on one sample report on the maintainer machine. Color contrast was not fully checked. CI skips that test because `fast-check` stays the only devDependency. A screen reader was not used. Finding sentences stay English.
+- **Windows executable:** `node scripts/sea.mjs --out DIR` builds an executable that printed `0.6.0` and scanned the demo fixture. A `payload` folder must sit beside it. It is not Authenticode signed. Linux is the manual `sea.yml` workflow. A machine with Node uninstalled was not tested.
+- **Not in this release:** OpenSSF gold, a Scorecard score of 10, a third-party security review, a paid bug bounty, an Authenticode signature, a USB test on a machine with no Node, a screen reader pass, a measured 3 second scan of 10000 files, and full chapter translations. macOS stays a manual workflow. The recorded proof file is still the 0.4.1 run.
+
 ## 0.5.0 — 2026-12-13
 - **One FAQ source:** `docs/faq.json` holds 35 answers. `npm run docs:build` copies them into the README, the FAQ page, and `llms.txt`. A test fails if a copy drifts or a planned answer pretends to be shipped.
 - **README:** shorter page, three paths (contributor, maintainer, agent user), light and dark lockup, and a terminal image taken from `docs/proof/cli-version.txt`. The lockup bytes match the Drive brand kit.

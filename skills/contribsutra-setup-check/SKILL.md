@@ -2,6 +2,7 @@
 name: contribsutra-setup-check
 description: Run bounded environment diagnostics and suggest safe follow-up steps.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
 ---

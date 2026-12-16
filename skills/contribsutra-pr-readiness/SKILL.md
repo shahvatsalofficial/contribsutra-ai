@@ -2,6 +2,7 @@
 name: contribsutra-pr-readiness
 description: Prepare reviewable PR descriptions, risks and evidence statuses without submission.
 license: Apache-2.0
+allowed-tools: Read
 metadata:
   author: Vatsal Shah
   project: ContribSutra AI
