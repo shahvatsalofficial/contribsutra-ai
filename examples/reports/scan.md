@@ -66,4 +66,4 @@ Declared scripts \(not run\): test; lint
 - Git revision is local metadata, not a signature of the hashed files
 
 ---
-ContribSutra AI 0.6.1 · created by Vatsal Shah · Apache-2.0
+ContribSutra AI 0.6.2 · created by Vatsal Shah · Apache-2.0

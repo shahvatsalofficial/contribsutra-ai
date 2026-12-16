@@ -1,5 +1,5 @@
 name: ContribSutra AI Audit
-description: Run read-only offline ContribSutra AI pre-contribution intel scan, emit SARIF 2.1.0, and write a GitHub Actions job summary.
+description: Run a read-only offline ContribSutra AI intel scan, emit SARIF 2.1.0, and write a GitHub Actions job summary. Set comment to true to update one pull request comment. The command line never posts.
 
 inputs:
   root:
@@ -14,6 +14,14 @@ inputs:
     description: Optional severity threshold (none, low, medium, high, critical)
     required: false
     default: 'none'
+  comment:
+    description: Set true to post one sticky pull request comment and edit it on the next run. Default false is the opt-out. The command line never posts.
+    required: false
+    default: 'false'
+  report-url:
+    description: HTTPS github.com link to the full report, usually the Actions run URL.
+    required: false
+    default: ''
 
 outputs:
   sarif-file:
@@ -35,35 +43,11 @@ runs:
         CS_SARIF_FILE: ${{ inputs.sarif-file }}
         CS_FAIL_ON: ${{ inputs.fail-on }}
         CS_ACTION_PATH: ${{ github.action_path }}
-      run: |
-        set -euo pipefail
-        node --input-type=module -e '
-          import {writeFileSync, appendFileSync} from "node:fs";
-          import path from "node:path";
-          import {pathToFileURL} from "node:url";
-
-          const actionRoot = path.resolve(process.env.CS_ACTION_PATH, "..", "..", "..");
-          const {runIntel} = await import(pathToFileURL(path.join(actionRoot, "packages", "intel", "index.mjs")).href);
-          const {toSarif, toJobSummary} = await import(pathToFileURL(path.join(actionRoot, "packages", "unique", "bridges.mjs")).href);
-
-          const {report} = await runIntel({root: process.env.CS_ROOT || "."});
-          const sarif = toSarif(report);
-          const sarifPath = process.env.CS_SARIF_FILE || "contribsutra-intel.sarif";
-          writeFileSync(sarifPath, `${JSON.stringify(sarif, null, 2)}\n`, "utf8");
-
-          const summary = toJobSummary(report);
-          if (process.env.GITHUB_STEP_SUMMARY) {
-            appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary, "utf8");
-          }
-
-          const order = ["info", "low", "medium", "high", "critical"];
-          const failOn = (process.env.CS_FAIL_ON || "none").toLowerCase();
-          const threshold = order.indexOf(failOn);
-          if (threshold >= 0) {
-            const breached = report.findings.some(f => order.indexOf(f.severity) >= threshold);
-            if (breached) {
-              console.error(`ContribSutra AI found findings at or above severity "${failOn}".`);
-              process.exit(1);
-            }
-          }
-        '
+        CS_COMMENT: ${{ inputs.comment }}
+        CS_REPORT_URL: ${{ inputs.report-url }}
+        CS_IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        CS_PR_NUMBER: ${{ github.event.pull_request.number }}
+        CS_REPOSITORY: ${{ github.repository }}
+        CS_API_URL: ${{ github.api_url }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: node "$CS_ACTION_PATH/../../../scripts/action-audit.mjs"

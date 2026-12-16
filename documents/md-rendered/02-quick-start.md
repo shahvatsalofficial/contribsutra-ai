@@ -10,7 +10,7 @@
 npx contribsutra-ai --version
 ```
 
-It prints the version (`0.6.1`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies. `contribsutra scan --root DIR` prints a short summary. Add `--json` for the machine report and `--plain` when you do not want colour.
+It prints the version (`0.6.2`). If `npx` asks to install the package, accept: it downloads one small package with zero runtime dependencies. `contribsutra scan --root DIR` prints a short summary. Add `--json` for the machine report and `--plain` when you do not want colour.
 
 ## 2. See the proof first
 

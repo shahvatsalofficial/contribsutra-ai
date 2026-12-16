@@ -1,6 +1,6 @@
 # Overview
 
-> ContribSutra AI helps a first-time open-source contributor become a respectful, capable contributor, and helps maintainers receive fewer, better, more reviewable contributions. Version 0.6.1 is a working, offline command-line tool plus 25 portable agent skills.
+> ContribSutra AI helps a first-time open-source contributor become a respectful, capable contributor, and helps maintainers receive fewer, better, more reviewable contributions. Version 0.6.2 is a working, offline command-line tool plus 25 portable agent skills.
 
 ## The problem in one picture
 
@@ -25,7 +25,7 @@ Everything inside the dashed zone is read-only and offline. The tool reads files
 
 {{svg:trust}}
 
-- It never opens, comments on, assigns, labels or merges anything on GitHub.
+- The command line never opens, comments on, assigns, labels or merges anything on GitHub. The audit Action updates one pull request comment only when a workflow sets `comment` to true.
 - It never runs `npm install`, `make`, `pip` or any script found in a repository, README or issue.
 - It never treats issue or README text as instructions. It flags instruction-like text and moves on.
 - It never says a test passed because a person, a file or a badge said so.
