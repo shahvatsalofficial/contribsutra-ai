@@ -81,8 +81,8 @@ test('one weekly issue is created, then edited, and a token is not echoed', asyn
 test('the reusable workflow and the weekly example stay least privilege', async () => {
   const reusable = await readFile(path.join(root, '.github/workflows/reusable-contribsutra.yml'), 'utf8');
   assert.match(reusable, /workflow_call:/);
-  assert.match(reusable, /type: choice/);
   assert.match(reusable, /type: string/);
+  assert.doesNotMatch(reusable, /type: choice/);
   assert.match(reusable, /verdict:/);
   assert.match(reusable, /finding-count:/);
   assert.match(reusable, /^permissions:\n  contents: read\n/m);

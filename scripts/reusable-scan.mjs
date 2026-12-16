@@ -21,6 +21,6 @@ if (!FAIL_LEVELS.includes(failOn)) {
 const report = await scanRepository(root);
 const result = summarizeScan(report, {failOn});
 const lines = `verdict=${result.verdict}\nfinding-count=${result.findingCount}\nsummary=${result.summary}\n`;
+process.stdout.write(lines);
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, lines);
-else process.stdout.write(lines);
 process.exit(result.ok ? 0 : 1);

@@ -4,13 +4,8 @@ on:
   workflow_call:
     inputs:
       fail-on:
-        description: Fail when a finding is at this severity or above. none never fails.
-        type: choice
-        options:
-          - none
-          - info
-          - review
-          - important
+        description: Fail when a finding is at this severity or above. One of none, info, review, important. none never fails.
+        type: string
         default: none
       root:
         description: Directory to scan, relative to the repository root.
