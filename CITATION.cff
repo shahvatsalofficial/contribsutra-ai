@@ -6,7 +6,7 @@ type: software
 authors:
   - family-names: Shah
     given-names: Vatsal
-version: 0.6.3
+version: 0.6.4
 date-released: 2026-12-17
 license: Apache-2.0
 repository-code: "https://github.com/shahvatsalofficial/contribsutra-ai"

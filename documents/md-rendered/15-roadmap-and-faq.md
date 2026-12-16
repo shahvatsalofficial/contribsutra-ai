@@ -15,6 +15,7 @@
 | 1.11 | Offline Up-For-Grabs project list with age and a health rank | Done in 0.6.1 |
 | 1.12 | One sticky pull request comment from the audit Action, edited in place, with a job-summary fallback | Done in 0.6.2 |
 | 1.13 | Welcome-file lint and local starter templates. No invented names and no GitHub label writes | Done in 0.6.3 |
+| 1.14 | Reusable offline scan workflow, plus a weekly example that updates one issue | Done in 0.6.4 |
 | 2 | Developer environment: safe git change summary and Dev Container checks. Opt-in test runner shipped (Docker sandbox, or a labelled local process when Docker is absent) | Next for the remaining items |
 | 3 | GitHub read-only: `github-fetch` is opt-in (ETag cache, rate-limit backoff). Live freshness on by default is not done | Partial |
 | 4 | Quality and learning: richer opt-in explanations, patch review with attributable evidence | Planned |
@@ -230,6 +231,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.
 <summary>How do I show the scan on a pull request without a new comment every push?</summary>
 
 Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+<details>
+<summary>How do I run the scan from another repository's workflow?</summary>
+
+Copy the five-line job in examples/reusable-scan.yml. It calls the reusable workflow and stays offline. Copy examples/weekly-track.yml only if you want one Monday issue that the next run edits. The command line does not open that issue.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
 

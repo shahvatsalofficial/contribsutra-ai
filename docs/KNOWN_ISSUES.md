@@ -1,11 +1,12 @@
 # Known issues and limits
 
-These limits are current for 0.6.3. They are not a security review.
+These limits are current for 0.6.4. They are not a security review.
 
 - OpenSSF gold is not earned. The Best Practices badge is in progress. Scorecard is not 10.
 - The default commands do not open a network connection. `intel update`, `github-fetch`, and `--online` (including `projects --online`) do, and only when you run them. `projects` without `--online` reads the saved file only.
 - The command line does not post to GitHub. The audit Action posts one comment only when `comment` is true. It edits a comment it can see in the first 200 issue comments. A read-only token, including a fork pull request, writes the job summary instead. shahvatsal.com was not updated.
 - `maintainer lint` does not invent a contributor list. `maintainer templates` writes a local label list and does not create those labels on GitHub. OpenSSF gold is still not earned.
+- The reusable workflow does not call the network. `examples/weekly-track.yml` updates one issue only after you copy it. It is not enabled in this repository. shahvatsal.com was not updated.
 - The saved project list is not the full Up-For-Grabs directory. The GitHub contents API returned 1000 names. Six of the eight sampled files had a GitHub repository URL on 2026-12-16. goodfirstissue.dev and CodeTriage had no JSON document, so they are absent. Stars are shown and are not part of the score.
 - A sealed report includes the host (Node, operating system, paths). `contribsutra repro` prints a smaller hash that leaves those fields out. Two machines still will not share the full seal.
 - Windows and Linux CI both run the tests. macOS is a manual workflow and is not a required check.

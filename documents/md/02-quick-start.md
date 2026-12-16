@@ -60,6 +60,18 @@ npx contribsutra-ai maintainer templates --out ./welcome-pack
 
 The lint reads CONTRIBUTING, the code of conduct, and issue templates. Each gap is one sentence. The template command writes starter forms and a label list on your machine. It does not create labels on GitHub and it does not invent contributor names.
 
+## Call the scan from another repository
+
+```yaml
+jobs:
+  scan:
+    uses: shahvatsalofficial/contribsutra-ai/.github/workflows/reusable-contribsutra.yml@v0.6.4
+    with:
+      fail-on: none
+```
+
+The job reads the repository on the runner. It does not call the network. Copy `examples/weekly-track.yml` only if you want one Monday issue that the next run edits. The command line does not open that issue.
+
 ## Output formats
 
 | File | Best for |

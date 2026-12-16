@@ -16,7 +16,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 export function validateFaq(faq) {
   if (!faq || typeof faq !== 'object' || !Array.isArray(faq.items)) throw new Error('faq must be an object with items');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(faq.reviewed || '')) throw new Error('faq.reviewed must be YYYY-MM-DD');
-  if (faq.items.length !== 42) throw new Error(`faq must have 42 questions, found ${faq.items.length}`);
+  if (faq.items.length !== 43) throw new Error(`faq must have 43 questions, found ${faq.items.length}`);
   const ids = new Set();
   for (const item of faq.items) {
     if (!item || typeof item !== 'object') throw new Error('faq item must be an object');

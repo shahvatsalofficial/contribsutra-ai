@@ -1,0 +1,5 @@
+jobs:
+  scan:
+    uses: shahvatsalofficial/contribsutra-ai/.github/workflows/reusable-contribsutra.yml@v0.6.4
+    with:
+      fail-on: none

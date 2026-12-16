@@ -1,7 +1,7 @@
 {
   "name": "contribsutra-ai",
   "description": "ContribSutra AI — contributor onboarding and maintainer-respect agent skills",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "author": {
     "name": "Vatsal Shah"
   },

@@ -6,7 +6,7 @@
     "component": {
       "type": "library",
       "name": "contribsutra-ai",
-      "version": "0.6.3",
+      "version": "0.6.4",
       "licenses": [
         {
           "license": {

@@ -133,6 +133,14 @@
       "learnMore": "02-quick-start.html"
     },
     {
+      "id": "reusable-scan",
+      "category": "Issues and PRs",
+      "status": "shipped",
+      "question": "How do I run the scan from another repository's workflow?",
+      "answer": "Copy the five-line job in examples/reusable-scan.yml. It calls the reusable workflow and stays offline. Copy examples/weekly-track.yml only if you want one Monday issue that the next run edits. The command line does not open that issue.",
+      "learnMore": "02-quick-start.html"
+    },
+    {
       "id": "welcome-lint",
       "category": "Issues and PRs",
       "status": "shipped",
