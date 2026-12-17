@@ -1,0 +1,46 @@
+name: Reusable ContribSutra scan
+# Offline scan. Not a required check. It does not open issues.
+on:
+  workflow_call:
+    inputs:
+      fail-on:
+        description: Fail when a finding is at this severity or above. One of none, info, review, important. none never fails.
+        type: string
+        default: none
+      root:
+        description: Directory to scan, relative to the repository root.
+        type: string
+        default: .
+    outputs:
+      verdict:
+        description: clear, gaps, or partial.
+        value: ${{ jobs.scan.outputs.verdict }}
+      finding-count:
+        description: How many findings the scan recorded.
+        value: ${{ jobs.scan.outputs.finding-count }}
+      summary:
+        description: One line with no tokens.
+        value: ${{ jobs.scan.outputs.summary }}
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: Offline scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      verdict: ${{ steps.scan.outputs.verdict }}
+      finding-count: ${{ steps.scan.outputs.finding-count }}
+      summary: ${{ steps.scan.outputs.summary }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - id: scan
+        env:
+          CS_FAIL_ON: ${{ inputs.fail-on || 'none' }}
+          CS_ROOT: ${{ inputs.root || '.' }}
+        run: node scripts/reusable-scan.mjs

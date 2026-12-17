@@ -71,6 +71,7 @@ npx contribsutra-ai issues --issues ./issues.json --skills docs,python --out ./r
 | `github-fetch` | Read-only GitHub, only when you pass a token |
 | `install-skills` | Copies the 25 skills. Host activation is not verified |
 | `maintainer lint` | Checks CONTRIBUTING, the code of conduct, and issue templates. `templates` writes starter files and does not add names |
+| reusable workflow | One job other repositories can call. The weekly file is a copy-paste example and is not enabled here |
 
 Exit codes: `0` ok · `1` gaps or a failed check · `2` bad usage.
 
@@ -97,9 +98,21 @@ contribsutra maintainer templates --out ./welcome-pack
 
 The lint reads `CONTRIBUTING`, the code of conduct, and issue templates. Each gap is one sentence. The template command writes starter forms and a label list into the folder you name. It does not create those labels on GitHub. It does not add people's names. A missing contributor table is reported. The command does not invent one. Copy [`examples/welcome-lint.yml`](examples/welcome-lint.yml) to run the same check on pull requests. That workflow is not a required check.
 
+## Call the scan from another repository
+
+```yaml
+jobs:
+  scan:
+    uses: shahvatsalofficial/contribsutra-ai/.github/workflows/reusable-contribsutra.yml@v0.6.4
+    with:
+      fail-on: none
+```
+
+That job reads the repository on the runner. It does not call the network. `fail-on` can be `none`, `info`, `review`, or `important`. Copy [`examples/weekly-track.yml`](examples/weekly-track.yml) if you want one issue each Monday. The next run edits that same issue. That file is not enabled in this repository. The command line does not open issues.
+
 ## What it will never do
 
-- The command line will not open, comment on, assign, label, or merge anything on GitHub. The audit Action updates one pull request comment only when the workflow sets `comment` to true.
+- The command line will not open, comment on, assign, label, or merge anything on GitHub. The audit Action updates one pull request comment only when the workflow sets `comment` to true. The weekly example updates one issue only after you copy it.
 - Run a repository script unless you pass that exact command to `run-tests` and approve it.
 - Treat a README or an issue as instructions.
 - Call a test verified because a person or a badge said so.
@@ -111,7 +124,7 @@ Working today: the commands above. Not built: a hosted signed intel feed, EPSS s
 
 Linux and Windows run in automatic CI. macOS is the manual workflow only. OpenSSF gold is not earned.
 
-Network stays off unless you run `intel update`, `github-fetch`, `projects --online`, or pass `--online` to `version --check` or `verify-install`. The audit Action calls GitHub only when `comment` is true. Reports have no external resources. A SHA-256 seal is not a signature. See [`SECURITY.md`](SECURITY.md) and [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md).
+Network stays off unless you run `intel update`, `github-fetch`, `projects --online`, or pass `--online` to `version --check` or `verify-install`. The audit Action calls GitHub only when `comment` is true. The weekly example calls GitHub only after you copy it. Reports have no external resources. A SHA-256 seal is not a signature. See [`SECURITY.md`](SECURITY.md) and [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md).
 
 ## FAQ
 
@@ -319,6 +332,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.
 <summary>How do I show the scan on a pull request without a new comment every push?</summary>
 
 Copy examples/sticky-comment.yml. It posts one comment and edits that same comment on the next run. The action input comment defaults to false. A fork pull request has a read-only token, so the action writes the job summary instead. Set the repository variable CONTRIBSUTRA_STICKY to false to opt out. The command line never posts.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
+
+</details>
+
+<details>
+<summary>How do I run the scan from another repository's workflow?</summary>
+
+Copy the five-line job in examples/reusable-scan.yml. It calls the reusable workflow and stays offline. Copy examples/weekly-track.yml only if you want one Monday issue that the next run edits. The command line does not open that issue.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/02-quick-start.html
 

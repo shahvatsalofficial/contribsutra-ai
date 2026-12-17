@@ -33,4 +33,4 @@
 - The plan teaches steps; it does not write the solution for you
 
 ---
-ContribSutra AI 0.6.3 · created by Vatsal Shah · Apache-2.0
+ContribSutra AI 0.6.4 · created by Vatsal Shah · Apache-2.0

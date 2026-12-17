@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.6.4 — 2026-12-17
+- **Reusable workflow:** `.github/workflows/reusable-contribsutra.yml` runs the offline scan. Inputs are `fail-on` (`none`, `info`, `review`, `important`) and `root`. Outputs are `verdict`, `finding-count`, and `summary`. It also runs on pull requests in this repository and is not a required check. It does not call the network.
+- **Weekly example:** `examples/weekly-track.yml` is a Monday 09:00 UTC cron. It calls the reusable workflow, then opens one tracking issue or edits that same issue. It is not enabled in this repository. A fork or a missing token prints a reason and does not fail the job. The command line does not open issues. shahvatsal.com was not updated.
+
 ## 0.6.3 — 2026-12-17
 - **Welcome files:** `contribsutra maintainer lint --root DIR` reads CONTRIBUTING, the code of conduct, and issue templates. Each gap is one sentence. A missing `.all-contributorsrc` is reported. The command does not invent names. If that file exists, logins and help kinds are checked, and an email address is rejected. `contribsutra maintainer templates --out DIR` writes starter issue forms, a local label list, and an empty `CONTRIBUTORS.md`. It skips files that already exist unless `--force` is set. It does not create labels on GitHub. `.github/workflows/welcome.yml` runs the lint in this repository and is not a required check. `examples/welcome-lint.yml` is the copy-paste workflow. shahvatsal.com was not updated.
 

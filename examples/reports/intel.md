@@ -1,7 +1,7 @@
 # ContribSutra AI — Intel Report
 
 **Schema:** 1.0  
-**Integrity:** SHA-256 seal verified \(ab3a4efcf562c3c7…\)  
+**Integrity:** SHA-256 seal verified \(5862ce2aac3a5ead…\)  
 **Trust boundary:** Imported content is untrusted. No GitHub writes, network calls or repository scripts were executed.  
 
 **Mode:** scan  
@@ -53,4 +53,4 @@ _This intel is the small bundled seed. A clean result is not a clean bill of hea
 - This is not a penetration test, a legal opinion on licences, or a substitute for the maintainers' own security process.
 
 ---
-ContribSutra AI 0.6.3 · created by Vatsal Shah · Apache-2.0
+ContribSutra AI 0.6.4 · created by Vatsal Shah · Apache-2.0
