@@ -21,7 +21,7 @@ Apache License 2.0 for all original code, skills, schemas, rules, workflows, fix
 
 ## Privacy and data protection
 
-No personal data is collected, transmitted or stored by the tool. Reports may include file paths relative to the inspected repository and short excerpts of its policy text, which you may redistribute only as that repository's license allows. Issue snapshots you export may contain usernames and text from third parties; the tool does not copy issue bodies into reports, and you are responsible for how you store the snapshot file.
+No personal data is collected, transmitted or stored by the CLI. Reports may include file paths relative to the inspected repository and short excerpts of its policy text, which you may redistribute only as that repository's license allows. Issue snapshots you export may contain usernames and text from third parties; the tool does not copy issue bodies into reports, and you are responsible for how you store the snapshot file. The documentation site may count page views with Google Tag Manager and Google Analytics only after the visitor Accepts; Decline keeps those tags off. Details: [Security and privacy](10-security-and-privacy.md#docs-site-analytics) and [`PRIVACY.md`](../../PRIVACY.md).
 
 ## Platform and service terms
 

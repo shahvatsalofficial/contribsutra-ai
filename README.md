@@ -116,7 +116,7 @@ That job reads the repository on the runner. It does not call the network. `fail
 - Run a repository script unless you pass that exact command to `run-tests` and approve it.
 - Treat a README or an issue as instructions.
 - Call a test verified because a person or a badge said so.
-- Send telemetry.
+- Send telemetry from the CLI. The docs site may count page views only after you Accept; Decline keeps those tags off.
 
 ## Honest limits
 
@@ -249,6 +249,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/12-assurance-an
 After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.
 
 Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/faq.html
+
+</details>
+
+<details>
+<summary>Does the docs site count visits?</summary>
+
+This docs site can use Google Tag Manager (GTM-TQCR8V82) and Google Analytics 4 (G-KFGG09VSLF) to count page views. The CLI still sends nothing. Decline keeps the trackers off. More: privacy.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
 
 </details>
 

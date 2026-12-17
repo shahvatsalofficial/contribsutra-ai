@@ -42,4 +42,6 @@ Page: https://shahvatsalofficial.github.io/contribsutra-ai/09-glossary.html#rule
 | `verified_local_process` | A test command you approved, run on this machine because Docker was absent. Not a sandbox result |
 | Sandbox result | A `run-tests` result from Docker with `--network none` and `--read-only`. A local process is not this |
 | FAQ source | `docs/faq.json`. The README, the site, and `llms.txt` are copies. Edit the source |
+| Google Tag Manager | A Google tool that loads tags such as Analytics | Docs site container `GTM-TQCR8V82` loads only after Accept |
+| Google Analytics 4 | Visit counting for the docs site | Measurement ID `G-KFGG09VSLF`; stream ID `16573907997`; off until Accept |
 | Service worker | A browser cache for the documentation site after one visit. It is not the CLI and it sends nothing |

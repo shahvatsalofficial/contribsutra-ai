@@ -151,6 +151,15 @@ Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/faq.html
 
 </details>
 
+<details>
+<summary>Does the docs site count visits?</summary>
+
+This docs site can use Google Tag Manager (GTM-TQCR8V82) and Google Analytics 4 (G-KFGG09VSLF) to count page views. The CLI still sends nothing. Decline keeps the trackers off. More: privacy.
+
+Learn more: https://shahvatsalofficial.github.io/contribsutra-ai/10-security-and-privacy.html
+
+</details>
+
 ### Reports and evidence
 
 <details>

@@ -30,7 +30,11 @@
 
 ## Privacy
 
-No telemetry, accounts or cookies. No network calls except `contribsutra intel update` and read-only `github-fetch`, which run only when you run them. Reports contain relative paths, hashes and redacted short excerpts. Issue bodies are scanned and discarded. The doctor report contains tool versions and the Node/OS facts shown in the report, not environment variables or home paths. Review any report before sharing it: redaction is heuristic.
+The CLI has no telemetry, accounts, or product cookies. No network calls except `contribsutra intel update`, read-only `github-fetch`, `projects --online`, and the optional `--online` checks on `version --check` and `verify-install`, which run only when you run them. Reports contain relative paths, hashes and redacted short excerpts. Issue bodies are scanned and discarded. The doctor report contains tool versions and the Node/OS facts shown in the report, not environment variables or home paths. Review any report before sharing it: redaction is heuristic.
+
+## Docs site analytics
+
+The GitHub Pages site can load Google Tag Manager (`GTM-TQCR8V82`) and Google Analytics 4 (`G-KFGG09VSLF`, stream **ContribSutra AI**, stream URL `https://shahvatsalofficial.github.io/contribsutra-ai/`, stream ID `16573907997`) after the visitor Accepts the banner. Decline keeps those tags off. Nothing is stored or sent until Accept. The choice is kept in `localStorage` as `cs-docs-analytics`. Ads and ad personalization stay denied. Footer **Cookie settings** opens the banner again. The CLI still collects nothing. See also [`PRIVACY.md`](../../PRIVACY.md).
 
 ## What the seal is not
 
