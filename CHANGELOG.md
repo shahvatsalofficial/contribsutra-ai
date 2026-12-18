@@ -4,6 +4,7 @@
 
 - **Docs site analytics:** GitHub Pages shows a consent bar. Accept loads Google Tag Manager `GTM-TQCR8V82` and Google Analytics 4 `G-KFGG09VSLF` (stream ContribSutra AI, stream ID `16573907997`). Decline keeps them off. Choice is `cs-docs-analytics` in local storage. Footer Cookie settings reopens the bar. The CLI still has no telemetry. See `PRIVACY.md`. No npm republish for this docs change.
 - **Docs hero lockups:** `.lockup` no longer sets `display`, so `.dark-only` stays hidden on light and auto. Mix and dark auto show the dark lockup only. Fixes the stacked double logo on Pages.
+- **Docs layout:** phone-first scenario grid (no four-column squeeze), FAQ answers as tappable cards, one short hero entrance, and the install bar hides while the consent bar is open.
 
 ## 0.6.4 — 2026-12-17
 - **Reusable workflow:** `.github/workflows/reusable-contribsutra.yml` runs the offline scan. Inputs are `fail-on` (`none`, `info`, `review`, `important`) and `root`. Outputs are `verdict`, `finding-count`, and `summary`. It also runs on pull requests in this repository and is not a required check. It does not call the network.
