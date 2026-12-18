@@ -29,6 +29,17 @@ test('light theme is the default and dark is remembered by choice only', async (
   assert.match(home, /ok\[t\]\?t:'light'/);
   assert.match(home, /class="icon-btn theme-btn"/);
 });
+test('hero lockups stay theme-gated and .lockup never forces display', async () => {
+  const css = await readFile(path.join(root, 'documents/site/site.css'), 'utf8');
+  const home = await readFile(path.join(html, 'index.html'), 'utf8');
+  assert.match(home, /class="lockup light-only"/);
+  assert.match(home, /class="lockup dark-only"/);
+  assert.match(css, /\.light-only\{display:block\}/);
+  assert.match(css, /\.dark-only\{display:none\}/);
+  assert.match(css, /\[data-theme=dark\]\.light-only|\[data-theme=dark\] \.light-only/);
+  assert.match(css, /\[data-theme=mix\] \.light-only\{display:none\}|\[data-theme=mix\]\.light-only/);
+  assert.doesNotMatch(css, /\.lockup\{display\s*:/, '.lockup must not set display or it overrides .dark-only');
+});
 test('every internal link and asset in the site resolves', async () => {
   const broken = [];
   for (const f of await pages()) {

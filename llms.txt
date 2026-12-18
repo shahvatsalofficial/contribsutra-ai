@@ -34,7 +34,7 @@ ContribSutra never opens PRs, comments, assigns issues or runs a repository's sc
 <!-- faq:start -->
 ## FAQ
 
-Reviewed 2026-12-17. Source: docs/faq.json. Do not edit this copy by hand.
+Reviewed 2026-12-18. Source: docs/faq.json. Do not edit this copy by hand.
 
 - **What is ContribSutra AI, in one sentence?** (shipped) It is an offline command-line tool and 25 text skill files that help a first-time contributor understand a repository, pick a suitable issue, plan a small change, and prepare an honest review packet.
 - **Who is it for?** (shipped) First-time contributors, maintainers who want fewer low-quality pull requests, mentors running a workshop, and people who use an AI coding tool and still want a human to submit the change.
@@ -48,6 +48,7 @@ Reviewed 2026-12-17. Source: docs/faq.json. Do not edit this copy by hand.
 - **Is anything sent anywhere?** (shipped) Not by the default commands. intel update downloads one sealed bundle when you ask. github-fetch reads GitHub only when you pass a token. There is no telemetry.
 - **Can I share a report safely?** (shipped) Read it first. Redaction is a heuristic and cannot prove that nothing sensitive remains. A SHA-256 seal detects accidental change. It is not a signature.
 - **Does the documentation site work offline?** (shipped) After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.
+- **Does the docs site count visits?** (shipped) This docs site can use Google Tag Manager (GTM-TQCR8V82) and Google Analytics 4 (G-KFGG09VSLF) to count page views. The CLI still sends nothing. Decline keeps the trackers off. More: privacy.
 - **What does scan give me?** (shipped) A map of README, CONTRIBUTING, license, conduct, security policy, templates, manifests, and CI, each with a file path and a SHA-256. Git metadata is not a signature.
 - **What does issues give me?** (shipped) A ranked shortlist from an issue snapshot you exported yourself. It declines closed, assigned, locked, security-like, and instruction-like issues and prints the reason.
 - **How do I find a first project without a network call?** (shipped) Run contribsutra projects. It reads a saved list of Up-For-Grabs repositories and prints how many days old that list is. The score uses last push, license, and whether the open-issue count is between 1 and 100. It does not add a point for each label. Add --online only when you want a fresh fetch. goodfirstissue.dev and CodeTriage are not in the file.

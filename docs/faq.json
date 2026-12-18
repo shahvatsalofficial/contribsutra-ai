@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-17",
+  "reviewed": "2026-12-18",
   "items": [
     {
       "id": "what-is-it",
@@ -99,6 +99,14 @@
       "question": "Does the documentation site work offline?",
       "answer": "After one visit, the site stores pages in a service worker on that browser. The CLI does not need the site. The service worker is not a hosted app and does not send data.",
       "learnMore": "faq.html"
+    },
+    {
+      "id": "optional-visit-count",
+      "category": "Safety and offline",
+      "status": "shipped",
+      "question": "Does the docs site count visits?",
+      "answer": "This docs site can use Google Tag Manager (GTM-TQCR8V82) and Google Analytics 4 (G-KFGG09VSLF) to count page views. The CLI still sends nothing. Decline keeps the trackers off. More: privacy.",
+      "learnMore": "10-security-and-privacy.html"
     },
     {
       "id": "scan-gives",

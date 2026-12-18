@@ -189,8 +189,20 @@ const footer = () => `<footer class="site-foot"><div class="foot-in"><div class=
 <div><p class="foot-title">Reference</p><ul><li><a href="08-technical-reference.html">Technical reference</a></li><li><a href="06-evidence-model-and-rules.html">Rules and evidence</a></li><li><a href="09-glossary.html">Glossary</a></li></ul></div>
 <div><p class="foot-title">Trust</p><ul><li><a href="10-security-and-privacy.html">Security</a></li><li><a href="12-assurance-and-evidence.html">Assurance</a></li><li><a href="13-legal-and-governance.html">Legal</a></li></ul></div>
 <div><p class="foot-title">Project</p><ul><li><a href="${GH}" rel="noopener">GitHub</a></li><li><a href="${NPM}" rel="noopener">npm</a></li><li><a href="faq.html">FAQ</a></li><li><a href="brand.html">Brand</a></li><li><a href="${GH}/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li></ul></div></div>
-<p class="legal">ContribSutra AI ${V}. A verdict of READY_FOR_HUMAN_REVIEW means no onboarding gaps were found at supported default paths: it is not an approval, a certification or legal advice. GitHub, Claude, Cursor, Codex, Copilot, Gemini and other names belong to their owners; no endorsement is implied.</p></footer>`;
-const tail = idx => `<script>window.__DOCS_INDEX__=${JSON.stringify(idx).replace(/</g, '\\u003c')}</script><script src="assets/site.js" defer></script></body></html>`;
+<p class="legal">ContribSutra AI ${V}. A verdict of READY_FOR_HUMAN_REVIEW means no onboarding gaps were found at supported default paths: it is not an approval, a certification or legal advice. GitHub, Claude, Cursor, Codex, Copilot, Gemini and other names belong to their owners; no endorsement is implied. <a href="#" id="consent-reopen">Cookie settings</a></p></footer>`;
+const consent = (privacyHref = '10-security-and-privacy.html#docs-site-analytics') => `<div id="consent" class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <div class="consent-in">
+    <div class="consent-copy">
+      <p id="consent-title"><strong>Optional analytics</strong></p>
+      <p id="consent-text">This docs site can count page views with Google tools. No ads. No sale of data. Nothing loads until you Accept. The ContribSutra CLI still sends nothing. <a href="${privacyHref}">Privacy details</a></p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="btn primary" id="consent-accept">Accept</button>
+      <button type="button" class="btn" id="consent-decline">Decline</button>
+    </div>
+  </div>
+</div>`;
+const tail = idx => `${consent()}<script>window.__DOCS_INDEX__=${JSON.stringify(idx).replace(/</g, '\\u003c')}</script><script src="assets/site.js" defer></script></body></html>`;
 
 // ---------- build ----------
 const pages = ORDER.map(slug => {
@@ -285,7 +297,7 @@ fs.writeFileSync(path.join(OUT, 'faq.html'), `${head({title: 'FAQ · ContribSutr
 const sampleShape = esc(JSON.stringify({kind: 'contribsutra.audit-report', verdict: 'EXAMPLE_ONLY', findings: [{id: 'EXAMPLE', severity: 'info', detail: 'This is a shape example, not a real audit.'}]}, null, 2));
 const playground = `<p class="eyebrow">Do</p><h1>Report playground</h1><p>Paste a report JSON file you already have. This page only reads what you paste. It does not upload it. The box below is a shape example, not a real audit. The real sample is <a href="samples/audit/audit-report.html">audit-report.html</a>.</p><p><label for="play">Report JSON</label></p><textarea id="play" class="gh-copy" rows="8" spellcheck="false"></textarea><p class="cta"><button class="btn" type="button" id="play-load">Load the shape example</button><button class="btn primary" type="button" id="play-run">Show the summary</button></p><pre id="play-sample" hidden>${sampleShape}</pre><div id="play-out" aria-live="polite"></div>`;
 fs.writeFileSync(path.join(OUT, 'playground.html'), `${head({title: 'Report playground · ContribSutra AI', desc: 'Paste a local ContribSutra JSON report and read a short summary. Nothing is uploaded.', canon: `${SITE}/playground.html`})}</head><body><a class="skip" href="#content">Skip to content</a>${sprite}${topbar(false, '')}<div class="layout">${side('')}<main class="content" id="content" tabindex="-1"><article class="prose">${playground}</article></main></div>${footer()}${tail(index)}`);
-fs.writeFileSync(path.join(OUT, '404.html'), `${head({title: 'Page not found · ContribSutra AI', desc: 'Page not found', canon: `${SITE}/404.html`}).replace('href="assets/', 'href="/contribsutra-ai/assets/')}</head><body>${sprite}<main class="wrap narrow center" style="padding:5rem 0"><h1>Page not found</h1><p class="lead" style="margin-inline:auto">This page does not exist. Check the address, or start from the home page.</p><p class="cta center"><a class="btn primary" href="/contribsutra-ai/">Back to the home page</a></p></main><script src="/contribsutra-ai/assets/site.js" defer></script></body></html>`);
+fs.writeFileSync(path.join(OUT, '404.html'), `${head({title: 'Page not found · ContribSutra AI', desc: 'Page not found', canon: `${SITE}/404.html`}).replace('href="assets/', 'href="/contribsutra-ai/assets/')}</head><body>${sprite}<main class="wrap narrow center" style="padding:5rem 0"><h1>Page not found</h1><p class="lead" style="margin-inline:auto">This page does not exist. Check the address, or start from the home page.</p><p class="cta center"><a class="btn primary" href="/contribsutra-ai/">Back to the home page</a></p></main>${consent('/contribsutra-ai/10-security-and-privacy.html#docs-site-analytics')}<script src="/contribsutra-ai/assets/site.js" defer></script></body></html>`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'brand.html', 'faq.html', 'playground.html', ...pages.map(p => p.slug + '.html'), 'samples/audit/audit-report.html'].map(u => `<url><loc>${SITE}/${u}</loc></url>`).join('')}</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.copyFileSync(path.join(PROJECT, 'llms.txt'), path.join(OUT, 'llms.txt'));
