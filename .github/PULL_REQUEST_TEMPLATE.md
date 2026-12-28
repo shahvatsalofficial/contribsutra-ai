@@ -15,3 +15,8 @@
 - [ ] I read CONTRIBUTING.md and CODE_OF_CONDUCT.md.
 - [ ] I did not auto-submit unsolicited issues/PRs/comments.
 - [ ] I have not claimed unexecuted tests as passed.
+
+## Required reviewers
+
+- Request review from `vatsalshah-ai` and `vatsalshah12`.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. Do not claim Gold.

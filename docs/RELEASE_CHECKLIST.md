@@ -7,6 +7,7 @@ The same steps for a person or any AI tool. Steps marked **Owner OK** change som
 - `git status` is clean and `git pull --ff-only` succeeded.
 - You are on a branch (`<tool>/release-X.Y.Z`).
 - On Windows, remove `WindowsApps` from `PATH` (see `AGENTS.md`, traps).
+- One release is one finished set of work. Do not tag, merge, or publish while items from that set are still open. Do not cut a second version to finish the same set. Claude Code, Cursor, and Antigravity follow this file and `AGENTS.md`.
 
 ## 1. Prepare
 
@@ -18,9 +19,9 @@ The same steps for a person or any AI tool. Steps marked **Owner OK** change som
 
 ## 2. Review and merge (**Owner OK**)
 
-1. Commit, push the branch, open a pull request. Claude Code, Cursor and Antigravity use the same branch prefixes (`claude/`, `cursor/`, `antigravity/`) and this checklist.
-2. Wait for CI. Every required job must pass. macOS is not part of CI; the `macOS (manual)` workflow can be started by hand. If it was not run, say macOS is not verified.
-3. `main` requires one approving review from a code owner. The account that opened the pull request cannot approve it. Do not merge, tag, or publish until that review exists and the required checks are green. One release plan stays one version: do not bump or tag while other tasks in that plan are still open, unless the owner narrowed the release.
+1. Commit, push the branch, open a pull request.
+2. Wait for CI. Every job must pass. macOS is not part of CI; the `macOS (manual)` workflow can be started by hand. If it was not run, say macOS is not verified.
+3. Merge to `main`.
 
 ## 3. Publish (**Owner OK**, cannot be cleanly undone)
 
@@ -43,3 +44,5 @@ Update `steering/state.md` and `steering/log.md`: state table, open items, one l
 ## Roll back
 
 npm versions cannot be reused. Publish a fixed patch version. If a version is harmful, the owner can `npm deprecate contribsutra-ai@X.Y.Z "reason"`.
+
+Track work in JIRA project `OSC` only. Comment the `OSC` issue after merge or release. Transition to Done only when acceptance is true. Do not use ClickUp.
